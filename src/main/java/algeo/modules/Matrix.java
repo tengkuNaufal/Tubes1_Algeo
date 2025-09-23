@@ -1,3 +1,4 @@
+package algeo.modules;
 import java.util.Scanner;
 
 public class Matrix {
