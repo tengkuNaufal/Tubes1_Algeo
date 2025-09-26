@@ -1,6 +1,71 @@
 package algeo.modules;
 
 public class Util {
+    public static int countZeroRows(Matrix a){
+        int i,j;
+        int sum=0;
+        for (i = 0; i<a.getRow(); i++){
+            boolean baris0 = true;
+            for (j = 0; j< a.getCol(); j++){
+                if (a.getElmt(i, j)!=0){
+                    baris0 = false;
+                    break;
+                }
+            }
+            if (baris0){
+                sum++;
+            }
+        }
+        return sum;
+    }
+
+    // normalisasi -> 0 kan
+    public static void swapBaris(Matrix a, int n, int m){
+        for (int j=0; j<a.getCol(); j++){
+            float temp = a.getElmt(n, j);
+            a.setElmt( a.getElmt(m, j), n, j);
+            a.setElmt(temp, m, j);
+        }
+    }
+
+    public static void normalisasiMatrix(Matrix a, int i) {
+        if (a.getElmt(i, i)!=0 && a.getElmt(i, i)!=1) {
+            float pembagi = a.getElmt(i, i);
+            for (int j = 0; j < a.kolom; j++) {
+                 a.setElmt(a.getElmt(i, j)/pembagi, i, j);
+            }
+        }
+    }
+
+    public static Matrix identity(int n) {
+        Matrix I = new Matrix(n,n);
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                if (i == j) {
+                    I.setElmt(1, i, j);
+                } else {
+                    I.setElmt(0, i, j);
+                }
+            }
+        }
+        return I;
+    }
+
+    public static Matrix augmented(Matrix a, Matrix b){
+        Matrix augmented = new Matrix(a.getRow(), a.getCol() + b.getCol());
+        for (int i = 0; i < augmented.getRow(); i++) {
+            for (int j = 0; j < augmented.getCol(); j++) {
+                if (j>=a.getCol()) {
+                    augmented.setElmt(b.getElmt(i, j-a.getCol()), i, j);
+                }
+                else {
+                    augmented.setElmt(a.getElmt(i, j), i, j);
+                }
+            }
+        }
+        return augmented;
+    }
+
     public static float determinan(Matrix m){ //fungsi agar determinan menggunakan lebih sedikit waktu
         if (m.getRow() <= 4) return Determinan.ekspansi(m);
         else return Determinan.reduksi(m);
