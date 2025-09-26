@@ -27,4 +27,27 @@ public class Determinan {
         } else return -sum;
 
     }
+
+    public static float ekspansi(Matrix m){
+        if      (m.getRow() == 1) return m.getElmt(0, 0);
+        else if (m.getRow() == 2) return (m.getElmt(0,0)*m.getElmt(1, 1)) - (m.getElmt(0,1)*m.getElmt(1, 0));
+
+        float sum = 0;
+        int maxRow[] = Util.findMax0Row(m);
+        int maxCol[] = Util.findMax0Col(m);
+        if (maxRow[1] > maxCol[1]){
+            int row = maxRow[0];
+            for (int i = 0; i < m.getCol(); i++){
+                if (m.getElmt(row, i) == 0) continue;
+                sum += m.getElmt(row, i)*Util.kofaktor(m, row, i);
+            }
+        } else {
+            int col = maxCol[0];
+            for (int i = 0; i < m.getRow(); i++){
+                if (m.getElmt(i, col) == 0) continue;
+                sum += m.getElmt(i, col)*Util.kofaktor(m, i, col);
+            }
+        }
+        return sum;
+    }
 }
