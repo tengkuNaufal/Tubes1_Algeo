@@ -5,14 +5,14 @@ public class Matrix {
     Scanner in = new Scanner(System.in);
 
     //ATRIBUT
-    int baris;
-    int kolom;
+    int rows;
+    int cols;
     float[][] mat = new float[1001][1001];
 
     //KONSTRUKTOR
     Matrix(int b, int k){
-        this.baris = b;
-        this.kolom = k;
+        this.rows = b;
+        this.cols = k;
         int i,j;
         for (i = 0; i<b; i++){
             for (j = 0; j< k; j++){
@@ -23,11 +23,11 @@ public class Matrix {
 
     //GETTER
     int getRow(){
-        return this.baris;
+        return this.rows;
     }
 
     int getCol(){
-        return this.kolom;
+        return this.cols;
     }
 
     float getElmt(int m, int n){
@@ -40,12 +40,12 @@ public class Matrix {
 
     //SETTER
     void setRow(int row){
-        this.baris= row;
+        this.rows= row;
         this.mat = new float[row][this.getCol()];
     }
 
     void setCol(int col){
-        this.kolom = col;
+        this.cols = col;
         this.mat = new float[this.getRow()][col];
     }
 
@@ -175,9 +175,9 @@ public class Matrix {
             }
         }
 
-        int oldBaris = this.getRow();
+        int oldRows = this.getRow();
         setRow(this.getCol());
-        setCol(oldBaris);
+        setCol(oldRows);
 
         for (int i = 0; i < this.getRow(); i++) {
             for (int j = 0; j < this.getCol(); j++) {

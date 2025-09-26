@@ -4,15 +4,15 @@ public class Spl {
     public static boolean isTidakAdaSolusi(Matrix a){
         int i,j;
         for (i = 0; i<a.getRow(); i++){
-            boolean baris0 = true;
+            boolean rows0 = true;
             for (j = 0; j< a.getCol(); j++) {
                 if (j < a.getCol() - 1) {
                     if (a.getElmt(i, j) != 0) {
-                        baris0 = false;
+                        rows0 = false;
                         break;
                     }
                 } else {
-                    if (a.getElmt(i, j) != 0 && baris0) {
+                    if (a.getElmt(i, j) != 0 && rows0) {
                         return true;
                     }
                 }
@@ -69,7 +69,7 @@ public class Spl {
             if (A.getElmt(i, i)==0) {
                 for (int r = i; r<A.getRow(); r++) {
                     if (A.getElmt(r, i)!=0) {
-                        Util.swapBaris(A, i, r);
+                        Util.swapRows(A, i, r);
                         break;
                     }
                 }
@@ -88,7 +88,7 @@ public class Spl {
             if (A.getElmt(i, i)==0) {
                 for (int r = i; r<A.getRow(); r++) {
                     if (A.getElmt(r, i)==0) {
-                        Util.swapBaris(A, i, r);
+                        Util.swapRows(A, i, r);
                         break;
                     }
                 }
@@ -102,9 +102,9 @@ public class Spl {
         }
 
         if (!isTidakAdaSolusi(A)){
-            for (int i = 1; i < A.kolom-1; i++){
+            for (int i = 1; i < A.cols-1; i++){
                 eliminateAbove(A,i);
-                A.printMatrix(A.baris,A.kolom);
+                A.printMatrix(A.rows,A.cols);
                 System.out.println(" ");
             }
         }

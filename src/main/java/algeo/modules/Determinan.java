@@ -7,7 +7,7 @@ public class Determinan {
             if (a.getElmt(i, i)==0) {
                 for (int r = i; r<a.getRow(); r++) {
                     if (a.getElmt(r, i)!=0) {
-                        Util.swapBaris(a, i, r);
+                        Util.swapRows(a, i, r);
                         swap++;
                         break;
                     }

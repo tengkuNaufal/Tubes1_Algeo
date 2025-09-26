@@ -5,14 +5,14 @@ public class Util {
         int i,j;
         int sum=0;
         for (i = 0; i<a.getRow(); i++){
-            boolean baris0 = true;
+            boolean rows0 = true;
             for (j = 0; j< a.getCol(); j++){
                 if (a.getElmt(i, j)!=0){
-                    baris0 = false;
+                    rows0 = false;
                     break;
                 }
             }
-            if (baris0){
+            if (rows0){
                 sum++;
             }
         }
@@ -20,7 +20,7 @@ public class Util {
     }
 
     // normalisasi -> 0 kan
-    public static void swapBaris(Matrix a, int n, int m){
+    public static void swapRows(Matrix a, int n, int m){
         for (int j=0; j<a.getCol(); j++){
             float temp = a.getElmt(n, j);
             a.setElmt( a.getElmt(m, j), n, j);
@@ -31,7 +31,7 @@ public class Util {
     public static void normalisasiMatrix(Matrix a, int i) {
         if (a.getElmt(i, i)!=0 && a.getElmt(i, i)!=1) {
             float pembagi = a.getElmt(i, i);
-            for (int j = 0; j < a.kolom; j++) {
+            for (int j = 0; j < a.cols; j++) {
                  a.setElmt(a.getElmt(i, j)/pembagi, i, j);
             }
         }
