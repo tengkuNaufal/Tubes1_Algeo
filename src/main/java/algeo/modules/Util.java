@@ -121,4 +121,10 @@ public class Util {
         }
         return new int[] {maxPos, max};
     }
+
+    public static float powFloat(float x, int n){
+        float pow = 1;
+        for (int i = 0; i < n; i++) pow *= x;
+        return pow;
+    }
 }
