@@ -121,4 +121,10 @@ public class Util {
         }
         return new int[] {maxPos, max};
     }
+
+    public static void printSolution(float[] solusi) {
+        for (int i = 0; i < solusi.length; i++) {
+            System.out.println("x" + (i+1) + " = " + solusi[i]);
+        }
+    }
 }
