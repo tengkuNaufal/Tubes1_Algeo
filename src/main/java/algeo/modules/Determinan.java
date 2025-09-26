@@ -7,14 +7,14 @@ public class Determinan {
             if (a.getElmt(i, i)==0) {
                 for (int r = i; r<a.getRow(); r++) {
                     if (a.getElmt(r, i)!=0) {
-                        Spl.swapBaris(a, i, r);
+                        Util.swapRows(a, i, r);
                         swap++;
                         break;
                     }
                 }
             }
             Spl.eliminateBelow(a, i);
-            a.tulisMatrix(a.getRow(),a.getCol());
+            a.printMatrix(a.getRow(),a.getCol());
             System.out.println(" ");
         }
         float sum = a.getElmt(0, 0);

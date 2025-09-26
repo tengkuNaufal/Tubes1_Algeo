@@ -5,14 +5,14 @@ public class Matrix {
     Scanner in = new Scanner(System.in);
 
     //ATRIBUT
-    int baris;
-    int kolom;
+    int rows;
+    int cols;
     float[][] mat = new float[1001][1001];
 
     //KONSTRUKTOR
     Matrix(int b, int k){
-        this.baris = b;
-        this.kolom = k;
+        this.rows = b;
+        this.cols = k;
         int i,j;
         for (i = 0; i<b; i++){
             for (j = 0; j< k; j++){
@@ -23,11 +23,11 @@ public class Matrix {
 
     //GETTER
     int getRow(){
-        return this.baris;
+        return this.rows;
     }
 
     int getCol(){
-        return this.kolom;
+        return this.cols;
     }
 
     float getElmt(int m, int n){
@@ -40,12 +40,12 @@ public class Matrix {
 
     //SETTER
     void setRow(int row){
-        this.baris= row;
+        this.rows= row;
         this.mat = new float[row][this.getCol()];
     }
 
     void setCol(int col){
-        this.kolom = col;
+        this.cols = col;
         this.mat = new float[this.getRow()][col];
     }
 
@@ -53,37 +53,8 @@ public class Matrix {
         this.mat[i][j]= a;
     }
 
-    Matrix identity(int n) {
-        Matrix I = new Matrix(n,n);
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                if (i == j) {
-                    I.setElmt(1, i, j);
-                } else {
-                    I.setElmt(0, i, j);
-                }
-            }
-        }
-        return I;
-    }
-
-    Matrix augmented(Matrix a, Matrix b){
-        Matrix augmented = new Matrix(a.getRow(), a.getCol() + b.getCol());
-        for (int i = 0; i < augmented.getRow(); i++) {
-            for (int j = 0; j < augmented.getCol(); j++) {
-                if (j>=a.getCol()) {
-                    augmented.setElmt(b.getElmt(i, j-a.getCol()), i, j);
-                }
-                else {
-                    augmented.setElmt(a.getElmt(i, j), i, j);
-                }
-            }
-        }
-        return augmented;
-    }
-
     //INPUT
-    void isiMatrix(){
+    void readMatrix(){
         int i,j;
         for (i = 0; i<this.getRow(); i++){
             for (j = 0; j< this.getCol(); j++){
@@ -93,7 +64,7 @@ public class Matrix {
     }
 
     //OUTPUT
-    void tulisMatrix(int M, int N){
+    void printMatrix(int M, int N){
         int i,j;
         for (i = 0; i<M; i++){
             for (j = 0; j< N; j++){
@@ -186,7 +157,7 @@ public class Matrix {
         return result;
     }
 
-    Matrix multMatrixByK(int k, Matrix a){
+    Matrix multMatrixByK(float k, Matrix a){
         Matrix result = new Matrix(a.getRow(), a.getCol());
         for (int i = 0; i< a.getRow(); i++){
             for (int j=0; j< a.getCol(); j++){
@@ -204,9 +175,9 @@ public class Matrix {
             }
         }
 
-        int oldBaris = this.getRow();
+        int oldRows = this.getRow();
         setRow(this.getCol());
-        setCol(oldBaris);
+        setCol(oldRows);
 
         for (int i = 0; i < this.getRow(); i++) {
             for (int j = 0; j < this.getCol(); j++) {
