@@ -23,11 +23,11 @@ public class Matrix {
 
     //GETTER
     int getRow(){
-        return this.getRow();
+        return this.baris;
     }
 
     int getCol(){
-        return this.getCol();
+        return this.kolom;
     }
 
     float getElmt(int m, int n){
