@@ -28,14 +28,17 @@ public class Spl {
     }
 
     public static void eliminateBelow(Matrix a, int i){
-        for (int j = i+1; j<a.getRow(); j++){
-            float pengali = a.getElmt(j, i);
-            if (a.getElmt(j, i)!=0) {
-                for (int k = 0; k < a.getCol(); k++) {
-                    a.setElmt(a.getElmt(j, k) - (pengali*a.getElmt(i, k)), j, k);
-                }
+        for (int j = i + 1; j < a.getRow(); j++) {
+        float pengali = a.getElmt(j, i) / a.getElmt(i, i); 
+        if (Math.abs(pengali) > 1e-8) { 
+            for (int k = i; k < a.getCol(); k++) { 
+                a.setElmt(
+                    a.getElmt(j, k) - pengali * a.getElmt(i, k),
+                    j, k
+                );
             }
         }
+    }
     }
 
     public static void eliminateAbove(Matrix a, int i){
