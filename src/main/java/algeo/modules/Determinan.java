@@ -1,7 +1,7 @@
 package algeo.modules;
 
 public class Determinan {
-    public static float reduksi(Matrix a){
+    public static double reduksi(Matrix a){
         int swap = 0;
         for (int i = 0; i < a.getRow(); i++) {
             if (a.getElmt(i, i)==0) {
@@ -17,7 +17,7 @@ public class Determinan {
             a.printMatrix(a.getRow(),a.getCol());
             System.out.println(" ");
         }
-        float sum = a.getElmt(0, 0);
+        double sum = a.getElmt(0, 0);
         for (int i = 1; i < a.getRow(); i++) {
             sum *= a.getDiagonalElmt(i);
         }
@@ -28,11 +28,11 @@ public class Determinan {
 
     }
 
-    public static float ekspansi(Matrix m){
+    public static double ekspansi(Matrix m){
         if      (m.getRow() == 1) return m.getElmt(0, 0);
         else if (m.getRow() == 2) return (m.getElmt(0,0)*m.getElmt(1, 1)) - (m.getElmt(0,1)*m.getElmt(1, 0));
 
-        float sum = 0;
+        double sum = 0;
         int maxRow[] = Util.findMax0Row(m);
         int maxCol[] = Util.findMax0Col(m);
         if (maxRow[1] > maxCol[1]){

@@ -7,7 +7,7 @@ public class Matrix {
     //ATRIBUT
     int rows;
     int cols;
-    float[][] mat = new float[1001][1001];
+    double[][] mat = new double[1001][1001];
 
     //KONSTRUKTOR
     Matrix(int b, int k){
@@ -30,26 +30,26 @@ public class Matrix {
         return this.cols;
     }
 
-    float getElmt(int m, int n){
+    double getElmt(int m, int n){
         return this.mat[m][n];
     }
 
-    float getDiagonalElmt(int i){
+    double getDiagonalElmt(int i){
         return this.mat[i][i];
     }
 
     //SETTER
     void setRow(int row){
         this.rows= row;
-        this.mat = new float[row][this.getCol()];
+        this.mat = new double[row][this.getCol()];
     }
 
     void setCol(int col){
         this.cols = col;
-        this.mat = new float[this.getRow()][col];
+        this.mat = new double[this.getRow()][col];
     }
 
-    void setElmt(float a, int i, int j){
+    void setElmt(double a, int i, int j){
         this.mat[i][j]= a;
     }
 
@@ -125,7 +125,7 @@ public class Matrix {
     }
 
     //OPERASI PADA MATRIX
-    Matrix addMatrix(Matrix a, Matrix b){
+    static Matrix addMatrix(Matrix a, Matrix b){
         Matrix result = new Matrix(a.getRow(), a.getCol());
         for (int i = 0; i< a.getRow(); i++){
             for (int j=0; j< a.getCol(); j++){
@@ -135,7 +135,7 @@ public class Matrix {
         return result;
     }
 
-    Matrix subtractMatrix(Matrix a, Matrix b){
+    static Matrix subtractMatrix(Matrix a, Matrix b){
         Matrix result = new Matrix(a.getRow(), a.getCol());
         for (int i = 0; i< a.getRow(); i++){
             for (int j=0; j< a.getCol(); j++){
@@ -145,7 +145,7 @@ public class Matrix {
         return result;
     }
 
-    Matrix multiplyMatrix(Matrix a, Matrix b){
+    static Matrix multiplyMatrix(Matrix a, Matrix b){
         Matrix result = new Matrix(a.getRow(), b.getCol());
         for (int i = 0; i< a.getRow(); i++){
             for (int j=0; j< b.getCol(); j++){
@@ -157,7 +157,7 @@ public class Matrix {
         return result;
     }
 
-    Matrix multMatrixByK(float k, Matrix a){
+    static Matrix multMatrixByK(double k, Matrix a){
         Matrix result = new Matrix(a.getRow(), a.getCol());
         for (int i = 0; i< a.getRow(); i++){
             for (int j=0; j< a.getCol(); j++){
@@ -167,28 +167,14 @@ public class Matrix {
         return result;
     }
 
-    void transpose() {
-        float[][] temp = new float[this.getCol()][this.getRow()];
-        for (int i = 0; i < this.getRow(); i++) {
-            for (int j = 0; j < this.getCol(); j++) {
-                temp[j][i] = this.getElmt(i, j);
+    static Matrix transpose(Matrix a) {
+        Matrix result = new Matrix(a.getCol(), a.getRow());
+        for (int i = 0; i < a.getRow(); i++) {
+            for (int j = 0; j < a.getCol(); j++) {
+                result.setElmt(a.getElmt(i, j), j, i);
             }
         }
-
-        int oldRows = this.getRow();
-        setRow(this.getCol());
-        setCol(oldRows);
-
-        for (int i = 0; i < this.getRow(); i++) {
-            for (int j = 0; j < this.getCol(); j++) {
-                this.mat[i][j] = temp[i][j];
-                setElmt(temp[i][j], i, j);
-            }
-        }
+        return result;
     }
 
-    //OPERATOR LANJUTAN
-    
-
-    //DEFINISI SETARA JIKA TIDAK ADA INVERSE
 }

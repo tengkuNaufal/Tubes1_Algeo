@@ -22,7 +22,7 @@ public class Util {
     // normalisasi -> 0 kan
     public static void swapRows(Matrix a, int n, int m){
         for (int j=0; j<a.getCol(); j++){
-            float temp = a.getElmt(n, j);
+            double temp = a.getElmt(n, j);
             a.setElmt( a.getElmt(m, j), n, j);
             a.setElmt(temp, m, j);
         }
@@ -30,7 +30,7 @@ public class Util {
 
     public static void normalisasiMatrix(Matrix a, int i) {
         if (a.getElmt(i, i)!=0 && a.getElmt(i, i)!=1) {
-            float pembagi = a.getElmt(i, i);
+            double pembagi = a.getElmt(i, i);
             for (int j = 0; j < a.cols; j++) {
                  a.setElmt(a.getElmt(i, j)/pembagi, i, j);
             }
@@ -66,12 +66,12 @@ public class Util {
         return augmented;
     }
 
-    public static float determinan(Matrix m){ //fungsi agar determinan menggunakan lebih sedikit waktu
+    public static double determinan(Matrix m){ //fungsi agar determinan menggunakan lebih sedikit waktu
         if (m.getRow() <= 4) return Determinan.ekspansi(m);
         else return Determinan.reduksi(m);
     }
 
-    public static float minor(Matrix m, int r, int c){
+    public static double minor(Matrix m, int r, int c){
         Matrix n = new Matrix(m.getRow()-1,m.getRow()-1);
 
         int p = 0;
@@ -87,7 +87,7 @@ public class Util {
         }
         return Determinan.ekspansi(n); //ganti jadi this.determinan(n) agar lebih efisien di matrix besar
     }
-    public static float kofaktor(Matrix m, int r, int c){
+    public static double kofaktor(Matrix m, int r, int c){
         if((r+c) % 2 == 1) return (-1)*minor(m, r, c);
         else return minor(m, r, c);
     }
@@ -120,5 +120,11 @@ public class Util {
             count = 0;
         }
         return new int[] {maxPos, max};
+    }
+
+    public static double powdouble(double x, int n){
+        double pow = 1;
+        for (int i = 0; i < n; i++) pow *= x;
+        return pow;
     }
 }
