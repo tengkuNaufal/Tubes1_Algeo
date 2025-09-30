@@ -24,7 +24,7 @@ public class Invers {
                 n.setElmt(Util.kofaktor(m, i, j)/k, i, j);
             }
         }
-        n.transpose(n);
+        n = Matrix.transpose(n);
         return n;
     }
 }
