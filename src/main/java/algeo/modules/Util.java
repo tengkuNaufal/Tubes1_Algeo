@@ -1,6 +1,41 @@
 package algeo.modules;
+import java.util.Scanner;
+import java.util.ArrayList;
+import java.io.File;
+import java.io.FileNotFoundException;
 
 public class Util {
+    public static Matrix readFileM(String name){
+        try{
+            File f = new File(name);
+            Scanner sc = new Scanner(f);
+            ArrayList<ArrayList<Double>> mtemp = new ArrayList<>();
+            while (sc.hasNextLine()){
+                String line = sc.nextLine();
+                if (line.isEmpty()) continue;
+                String[] parse = line.split(line);
+                ArrayList<Double> row = new ArrayList<>();
+                for (int i = 0; i < parse.length; i++){
+                    row.add(Double.parseDouble(parse[i]));
+                }
+                mtemp.add(row);
+            }
+            int rows = mtemp.size(), cols = mtemp.get(0).size();
+            Matrix m = new Matrix(rows, cols);
+            for (int i = 0; i < rows; i++){
+                for (int j = 0; j < cols; j++){
+                    m.setElmt(mtemp.get(i).get(j), i, j);
+                }
+            }
+            sc.close();
+            return m;
+        }
+        catch (FileNotFoundException e){
+            System.out.printf("File dengan nama %s tidak ditemukan.\n", name);
+            return null;
+        }
+    }
+
     public static int countZeroRows(Matrix a){
         int i,j;
         int sum=0;
