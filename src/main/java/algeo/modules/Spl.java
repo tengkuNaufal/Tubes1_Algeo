@@ -166,4 +166,46 @@ public class Spl {
 
             Util.printSolution(solusi);
     }
+
+        public static void matrixBalikan(Matrix a) {
+        int n = a.getRow();
+        int m = a.getCol();
+
+        // Kasus matrix salah ukuran (tidak bisa dilanjut)
+        if (m != n + 1) {
+            System.out.println("Tidak dapat menggunakan metode matriks balikan: Matrix harus berukuran n * (n+1)");
+            return;
+        }
+
+        // Pisahkan matrix A dengan b
+        Matrix A = new Matrix(n, n);
+        Matrix b = new Matrix(n, 1);
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                A.setElmt(a.getElmt(i, j), i, j);
+            }
+            b.setElmt(a.getElmt(i, n), i, 0);
+        }
+
+        // Kasus determinan a = 0 (tidak bisa dilanjut karena pembangian dengan 0)
+        float det = Util.determinan(a);
+        if (det == 0) {
+            System.out.println("Tidak dapat menggunakan metode matriks balikan: determinan = 0, SPL tidak memiliki solusi unik");
+            return;
+        }
+
+        // Hitung A^-1
+        Matrix Ainv = Invers.augment(A);
+
+        // Hitung X = A^-1 * B
+        Matrix x = A.multiplyMatrix(Ainv, b);
+
+        float[] solusi = new float[n];
+        for (int i = 0; i < n; i++) {
+            solusi[i] = x.getElmt(i, 0);
+        }
+
+        Util.printSolution(solusi);
+    }
 }
