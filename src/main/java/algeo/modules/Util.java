@@ -13,7 +13,7 @@ public class Util {
             while (sc.hasNextLine()){
                 String line = sc.nextLine();
                 if (line.isEmpty()) continue;
-                String[] parse = line.split(line);
+                String[] parse = line.split("\\s+");
                 ArrayList<Double> row = new ArrayList<>();
                 for (int i = 0; i < parse.length; i++){
                     row.add(Double.parseDouble(parse[i]));
