@@ -29,7 +29,7 @@ public class Spl {
 
     public static void eliminateBelow(Matrix a, int i){
         for (int j = i+1; j<a.getRow(); j++){
-            float pengali = a.getElmt(j, i);
+            double pengali = a.getElmt(j, i);
             if (a.getElmt(j, i)!=0) {
                 for (int k = 0; k < a.getCol(); k++) {
                     a.setElmt(a.getElmt(j, k) - (pengali*a.getElmt(i, k)), j, k);
@@ -40,7 +40,7 @@ public class Spl {
 
     public static void eliminateAbove(Matrix a, int i){
         for (int j = 0; j<i; j++){
-            float pengali = a.getElmt(j, i);
+            double pengali = a.getElmt(j, i);
             if (a.getElmt(j, i)!=0) {
                 for (int k = 0; k < a.getCol(); k++) {
                     a.setElmt(a.getElmt(j, k) - (pengali*a.getElmt(i, k)), j, k);
@@ -49,13 +49,13 @@ public class Spl {
         }
     }
 
-    public static float[] solveEquationUnique(Matrix a){
+    public static double[] solveEquationUnique(Matrix a){
         int n = a.getRow();
         int m = a.getCol()-1;
-        float[] solusi =  new float[m];
+        double[] solusi =  new double[m];
 
         for (int i = n-1; i>=0; i--){
-            float sum = a.getElmt(i, m);
+            double sum = a.getElmt(i, m);
             for (int j = i+1; j<m; j++){
                 sum -= a.getElmt(i, j) * solusi[j];
             }
