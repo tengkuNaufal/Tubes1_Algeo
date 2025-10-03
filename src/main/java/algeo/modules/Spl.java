@@ -75,10 +75,10 @@ public class Spl {
                 }
             }
             Util.normalisasiMatrix(A, i);
-            A.printMatrix(A.getRow(),A.getCol());
+            A.printMatrix();
             System.out.println(" ");
             eliminateBelow(A, i);
-            A.printMatrix(A.getRow(),A.getCol());
+            A.printMatrix();
             System.out.println(" ");
         }
     }
@@ -94,17 +94,17 @@ public class Spl {
                 }
             }
             Util.normalisasiMatrix(A, i);
-            A.printMatrix(A.getRow(),A.getCol());
+            A.printMatrix();
             System.out.println(" ");
             eliminateBelow(A, i);
-            A.printMatrix(A.getCol(),A.getCol());
+            A.printMatrix();
             System.out.println(" ");
         }
 
         if (!isTidakAdaSolusi(A)){
-            for (int i = 1; i < A.cols-1; i++){
+            for (int i = 1; i < A.getCol()-1; i++){
                 eliminateAbove(A,i);
-                A.printMatrix(A.rows,A.cols);
+                A.printMatrix();
                 System.out.println(" ");
             }
         }

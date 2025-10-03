@@ -7,7 +7,7 @@ public class Regresi {
     //Pre-kondisi : Matrix a adalah matrix sesuai persamaan dan matrix b adalah matrix hasil (nilai y)
     public static Matrix normalEquation(Matrix a, Matrix b){
         Matrix result = Matrix.multiplyMatrix(Matrix.multiplyMatrix(Invers.augment(Matrix.multiplyMatrix(Matrix.transpose(a), a)), Matrix.transpose(a)), b);
-        result.printMatrix(result.getRow(),  result.getCol());
+        result.printMatrix();
         return result;
     }
     // Generate semua kombinasi eksponen monomial
@@ -68,11 +68,11 @@ public class Regresi {
         int m = scan.nextInt();
         if (m==1){
             Matrix M = normalEquation(a,b);
-            M.printMatrix(m+1,0);
+            M.printMatrix();
         }
         else {
             Matrix X = normalEquation(buildDesignMatrix(a,m),b);
-            X.printMatrix(m+1,0);
+            X.printMatrix();
         }
 
     }

@@ -14,7 +14,7 @@ public class Determinan {
                 }
             }
             Spl.eliminateBelow(a, i);
-            a.printMatrix(a.getRow(),a.getCol());
+            a.printMatrix();
             System.out.println(" ");
         }
         double sum = a.getElmt(0, 0);

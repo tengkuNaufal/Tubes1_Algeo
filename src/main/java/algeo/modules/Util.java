@@ -31,7 +31,7 @@ public class Util {
     public static void normalisasiMatrix(Matrix a, int i) {
         if (a.getElmt(i, i)!=0 && a.getElmt(i, i)!=1) {
             double pembagi = a.getElmt(i, i);
-            for (int j = 0; j < a.cols; j++) {
+            for (int j = 0; j < a.getCol(); j++) {
                  a.setElmt(a.getElmt(i, j)/pembagi, i, j);
             }
         }

@@ -5,9 +5,9 @@ public class Matrix {
     Scanner in = new Scanner(System.in);
 
     //ATRIBUT
-    int rows;
-    int cols;
-    double[][] mat = new double[1001][1001];
+    private int rows;
+    private int cols;
+    private double[][] mat = new double[1001][1001];
 
     //KONSTRUKTOR
     Matrix(int b, int k){
@@ -22,53 +22,60 @@ public class Matrix {
     }
 
     //GETTER
-    int getRow(){
+    public int getRow(){
         return this.rows;
     }
 
-    int getCol(){
+    public int getCol(){
         return this.cols;
     }
 
-    double getElmt(int m, int n){
+    public double getElmt(int m, int n){
         return this.mat[m][n];
     }
 
-    double getDiagonalElmt(int i){
+    public double getDiagonalElmt(int i){
         return this.mat[i][i];
     }
 
     //SETTER
-    void setRow(int row){
+    public void setRow(int row){
         this.rows= row;
         this.mat = new double[row][this.getCol()];
     }
 
-    void setCol(int col){
+    public void setCol(int col){
         this.cols = col;
         this.mat = new double[this.getRow()][col];
     }
 
-    void setElmt(double a, int i, int j){
+    public void setElmt(double a, int i, int j){
         this.mat[i][j]= a;
     }
 
     //INPUT
-    void readMatrix(){
-        int i,j;
-        for (i = 0; i<this.getRow(); i++){
-            for (j = 0; j< this.getCol(); j++){
-                this.mat[i][j]= in.nextInt();
+    public static Matrix readMatrix(Scanner in){
+        System.out.print("Masukkan jumlah baris: ");
+        int row = in.nextInt();
+        System.out.print("Masukkan jumlah kolom: ");
+        int col = in.nextInt();
+
+        Matrix m = new Matrix(row, col);
+        System.out.println("Masukkan elemen matriks (" + row + "x" + col + "):");
+        for (int i = 0; i < row; i++) {
+            for (int j = 0; j < col; j++) {
+                m.setElmt(in.nextDouble(), i, j);
             }
         }
+        return m;
     }
 
     //OUTPUT
-    void printMatrix(int M, int N){
+    public void printMatrix(){
         int i,j;
-        for (i = 0; i<M; i++){
-            for (j = 0; j< N; j++){
-                System.out.printf("%f ", this.mat[i][j]);
+        for (i = 0; i<this.getRow(); i++){
+            for (j = 0; j< this.getCol(); j++){
+                System.out.printf("%f ", this.getElmt(i,j));
             }
             System.out.println();
         }
