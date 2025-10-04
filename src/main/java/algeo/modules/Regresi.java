@@ -65,41 +65,47 @@ public class Regresi {
                 }
             }
         }
-        double m = a.getElmt(n, 0);
+        int m = (int) A.getElmt(n, 0);
+        List<int[]> exps = getExponentCombinations(k, m);
         if (m==1){
             Matrix M = normalEquation(a,b);
-            M.printMatrix();
+            printPolynomialEquation(M, exps);
         }
         else {
             Matrix X = normalEquation(buildDesignMatrix(a,m),b);
-            X.printMatrix();
+            printPolynomialEquation(X, exps);
         }
 
     }
 
-    public static void printPolinom(Matrix a, int m, int k){
-        if (k == 1){
-            for (int i = 0; i<= m; i++){
-                if (i== 0){
-                    System.out.printf("%.3f ", a.getElmt(i,0));
-                }
-                else if (i==1){
-                    if (a.getElmt(i,0)>0){
-                        System.out.printf("+%.3fx ", a.getElmt(i,0));
-                    }
-                    else {
-                        System.out.printf("%.3fx ", a.getElmt(i, 0));
-                    }
-                }
-                else {
-                    if (a.getElmt(i,0)>0){
-                       System.out.printf("+%.3fx^%d ", a.getElmt(i,0), i);
-                    }
-                    else {
-                        System.out.printf("%.3fx^%d ", a.getElmt(i, 0), i);
-                    }
+    private static void printPolynomialEquation(Matrix coeffs, List<int[]> exps) {
+        System.out.print("Persamaan regresi: ŷ = ");
+        boolean first = true;
+
+        for (int i = 0; i < coeffs.getRow(); i++) {
+            double c = coeffs.getElmt(i, 0);
+            int[] exp = exps.get(i);
+
+            if (Math.abs(c) < 1e-10) continue; // lewati koefisien nol
+
+            if (!first) {
+                if (c >= 0) System.out.print(" + ");
+                else System.out.print(" - ");
+            } else {
+                if (c < 0) System.out.print("-");
+                first = false;
+            }
+
+            System.out.printf("%.6f", Math.abs(c));
+
+            // tampilkan variabel yang eksponennya > 0
+            for (int j = 0; j < exp.length; j++) {
+                if (exp[j] > 0) {
+                    System.out.print("*x" + (j + 1));
+                    if (exp[j] > 1) System.out.print("^" + exp[j]);
                 }
             }
         }
+        System.out.println();
     }
 }

@@ -7,10 +7,13 @@
     <list default="true" id="5640ee71-2979-4a1f-b676-299fba1f78c1" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/algeo/App.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/algeo/App.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/algeo/modules/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/algeo/modules/Main.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/algeo/modules/Matrix.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/algeo/modules/Matrix.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/algeo/modules/Regresi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/algeo/modules/Regresi.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/algeo/modules/Util.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/algeo/modules/Util.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/algeo/modules/Spl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/algeo/modules/Spl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/algeo/modules/Main.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/algeo/modules/Main.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/algeo/modules/Matrix.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/algeo/modules/Matrix.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/algeo/modules/Spl.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/algeo/modules/Spl.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/algeo/modules/Util.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/algeo/modules/Util.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -26,44 +29,44 @@
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "tengkuNaufal"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;tengkuNaufal&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/IRK-23/algeo1-tiga-serangkai.git",
-    "accountId": "6a8bf972-87f1-40c8-b385-eb724dc1a53c"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/IRK-23/algeo1-tiga-serangkai.git&quot;,
+    &quot;accountId&quot;: &quot;6a8bf972-87f1-40c8-b385-eb724dc1a53c&quot;
   }
-}]]></component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 0
-}]]></component>
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0
+}</component>
   <component name="ProjectId" id="33aAupxczEilErvv1UUvPGT0pGi" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.App.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "F06/File",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "to.speed.mode.migration.done": "true",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.App.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;F06/File&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration default="true" type="JetRunConfigurationType">
       <method v="2">
@@ -90,7 +93,8 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1759545034490</updated>
-      <workItem from="1759545035815" duration="11809000" />
+      <workItem from="1759545035815" duration="19938000" />
+      <workItem from="1759590773883" duration="4024000" />
     </task>
     <servers />
   </component>
