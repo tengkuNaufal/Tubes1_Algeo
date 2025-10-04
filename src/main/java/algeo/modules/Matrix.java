@@ -10,15 +10,15 @@ public class Matrix {
     private double[][] mat = new double[1001][1001];
 
     //KONSTRUKTOR
-    Matrix(int b, int k){
+    public Matrix(){
+        this.rows = 0;
+        this.cols = 0;
+    }
+
+    public Matrix(int b, int k){
         this.rows = b;
         this.cols = k;
-        int i,j;
-        for (i = 0; i<b; i++){
-            for (j = 0; j< k; j++){
-                this.mat[i][j]=0;
-            }
-        }
+        this.mat = new double[b][k];
     }
 
     //GETTER
@@ -65,6 +65,23 @@ public class Matrix {
         for (int i = 0; i < row; i++) {
             for (int j = 0; j < col; j++) {
                 m.setElmt(in.nextDouble(), i, j);
+            }
+        }
+        return m;
+    }
+
+    public static Matrix readMatrixRegresi(Scanner in, int n, int k){
+        int row = n+1;
+        int col = k;
+
+        Matrix m = new Matrix(row, col);
+        for (int i = 0; i < row; i++) {
+            for (int j = 0; j < col; j++) {
+                if (i != row-1 && j >0){
+                    m.setElmt(in.nextDouble(), i, j);
+                } else {
+                    m.setElmt(0, i, j);
+                }
             }
         }
         return m;

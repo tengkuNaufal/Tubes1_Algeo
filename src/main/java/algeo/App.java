@@ -22,8 +22,26 @@ public class App {
             switch (pilih) {
                 case 1:
                     System.out.println("=== SPL ===");
-                    // Contoh penggunaan kelas Spl
-                    Matrix A1 = Matrix.readMatrix(sc);
+                    Matrix A1 = null;
+                    while (A1 == null) {
+                        System.out.println("Pilih Masukan: ");
+                        System.out.println("1. Input");
+                        System.out.println("2. Txt file");
+                        int pilihMasukanSpl = sc.nextInt();
+                        switch (pilihMasukanSpl) {
+                            case 1:
+                                A1 = Matrix.readMatrix(sc);
+                                break;
+
+                            case 2:
+                                A1 = Util.readFileM(sc.next());
+                                break;
+
+                            default:
+                                System.out.println("Pilihan tidak valid.");
+                                break;
+                        }
+                    }
                     Spl solver = new Spl();
                     System.out.println("Pilih metode SPL:");
                     System.out.println("1. Gauss");
@@ -38,7 +56,26 @@ public class App {
 
                 case 2:
                     System.out.println("=== Determinan ===");
-                    Matrix A2 = Matrix.readMatrix(sc);
+                    Matrix A2 = null;
+                    while (A2 == null) {
+                        System.out.println("Pilih Masukan: ");
+                        System.out.println("1. Input");
+                        System.out.println("2. Txt file");
+                        int pilihMasukanSpl = sc.nextInt();
+                        switch (pilihMasukanSpl) {
+                            case 1:
+                                A2 = Matrix.readMatrix(sc);
+                                break;
+
+                            case 2:
+                                A2 = Util.readFileM(sc.next());
+                                break;
+
+                            default:
+                                System.out.println("Pilihan tidak valid.");
+                                break;
+                        }
+                    }
                     Determinan det = new Determinan();
                     System.out.println("Pilih metode:");
                     System.out.println("1. Reduksi Baris");
@@ -55,7 +92,26 @@ public class App {
 
                 case 3:
                     System.out.println("=== Invers Matriks ===");
-                    Matrix A3 = Matrix.readMatrix(sc);
+                    Matrix A3 = null;
+                    while (A3 == null) {
+                        System.out.println("Pilih Masukan: ");
+                        System.out.println("1. Input");
+                        System.out.println("2. Txt file");
+                        int pilihMasukanSpl = sc.nextInt();
+                        switch (pilihMasukanSpl) {
+                            case 1:
+                                A3 = Matrix.readMatrix(sc);
+                                break;
+
+                            case 2:
+                                A3 = Util.readFileM(sc.next());
+                                break;
+
+                            default:
+                                System.out.println("Pilihan tidak valid.");
+                                break;
+                        }
+                    }
                     Invers inv = new Invers();
                     Matrix hasilInv = inv.augment(A3);
                     System.out.println("Matriks Invers:");
@@ -64,7 +120,26 @@ public class App {
 
                 case 4:
                     System.out.println("=== Interpolasi Polinomial ===");
-                    Matrix A4 = Matrix.readMatrix(sc);
+                    Matrix A4 = null;
+                    while (A4 == null) {
+                        System.out.println("Pilih Masukan: ");
+                        System.out.println("1. Input");
+                        System.out.println("2. Txt file");
+                        int pilihMasukanSpl = sc.nextInt();
+                        switch (pilihMasukanSpl) {
+                            case 1:
+                                A4 = Matrix.readMatrix(sc);
+                                break;
+
+                            case 2:
+                                A4 = Util.readFileM(sc.next());
+                                break;
+
+                            default:
+                                System.out.println("Pilihan tidak valid.");
+                                break;
+                        }
+                    }
                     Interpolasi interp = new Interpolasi();
                     interp.polinomial(A4);
                     break;
@@ -74,7 +149,27 @@ public class App {
                     Regresi regresi = new Regresi();
                     int n = sc.nextInt();
                     int k = sc.nextInt();
-                    regresi.Regression(n, k);
+                    Matrix A5 = null;
+                    while (A5 == null) {
+                        System.out.println("Pilih Masukan: ");
+                        System.out.println("1. Input");
+                        System.out.println("2. Txt file");
+                        int pilihMasukanSpl = sc.nextInt();
+                        switch (pilihMasukanSpl) {
+                            case 1:
+                                A5 = Matrix.readMatrixRegresi(sc, n, k);
+                                break;
+
+                            case 2:
+                                A5 = Util.readFileMRegression(sc.next());
+                                break;
+
+                            default:
+                                System.out.println("Pilihan tidak valid.");
+                                break;
+                        }
+                    }
+                    regresi.Regression(n, k, A5);
                     break;
 
                 case 6:

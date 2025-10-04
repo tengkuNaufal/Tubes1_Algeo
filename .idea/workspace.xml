@@ -5,8 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5640ee71-2979-4a1f-b676-299fba1f78c1" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/algeo/App.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/algeo/App.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/algeo/modules/Matrix.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/algeo/modules/Matrix.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/algeo/modules/Regresi.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/algeo/modules/Regresi.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/algeo/modules/Util.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/algeo/modules/Util.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/algeo/modules/Interpolasi.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/algeo/modules/Interpolasi.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/algeo/modules/Matrix.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/algeo/modules/Matrix.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/algeo/modules/Util.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/algeo/modules/Util.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -44,10 +48,11 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Application.App.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "Rebasing F06/File",
+    "git-widget-placeholder": "F06/File",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
@@ -85,7 +90,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1759545034490</updated>
-      <workItem from="1759545035815" duration="1308000" />
+      <workItem from="1759545035815" duration="11809000" />
     </task>
     <servers />
   </component>

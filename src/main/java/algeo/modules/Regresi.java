@@ -53,19 +53,19 @@ public class Regresi {
         return X;
     }
 
-    public static void Regression(int n, int k){
+    public static void Regression(int n, int k, Matrix A) {
         Matrix a = new Matrix(n,k);
         Matrix b = new Matrix(n,1);
         for (int i=0; i<n;i++){
             for(int j=0; j<k+1; j++){
                 if (j == k){
-                    b.setElmt(scan.nextDouble(), i, 0);
+                    b.setElmt(A.getElmt(i,j), i, 0);
                 } else {
-                    a.setElmt(scan.nextDouble(), i, j);
+                    a.setElmt(A.getElmt(i,j), i, j);
                 }
             }
         }
-        int m = scan.nextInt();
+        double m = a.getElmt(n, 0);
         if (m==1){
             Matrix M = normalEquation(a,b);
             M.printMatrix();
