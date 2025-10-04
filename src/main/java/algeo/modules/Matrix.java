@@ -75,18 +75,18 @@ public class Matrix {
         int i,j;
         for (i = 0; i<this.getRow(); i++){
             for (j = 0; j< this.getCol(); j++){
-                System.out.printf("%f ", this.getElmt(i,j));
+                System.out.printf("%.3f ", this.getElmt(i,j));
             }
             System.out.println();
         }
     }
 
     //PREDIKAT
-    boolean isSquare(){
+    public boolean isSquare(){
         return this.getRow()==this.getCol();
     }
 
-    boolean isIdentity(){
+    public boolean isIdentity(){
         if (this.isSquare()){
             for (int i = 0; i< this.getRow(); i++){
                 for (int j=0; j< this.getCol(); j++){
@@ -103,11 +103,11 @@ public class Matrix {
         else return false;
     }
 
-    boolean isMatrixSizeEqual(Matrix other){
+    public boolean isMatrixSizeEqual(Matrix other){
         return (this.getRow()==other.getRow()) && (this.getCol()==other.getCol());
     }
 
-    boolean isMatrixEqual(Matrix other){
+    public boolean isMatrixEqual(Matrix other){
         if (this.isMatrixSizeEqual(other)){
             for (int i = 0; i< this.getRow(); i++){
                 for (int j=0; j< this.getCol(); j++){
@@ -119,7 +119,7 @@ public class Matrix {
         else return false;
     }
 
-    boolean isSymmetric(){
+    public boolean isSymmetric(){
         if (this.isSquare()){
             for (int i= 0; i<this.getRow();i++){
                 for (int j= 0; j< i;j++){
@@ -132,7 +132,7 @@ public class Matrix {
     }
 
     //OPERASI PADA MATRIX
-    static Matrix addMatrix(Matrix a, Matrix b){
+    public static Matrix addMatrix(Matrix a, Matrix b){
         Matrix result = new Matrix(a.getRow(), a.getCol());
         for (int i = 0; i< a.getRow(); i++){
             for (int j=0; j< a.getCol(); j++){
@@ -142,7 +142,7 @@ public class Matrix {
         return result;
     }
 
-    static Matrix subtractMatrix(Matrix a, Matrix b){
+    public static Matrix subtractMatrix(Matrix a, Matrix b){
         Matrix result = new Matrix(a.getRow(), a.getCol());
         for (int i = 0; i< a.getRow(); i++){
             for (int j=0; j< a.getCol(); j++){
@@ -152,7 +152,7 @@ public class Matrix {
         return result;
     }
 
-    static Matrix multiplyMatrix(Matrix a, Matrix b){
+    public static Matrix multiplyMatrix(Matrix a, Matrix b){
         Matrix result = new Matrix(a.getRow(), b.getCol());
         for (int i = 0; i< a.getRow(); i++){
             for (int j=0; j< b.getCol(); j++){
@@ -164,7 +164,7 @@ public class Matrix {
         return result;
     }
 
-    static Matrix multMatrixByK(double k, Matrix a){
+    public static Matrix multMatrixByK(double k, Matrix a){
         Matrix result = new Matrix(a.getRow(), a.getCol());
         for (int i = 0; i< a.getRow(); i++){
             for (int j=0; j< a.getCol(); j++){
@@ -174,7 +174,7 @@ public class Matrix {
         return result;
     }
 
-    static Matrix transpose(Matrix a) {
+    public static Matrix transpose(Matrix a) {
         Matrix result = new Matrix(a.getCol(), a.getRow());
         for (int i = 0; i < a.getRow(); i++) {
             for (int j = 0; j < a.getCol(); j++) {
