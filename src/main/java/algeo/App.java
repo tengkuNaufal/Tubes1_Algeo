@@ -49,8 +49,11 @@ public class App {
                     int metode = sc.nextInt();
                     if (metode == 1) {
                         solver.gauss(A1);
+                        solver.gaussJordan(A1);
+                        solver.solveFromReduced(A1);
                     } else {
                         solver.gaussJordan(A1);
+                        solver.solveFromReduced(A1);
                     }
                     break;
 

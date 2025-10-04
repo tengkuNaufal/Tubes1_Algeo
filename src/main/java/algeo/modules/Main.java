@@ -73,7 +73,6 @@ public class Main {
                     Regresi regresi = new Regresi();
                     int n = sc.nextInt();
                     int k = sc.nextInt();
-                    regresi.Regression(n, k);
                     break;
 
                 case 6:

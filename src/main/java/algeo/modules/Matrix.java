@@ -72,12 +72,12 @@ public class Matrix {
 
     public static Matrix readMatrixRegresi(Scanner in, int n, int k){
         int row = n+1;
-        int col = k;
+        int col = k+1;
 
         Matrix m = new Matrix(row, col);
         for (int i = 0; i < row; i++) {
             for (int j = 0; j < col; j++) {
-                if (i != row-1 && j >0){
+                if (i != row-1 || j ==0){
                     m.setElmt(in.nextDouble(), i, j);
                 } else {
                     m.setElmt(0, i, j);
