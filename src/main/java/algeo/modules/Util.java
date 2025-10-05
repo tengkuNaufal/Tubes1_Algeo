@@ -232,4 +232,10 @@ public class Util {
         for (int i = 0; i < n; i++) pow *= x;
         return pow;
     }
+
+    public static void printSolution(double[] solusi) {
+        for (int i = 0; i < solusi.length; i++) {
+            System.out.println("x" + (i+1) + " = " + solusi[i]);
+        }
+    }
 }

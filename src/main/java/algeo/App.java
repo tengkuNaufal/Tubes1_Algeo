@@ -44,16 +44,22 @@ public class App {
                     }
                     Spl solver = new Spl();
                     System.out.println("Pilih metode SPL:");
-                    System.out.println("1. Gauss");
-                    System.out.println("2. Gauss-Jordan");
+                    System.out.println("1. Eliminasi Gauss");
+                    System.out.println("2. Eliminasi Gauss-Jordan");
+                    System.out.println("3. Kaidah Cramer");
+                    System.out.println("4. Metode Invers");
                     int metode = sc.nextInt();
                     if (metode == 1) {
                         solver.gauss(A1);
                         solver.gaussJordan(A1);
                         solver.solveFromReduced(A1);
-                    } else {
+                    } else if (metode == 2){
                         solver.gaussJordan(A1);
                         solver.solveFromReduced(A1);
+                    } else if (metode == 3){
+                        solver.cramer(A1);
+                    } else if (metode == 4){
+                        solver.matrixBalikan(A1);
                     }
                     break;
 
