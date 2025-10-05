@@ -147,13 +147,13 @@ public class Spl {
         }
 
         // Kasus determinan A = 0 (tidak bisa dilanjut karena pembangian dengan 0)
-        float detA = Util.determinan(A);
+        double detA = Util.determinan(A);
         if (detA == 0) {
             System.out.println("Tidak dapat menggunakan metode Cramer: determinan = 0, tidak dapat melakukan pembagian");
             return;
         }
 
-        float[] solusi = new float[n];
+        double[] solusi = new double[n];
         for (int col = 0; col < n; col++) {
             Matrix Ax = new Matrix(n, n);
             // copy A ke Ax
@@ -168,7 +168,7 @@ public class Spl {
             }
 
             // pperhitungan determinan Ax [A1,A2,...] & solusi
-            float detAx = Util.determinan(Ax);
+            double detAx = Util.determinan(Ax);
             solusi[col] = detAx / detA;
         }
 
@@ -197,7 +197,7 @@ public class Spl {
         }
 
         // Kasus determinan a = 0 (tidak bisa dilanjut karena pembangian dengan 0)
-        float det = Util.determinan(a);
+        double det = Util.determinan(a);
         if (det == 0) {
             System.out.println("Tidak dapat menggunakan metode matriks balikan: determinan = 0, SPL tidak memiliki solusi unik");
             return;
@@ -209,7 +209,7 @@ public class Spl {
         // Hitung X = A^-1 * B
         Matrix x = A.multiplyMatrix(Ainv, b);
 
-        float[] solusi = new float[n];
+        double[] solusi = new double[n];
         for (int i = 0; i < n; i++) {
             solusi[i] = x.getElmt(i, 0);
         }

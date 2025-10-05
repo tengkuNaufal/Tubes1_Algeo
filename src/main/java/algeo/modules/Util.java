@@ -233,7 +233,7 @@ public class Util {
         return pow;
     }
 
-    public static void printSolution(float[] solusi) {
+    public static void printSolution(double[] solusi) {
         for (int i = 0; i < solusi.length; i++) {
             System.out.println("x" + (i+1) + " = " + solusi[i]);
         }
