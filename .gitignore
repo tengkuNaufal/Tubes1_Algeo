@@ -1,2 +1,4 @@
 target/
 .idea/
+.gitignore
+src/main/java/algeo/modules/Main.java
