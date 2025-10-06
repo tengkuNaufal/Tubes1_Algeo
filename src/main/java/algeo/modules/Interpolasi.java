@@ -9,7 +9,7 @@ public class Interpolasi {
                 else n.setElmt(Util.powdouble(m.getElmt(i, 0), j), i, j);
             }
         }
-        m.printMatrix(n.getRow(), n.getCol());
+        m.printMatrix();
         Spl.gauss(n);
         double[] result = Spl.solveEquationUnique(n); //butuh fungsi untuk mencari persamaan
         return result; //ganti jadi hasil persamaan

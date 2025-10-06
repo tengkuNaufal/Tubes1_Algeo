@@ -1,6 +1,9 @@
 package algeo.modules;
 
+import java.util.Arrays;
+
 public class Spl {
+    private static final double EPSILON = 1e-9;
     public static boolean isTidakAdaSolusi(Matrix a){
         int i,j;
         for (i = 0; i<a.getRow(); i++){
@@ -28,22 +31,30 @@ public class Spl {
     }
 
     public static void eliminateBelow(Matrix a, int i){
-        for (int j = i+1; j<a.getRow(); j++){
+        for (int j = i + 1; j < a.getRow(); j++){
+            // Pengali (Multiplier)
             double pengali = a.getElmt(j, i);
-            if (a.getElmt(j, i)!=0) {
+
+            // Cek dengan toleransi
+            if (Math.abs(pengali) > EPSILON) {
                 for (int k = 0; k < a.getCol(); k++) {
-                    a.setElmt(a.getElmt(j, k) - (pengali*a.getElmt(i, k)), j, k);
+                    // Rj = Rj - pengali * Ri
+                    a.setElmt(a.getElmt(j, k) - (pengali * a.getElmt(i, k)), j, k);
                 }
             }
         }
     }
 
     public static void eliminateAbove(Matrix a, int i){
-        for (int j = 0; j<i; j++){
+        for (int j = 0; j < i; j++){
+            // Pengali (Multiplier)
             double pengali = a.getElmt(j, i);
-            if (a.getElmt(j, i)!=0) {
+
+            // Cek dengan toleransi
+            if (Math.abs(pengali) > EPSILON) {
                 for (int k = 0; k < a.getCol(); k++) {
-                    a.setElmt(a.getElmt(j, k) - (pengali*a.getElmt(i, k)), j, k);
+                    // Rj = Rj - pengali * Ri
+                    a.setElmt(a.getElmt(j, k) - (pengali * a.getElmt(i, k)), j, k);
                 }
             }
         }
@@ -75,10 +86,10 @@ public class Spl {
                 }
             }
             Util.normalisasiMatrix(A, i);
-            A.printMatrix(A.getRow(),A.getCol());
+            A.printMatrix();
             System.out.println(" ");
             eliminateBelow(A, i);
-            A.printMatrix(A.getRow(),A.getCol());
+            A.printMatrix();
             System.out.println(" ");
         }
     }
@@ -87,24 +98,24 @@ public class Spl {
         for (int i = 0; i < A.getRow(); i++) {
             if (A.getElmt(i, i)==0) {
                 for (int r = i; r<A.getRow(); r++) {
-                    if (A.getElmt(r, i)==0) {
+                    if (A.getElmt(r, i)!=0) {
                         Util.swapRows(A, i, r);
                         break;
                     }
                 }
             }
             Util.normalisasiMatrix(A, i);
-            A.printMatrix(A.getRow(),A.getCol());
+            A.printMatrix();
             System.out.println(" ");
             eliminateBelow(A, i);
-            A.printMatrix(A.getCol(),A.getCol());
+            A.printMatrix();
             System.out.println(" ");
         }
 
         if (!isTidakAdaSolusi(A)){
-            for (int i = 1; i < A.cols-1; i++){
+            for (int i = A.getRow() - 1; i >= 0; i--) {
                 eliminateAbove(A,i);
-                A.printMatrix(A.rows,A.cols);
+                A.printMatrix();
                 System.out.println(" ");
             }
         }
@@ -113,4 +124,194 @@ public class Spl {
         }
 
     }
+
+    public static void cramer(Matrix a) {
+        int n = a.getRow();
+        int m = a.getCol();
+
+        // Kasus matrix salah ukuran (tidak bisa dilanjut)
+        if (m != n + 1) {
+            System.out.println("Tidak dapat menggunakan metode Cramer: Matrix harus berukuran n * (n+1)");
+            return;
+        }
+
+        // Pisahkan matrix A dengan b
+        Matrix A = new Matrix(n, n);
+        Matrix b = new Matrix(n, 1);
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                A.setElmt(a.getElmt(i, j), i, j);
+            }
+            b.setElmt(a.getElmt(i, n), i, 0);
+        }
+
+        // Kasus determinan A = 0 (tidak bisa dilanjut karena pembangian dengan 0)
+        double detA = Util.determinan(A);
+        if (detA == 0) {
+            System.out.println("Tidak dapat menggunakan metode Cramer: determinan = 0, tidak dapat melakukan pembagian");
+            return;
+        }
+
+        double[] solusi = new double[n];
+        for (int col = 0; col < n; col++) {
+            Matrix Ax = new Matrix(n, n);
+            // copy A ke Ax
+            for (int i = 0; i < n; i++) {
+                for (int j = 0; j < n; j++) {
+                    Ax.setElmt(A.getElmt(i, j), i, j);
+                }
+            }
+            // ganti kolom col dengan b
+            for (int i = 0; i < n; i++) {
+                Ax.setElmt(b.getElmt(i, 0), i, col);
+            }
+
+            // pperhitungan determinan Ax [A1,A2,...] & solusi
+            double detAx = Util.determinan(Ax);
+            solusi[col] = detAx / detA;
+        }
+
+            Util.printSolution(solusi);
+    }
+
+        public static void matrixBalikan(Matrix a) {
+        int n = a.getRow();
+        int m = a.getCol();
+
+        // Kasus matrix salah ukuran (tidak bisa dilanjut)
+        if (m != n + 1) {
+            System.out.println("Tidak dapat menggunakan metode matriks balikan: Matrix harus berukuran n * (n+1)");
+            return;
+        }
+
+        // Pisahkan matrix A dengan b
+        Matrix A = new Matrix(n, n);
+        Matrix b = new Matrix(n, 1);
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                A.setElmt(a.getElmt(i, j), i, j);
+            }
+            b.setElmt(a.getElmt(i, n), i, 0);
+        }
+
+        // Kasus determinan a = 0 (tidak bisa dilanjut karena pembangian dengan 0)
+        double det = Util.determinan(a);
+        if (det == 0) {
+            System.out.println("Tidak dapat menggunakan metode matriks balikan: determinan = 0, SPL tidak memiliki solusi unik");
+            return;
+        }
+
+        // Hitung A^-1
+        Matrix Ainv = Invers.augment(A);
+
+        // Hitung X = A^-1 * B
+        Matrix x = A.multiplyMatrix(Ainv, b);
+
+        double[] solusi = new double[n];
+        for (int i = 0; i < n; i++) {
+            solusi[i] = x.getElmt(i, 0);
+        }
+
+        Util.printSolution(solusi);
+    }
+
+    // Mencetak hasil SPL dari matriks augmented yang sudah dalam bentuk eselon baris tereduksi (RREF)
+    public static void solveFromReduced(Matrix a) {
+        int n = a.getRow();
+        int m = a.getCol() - 1; // jumlah variabel = kolom - 1
+
+        boolean[] isFreeVar = new boolean[m];
+        Arrays.fill(isFreeVar, true);
+
+        // Cek baris dengan pivot dan tandai variabel yang bukan bebas
+        for (int i = 0; i < n; i++) {
+            int pivotCol = -1;
+            for (int j = 0; j < m; j++) {
+                if (Math.abs(a.getElmt(i, j)) > 1e-9) {
+                    pivotCol = j;
+                    isFreeVar[j] = false;
+                    break;
+                }
+            }
+        }
+
+        // Cek apakah ada baris yang 0 semua kecuali konstanta (=> tidak ada solusi)
+        for (int i = 0; i < n; i++) {
+            boolean allZero = true;
+            for (int j = 0; j < m; j++) {
+                if (Math.abs(a.getElmt(i, j)) > 1e-9) {
+                    allZero = false;
+                    break;
+                }
+            }
+            if (allZero && Math.abs(a.getElmt(i, m)) > 1e-9) {
+                System.out.println("Sistem tidak memiliki solusi.");
+                return;
+            }
+        }
+
+        // Jika semua variabel sudah punya pivot => solusi unik
+        boolean hasFree = false;
+        for (boolean free : isFreeVar) if (free) hasFree = true;
+
+        if (!hasFree) {
+            double[] sol = new double[m];
+            for (int i = 0; i < n; i++) {
+                int pivotCol = -1;
+                for (int j = 0; j < m; j++) {
+                    if (Math.abs(a.getElmt(i, j)) > 1e-9) {
+                        pivotCol = j;
+                        break;
+                    }
+                }
+                if (pivotCol != -1)
+                    sol[pivotCol] = a.getElmt(i, m);
+            }
+            System.out.println("Sistem memiliki solusi unik:");
+            for (int i = 0; i < m; i++) {
+                System.out.printf("x%d = %.6f\n", i + 1, sol[i]);
+            }
+        } else {
+            System.out.println("Sistem memiliki banyak solusi (parametrik):");
+            // tampilkan solusi dalam bentuk parametrik
+            for (int i = 0; i < m; i++) {
+                if (!isFreeVar[i]) {
+                    // x_i = konstanta - (koefisien * variabel bebas)
+                    StringBuilder expr = new StringBuilder();
+                    double konst = 0.0;
+                    int rowWithPivot = -1;
+
+                    // cari baris dengan pivot di kolom ini
+                    for (int r = 0; r < n; r++) {
+                        if (Math.abs(a.getElmt(r, i) - 1.0) < 1e-9) {
+                            rowWithPivot = r;
+                            break;
+                        }
+                    }
+
+                    if (rowWithPivot != -1) {
+                        konst = a.getElmt(rowWithPivot, m);
+                        expr.append(String.format("%.6f", konst));
+
+                        for (int j = 0; j < m; j++) {
+                            if (isFreeVar[j] && Math.abs(a.getElmt(rowWithPivot, j)) > 1e-9) {
+                                double coef = -a.getElmt(rowWithPivot, j);
+                                if (coef >= 0) expr.append(" + ");
+                                else expr.append(" - ");
+                                expr.append(String.format("%.6f", Math.abs(coef)))
+                                        .append("t").append(j + 1);
+                            }
+                        }
+
+                        System.out.println("x" + (i + 1) + " = " + expr);
+                    }
+                } else {
+                    System.out.println("x" + (i + 1) + " = t" + (i + 1) + " (variabel bebas)");
+                }
+            }
+        }
+    }
+
 }

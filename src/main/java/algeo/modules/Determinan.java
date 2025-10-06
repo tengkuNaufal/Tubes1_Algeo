@@ -4,17 +4,29 @@ public class Determinan {
     public static double reduksi(Matrix a){
         int swap = 0;
         for (int i = 0; i < a.getRow(); i++) {
-            if (a.getElmt(i, i)==0) {
-                for (int r = i; r<a.getRow(); r++) {
-                    if (a.getElmt(r, i)!=0) {
+            if (a.getElmt(i, i) == 0) {
+                boolean swapped = false;
+                for (int r = i + 1; r < a.getRow(); r++) {
+                    if (a.getElmt(r, i) != 0) {
                         Util.swapRows(a, i, r);
                         swap++;
+                        swapped = true;
                         break;
                     }
                 }
+                if (!swapped) {
+                    return 0.0;
+                }
             }
-            Spl.eliminateBelow(a, i);
-            a.printMatrix(a.getRow(),a.getCol());
+            for (int j = i+1; j<a.getRow(); j++){
+                double pengali = a.getElmt(j, i)/a.getElmt(i,i);
+                if (a.getElmt(j, i)!=0) {
+                    for (int k = 0; k < a.getCol(); k++) {
+                        a.setElmt(a.getElmt(j, k) - (pengali*a.getElmt(i, k)), j, k);
+                    }
+                }
+            }
+            a.printMatrix();
             System.out.println(" ");
         }
         double sum = a.getElmt(0, 0);
