@@ -2,6 +2,8 @@ package algeo.modules;
 import java.util.Scanner;
 import java.util.ArrayList;
 import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.io.FileNotFoundException;
 
 public class Util {
@@ -114,6 +116,34 @@ public class Util {
         }
     }
 
+    public static void writeFile(String fileName, String message, boolean isAppendFile){
+        try{
+            FileWriter target = new FileWriter(fileName, isAppendFile);
+            target.write(message);
+            target.close();
+        }
+        catch (IOException e){
+            System.out.printf("Terjadi error: %s\n", e.getMessage());
+        }
+    }
+
+    public static void writeFileMatrix(String fileName, Matrix M, boolean isAppendFile){
+        StringBuilder sb = new StringBuilder();
+        for(int i = 0; i < M.getRow(); i++){
+            for (int j = 0; j < M.getCol(); j++){
+                sb.append(formatADBK(M.getElmt(i, j)));
+                if (j == M.getCol()-1) sb.append("\n");
+                else sb.append(" ");
+            }
+        }
+        writeFile(fileName, sb.toString(), isAppendFile);
+    }
+
+    public static String formatADBK(Double d){
+        if (d == Math.floor(d)) return d.toString();
+        else return String.format("%.3f", d).replace(',', '.');
+    }
+    
     public static int countZeroRows(Matrix a){
         int i,j;
         int sum=0;
