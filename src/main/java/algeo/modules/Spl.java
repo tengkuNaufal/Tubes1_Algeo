@@ -75,6 +75,10 @@ public class Spl {
         return solusi;
     }
 
+    public static void gauss(Matrix A, Matrix B){
+        gauss(Util.augmented(A, B));
+    }
+
     public static void gauss(Matrix A){
         for (int i = 0; i < A.getRow(); i++) {
             if (A.getElmt(i, i)==0) {
@@ -92,6 +96,10 @@ public class Spl {
             A.printMatrix();
             System.out.println(" ");
         }
+    }
+
+    public static void gaussJordan(Matrix A, Matrix B){
+        gaussJordan(Util.augmented(A, B));
     }
 
     public static void gaussJordan(Matrix A){
