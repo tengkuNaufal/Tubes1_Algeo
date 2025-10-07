@@ -14,9 +14,18 @@ public class Util {
                 String line = sc.nextLine();
                 if (line.isEmpty()) continue;
                 String[] parse = line.split("\\s+");
+
                 ArrayList<Double> row = new ArrayList<>();
                 for (int i = 0; i < parse.length; i++){
-                    row.add(Double.parseDouble(parse[i]));
+                    if (parse[i].contains("/")){    //error jika pembilang atau penyebut == null
+                        String[] frac = parse[i].split("/");
+                        row.add((Double.parseDouble(frac[0])) / (Double.parseDouble(frac[1])));
+                    }
+                    else if (parse[i].contains(",")){ //error jika pembilang atau penyebut == null
+                        String[] comma = parse[i].split(",");
+                        row.add((Double.parseDouble(comma[0])) + (Double.parseDouble(comma[1])/10));
+                    }
+                    else row.add(Double.parseDouble(parse[i]));
                 }
                 mtemp.add(row);
             }
@@ -101,38 +110,6 @@ public class Util {
             return null;
         } catch (NumberFormatException e) {
             System.out.println("File mengandung nilai non-numerik yang tidak valid.");
-            return null;
-        }
-    }
-
-
-    public static Matrix readFileM(String name){
-        try{
-            File f = new File(name);
-            Scanner sc = new Scanner(f);
-            ArrayList<ArrayList<Double>> mtemp = new ArrayList<>();
-            while (sc.hasNextLine()){
-                String line = sc.nextLine();
-                if (line.isEmpty()) continue;
-                String[] parse = line.split("\\s+");
-                ArrayList<Double> row = new ArrayList<>();
-                for (int i = 0; i < parse.length; i++){
-                    row.add(Double.parseDouble(parse[i]));
-                }
-                mtemp.add(row);
-            }
-            int rows = mtemp.size(), cols = mtemp.get(0).size();
-            Matrix m = new Matrix(rows, cols);
-            for (int i = 0; i < rows; i++){
-                for (int j = 0; j < cols; j++){
-                    m.setElmt(mtemp.get(i).get(j), i, j);
-                }
-            }
-            sc.close();
-            return m;
-        }
-        catch (FileNotFoundException e){
-            System.out.printf("File dengan nama %s tidak ditemukan.\n", name);
             return null;
         }
     }
