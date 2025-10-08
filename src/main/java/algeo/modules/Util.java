@@ -61,7 +61,15 @@ public class Util {
                 String[] parse = line.split("\\s+");
                 ArrayList<Double> row = new ArrayList<>();
                 for (String s : parse) {
-                    row.add(Double.parseDouble(s));
+                    if (s.contains("/")){    //error jika pembilang atau penyebut == null
+                        String[] frac = s.split("/");
+                        row.add((Double.parseDouble(frac[0])) / (Double.parseDouble(frac[1])));
+                    }
+                    else if (s.contains(",")){ //error jika pembilang atau penyebut == null
+                        String[] comma = s.split(",");
+                        row.add((Double.parseDouble(comma[0])) + (Double.parseDouble(comma[1])/10));
+                    }
+                    else row.add(Double.parseDouble(s));
                 }
                 mtemp.add(row);
             }
