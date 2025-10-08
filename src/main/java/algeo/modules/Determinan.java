@@ -2,6 +2,10 @@ package algeo.modules;
 
 public class Determinan {
     public static double reduksi(Matrix a){
+        if (!a.isSquare()) {
+            System.out.println("Matrix harus persegi!");
+            return 0;
+        }
         int swap = 0;
         for (int i = 0; i < a.getRow(); i++) {
             if (a.getElmt(i, i) == 0) {
@@ -33,7 +37,10 @@ public class Determinan {
         for (int i = 1; i < a.getRow(); i++) {
             sum *= a.getDiagonalElmt(i);
         }
-
+        if (sum == 0.0) {
+            System.out.println("Matrix Singular!");
+            return sum;
+        }
         if ((swap % 2 )== 0) {
             return sum;
         } else return -sum;
@@ -41,6 +48,10 @@ public class Determinan {
     }
 
     public static double ekspansi(Matrix m){
+        if (!m.isSquare()) {
+            System.out.println("Matrix harus persegi!");
+            return 0;
+        }
         if      (m.getRow() == 1) return m.getElmt(0, 0);
         else if (m.getRow() == 2) return (m.getElmt(0,0)*m.getElmt(1, 1)) - (m.getElmt(0,1)*m.getElmt(1, 0));
 
@@ -59,6 +70,9 @@ public class Determinan {
                 if (m.getElmt(i, col) == 0) continue;
                 sum += m.getElmt(i, col)*Util.kofaktor(m, i, col);
             }
+        }
+        if (sum == 0.0) {
+            System.out.println("Matrix Singular!");
         }
         return sum;
     }
