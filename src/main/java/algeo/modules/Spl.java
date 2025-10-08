@@ -32,6 +32,9 @@ public class Spl {
 
     public static void eliminateBelow(Matrix a, int i){
         for (int j = i + 1; j < a.getRow(); j++){
+            if (a.getRow() <12 && a.getCol() <12) {
+                a.printMatrix();
+            }
             // Pengali (Multiplier)
             double pengali = a.getElmt(j, i);
 
@@ -41,12 +44,24 @@ public class Spl {
                     // Rj = Rj - pengali * Ri
                     a.setElmt(a.getElmt(j, k) - (pengali * a.getElmt(i, k)), j, k);
                 }
+                if (a.getRow() <12 && a.getCol() <12) {
+                    System.out.println("        |");
+                    System.out.println("        |");
+                    System.out.printf("        |  R%d - %fR%d\n", j + 1, pengali, i + 1);
+                    System.out.println("        |");
+                    System.out.println("        V");
+                    a.printMatrix();
+                    System.out.println();
+                }
             }
         }
     }
 
     public static void eliminateAbove(Matrix a, int i){
         for (int j = 0; j < i; j++){
+            if (a.getRow() <12 && a.getCol() <12) {
+                a.printMatrix();
+            }
             // Pengali (Multiplier)
             double pengali = a.getElmt(j, i);
 
@@ -55,6 +70,15 @@ public class Spl {
                 for (int k = 0; k < a.getCol(); k++) {
                     // Rj = Rj - pengali * Ri
                     a.setElmt(a.getElmt(j, k) - (pengali * a.getElmt(i, k)), j, k);
+                }
+                if (a.getRow() <12 && a.getCol() <12){
+                    System.out.println("        |");
+                    System.out.println("        |");
+                    System.out.printf("        |  R%d - %fR%d\n", j+1, pengali, i+1);
+                    System.out.println("        |");
+                    System.out.println("        V");
+                    a.printMatrix();
+                    System.out.println();
                 }
             }
         }
@@ -86,11 +110,7 @@ public class Spl {
                 }
             }
             Util.normalisasiMatrix(A, i);
-            A.printMatrix();
-            System.out.println(" ");
             eliminateBelow(A, i);
-            A.printMatrix();
-            System.out.println(" ");
         }
     }
 
@@ -105,18 +125,12 @@ public class Spl {
                 }
             }
             Util.normalisasiMatrix(A, i);
-            A.printMatrix();
-            System.out.println(" ");
             eliminateBelow(A, i);
-            A.printMatrix();
-            System.out.println(" ");
         }
 
         if (!isTidakAdaSolusi(A)){
             for (int i = A.getRow() - 1; i >= 0; i--) {
                 eliminateAbove(A,i);
-                A.printMatrix();
-                System.out.println(" ");
             }
         }
         else{
@@ -301,14 +315,14 @@ public class Spl {
                                 if (coef >= 0) expr.append(" + ");
                                 else expr.append(" - ");
                                 expr.append(String.format("%.6f", Math.abs(coef)))
-                                        .append("t").append(j + 1);
+                                        .append("s").append(j + 1);
                             }
                         }
 
                         System.out.println("x" + (i + 1) + " = " + expr);
                     }
                 } else {
-                    System.out.println("x" + (i + 1) + " = t" + (i + 1) + " (variabel bebas)");
+                    System.out.println("x" + (i + 1) + " = s" + (i + 1) + " (variabel bebas)");
                 }
             }
         }

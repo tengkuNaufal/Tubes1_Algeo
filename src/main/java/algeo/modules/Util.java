@@ -126,18 +126,39 @@ public class Util {
 
     // normalisasi -> 0 kan
     public static void swapRows(Matrix a, int n, int m){
+        a.printMatrix();
         for (int j=0; j<a.getCol(); j++){
             double temp = a.getElmt(n, j);
             a.setElmt( a.getElmt(m, j), n, j);
             a.setElmt(temp, m, j);
         }
+        System.out.println("        |");
+        System.out.println("        |");
+        System.out.printf("        |  R%d <-> R%d\n", n+1, m+1);
+        System.out.println("        |");
+        System.out.println("        V");
+        a.printMatrix();
+        System.out.println();
+
     }
 
     public static void normalisasiMatrix(Matrix a, int i) {
         if (a.getElmt(i, i)!=0 && a.getElmt(i, i)!=1) {
+            if (a.getRow() <12 && a.getCol() <12) {
+                a.printMatrix();
+            }
             double pembagi = a.getElmt(i, i);
             for (int j = 0; j < a.getCol(); j++) {
                  a.setElmt(a.getElmt(i, j)/pembagi, i, j);
+            }
+            if (a.getRow() <12 && a.getCol() <12) {
+                System.out.println("        |");
+                System.out.println("        |");
+                System.out.printf("        |  R%d/%f\n", i + 1, pembagi);
+                System.out.println("        |");
+                System.out.println("        V");
+                a.printMatrix();
+                System.out.println();
             }
         }
     }
