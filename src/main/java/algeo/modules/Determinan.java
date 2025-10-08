@@ -1,23 +1,35 @@
 package algeo.modules;
 
 public class Determinan {
-    public static float reduksi(Matrix a){
+    public static double reduksi(Matrix a){
         int swap = 0;
         for (int i = 0; i < a.getRow(); i++) {
-            if (a.getElmt(i, i)==0) {
-                for (int r = i; r<a.getRow(); r++) {
-                    if (a.getElmt(r, i)!=0) {
+            if (a.getElmt(i, i) == 0) {
+                boolean swapped = false;
+                for (int r = i + 1; r < a.getRow(); r++) {
+                    if (a.getElmt(r, i) != 0) {
                         Util.swapRows(a, i, r);
                         swap++;
+                        swapped = true;
                         break;
                     }
                 }
+                if (!swapped) {
+                    return 0.0;
+                }
             }
-            Spl.eliminateBelow(a, i);
-            a.printMatrix(a.getRow(),a.getCol());
+            for (int j = i+1; j<a.getRow(); j++){
+                double pengali = a.getElmt(j, i)/a.getElmt(i,i);
+                if (a.getElmt(j, i)!=0) {
+                    for (int k = 0; k < a.getCol(); k++) {
+                        a.setElmt(a.getElmt(j, k) - (pengali*a.getElmt(i, k)), j, k);
+                    }
+                }
+            }
+            a.printMatrix();
             System.out.println(" ");
         }
-        float sum = a.getElmt(0, 0);
+        double sum = a.getElmt(0, 0);
         for (int i = 1; i < a.getRow(); i++) {
             sum *= a.getDiagonalElmt(i);
         }
@@ -28,11 +40,11 @@ public class Determinan {
 
     }
 
-    public static float ekspansi(Matrix m){
+    public static double ekspansi(Matrix m){
         if      (m.getRow() == 1) return m.getElmt(0, 0);
         else if (m.getRow() == 2) return (m.getElmt(0,0)*m.getElmt(1, 1)) - (m.getElmt(0,1)*m.getElmt(1, 0));
 
-        float sum = 0;
+        double sum = 0;
         int maxRow[] = Util.findMax0Row(m);
         int maxCol[] = Util.findMax0Col(m);
         if (maxRow[1] > maxCol[1]){

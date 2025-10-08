@@ -1,17 +1,17 @@
 package algeo.modules;
 
 public class Interpolasi {
-    public static float[] polinomial(Matrix m){
+    public static double[] polinomial(Matrix m){
         Matrix n = new Matrix(m.getRow(), m.getRow()+1);
         for (int i = 0; i < n.getCol(); i++){
             for (int j = 0; j < n.getCol(); j++){
                 if(j == n.getCol()-1) n.setElmt(m.getElmt(i, 1), i, j);
-                else n.setElmt(Util.powFloat(m.getElmt(i, 0), j), i, j);
+                else n.setElmt(Util.powdouble(m.getElmt(i, 0), j), i, j);
             }
         }
-        m.printMatrix(n.getRow(), n.getCol());
+        m.printMatrix();
         Spl.gauss(n);
-        float[] result = Spl.solveEquationUnique(n); //butuh fungsi untuk mencari persamaan
+        double[] result = Spl.solveEquationUnique(n); //butuh fungsi untuk mencari persamaan
         return result; //ganti jadi hasil persamaan
     }
 
@@ -24,8 +24,8 @@ public class Interpolasi {
         }
 
         // Matriks hasil untuk koordinat x dan y
-        float[][] Bx = new float[n + 1][1];
-        float[][] By = new float[n + 1][1];
+        double[][] Bx = new double[n + 1][1];
+        double[][] By = new double[n + 1][1];
 
         // Titik awal dan akhir
         Bx[0][0] = pt.getElmt(0, 0);
@@ -64,7 +64,7 @@ public class Interpolasi {
 
         // Mengisi kolom terakhir untuk X dan Y
         for (int i = 0; i < num; i++) {
-            float rx, ry;
+            double rx, ry;
 
             if (i == 0) {
                 rx = 6 * pt.getElmt(1, 0) - pt.getElmt(0, 0);
@@ -96,10 +96,10 @@ public class Interpolasi {
         // Hitung titik kontrol Pi dan Qi+1 untuk tiap segmen
         System.out.println("\nTitik kontrol Bezier per segmen:");
         for (int i = 0; i < n; i++) {
-            float Px = (2.0f / 3.0f) * Bx[i][0] + (1.0f / 3.0f) * Bx[i + 1][0];
-            float Py = (2.0f / 3.0f) * By[i][0] + (1.0f / 3.0f) * By[i + 1][0];
-            float Qx = (1.0f / 3.0f) * Bx[i][0] + (2.0f / 3.0f) * Bx[i + 1][0];
-            float Qy = (1.0f / 3.0f) * By[i][0] + (2.0f / 3.0f) * By[i + 1][0];
+            double Px = (2.0f / 3.0f) * Bx[i][0] + (1.0f / 3.0f) * Bx[i + 1][0];
+            double Py = (2.0f / 3.0f) * By[i][0] + (1.0f / 3.0f) * By[i + 1][0];
+            double Qx = (1.0f / 3.0f) * Bx[i][0] + (2.0f / 3.0f) * Bx[i + 1][0];
+            double Qy = (1.0f / 3.0f) * By[i][0] + (2.0f / 3.0f) * By[i + 1][0];
 
             System.out.printf(
                 "Segmen %d: (%.3f, %.3f), (%.3f, %.3f), (%.3f, %.3f), (%.3f, %.3f)%n",
