@@ -2,6 +2,8 @@ package algeo.modules;
 import java.util.Scanner;
 import java.util.ArrayList;
 import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.io.FileNotFoundException;
 
 public class Util {
@@ -14,9 +16,18 @@ public class Util {
                 String line = sc.nextLine();
                 if (line.isEmpty()) continue;
                 String[] parse = line.split("\\s+");
+
                 ArrayList<Double> row = new ArrayList<>();
                 for (int i = 0; i < parse.length; i++){
-                    row.add(Double.parseDouble(parse[i]));
+                    if (parse[i].contains("/")){    //error jika pembilang atau penyebut == null
+                        String[] frac = parse[i].split("/");
+                        row.add((Double.parseDouble(frac[0])) / (Double.parseDouble(frac[1])));
+                    }
+                    else if (parse[i].contains(",")){ //error jika pembilang atau penyebut == null
+                        String[] comma = parse[i].split(",");
+                        row.add((Double.parseDouble(comma[0])) + (Double.parseDouble(comma[1])/10));
+                    }
+                    else row.add(Double.parseDouble(parse[i]));
                 }
                 mtemp.add(row);
             }
@@ -50,7 +61,15 @@ public class Util {
                 String[] parse = line.split("\\s+");
                 ArrayList<Double> row = new ArrayList<>();
                 for (String s : parse) {
-                    row.add(Double.parseDouble(s));
+                    if (s.contains("/")){    //error jika pembilang atau penyebut == null
+                        String[] frac = s.split("/");
+                        row.add((Double.parseDouble(frac[0])) / (Double.parseDouble(frac[1])));
+                    }
+                    else if (s.contains(",")){ //error jika pembilang atau penyebut == null
+                        String[] comma = s.split(",");
+                        row.add((Double.parseDouble(comma[0])) + (Double.parseDouble(comma[1])/10));
+                    }
+                    else row.add(Double.parseDouble(s));
                 }
                 mtemp.add(row);
             }
@@ -105,7 +124,34 @@ public class Util {
         }
     }
 
+    public static void writeFile(String fileName, String message, boolean isAppendFile){
+        try{
+            FileWriter target = new FileWriter(fileName, isAppendFile);
+            target.write(message);
+            target.close();
+        }
+        catch (IOException e){
+            System.out.printf("Terjadi error: %s\n", e.getMessage());
+        }
+    }
 
+    public static void writeFileMatrix(String fileName, Matrix M, boolean isAppendFile){
+        StringBuilder sb = new StringBuilder();
+        for(int i = 0; i < M.getRow(); i++){
+            for (int j = 0; j < M.getCol(); j++){
+                sb.append(formatADBK(M.getElmt(i, j)));
+                if (j == M.getCol()-1) sb.append("\n");
+                else sb.append(" ");
+            }
+        }
+        writeFile(fileName, sb.toString(), isAppendFile);
+    }
+
+    public static String formatADBK(Double d){
+        if (d == Math.floor(d)) return d.toString();
+        else return String.format("%.3f", d).replace(',', '.');
+    }
+    
     public static int countZeroRows(Matrix a){
         int i,j;
         int sum=0;

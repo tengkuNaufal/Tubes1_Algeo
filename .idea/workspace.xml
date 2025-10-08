@@ -4,6 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
+    <list default="true" id="8fc5b52f-c386-4d7f-bffa-65933db34291" name="Changes" comment="" />
     <list default="true" id="94000838-6831-47a7-a5c4-a9073688574a" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/src/main/java/algeo/modules/Spl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/algeo/modules/Spl.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/algeo/modules/Util.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/algeo/modules/Util.java" afterDir="false" />
@@ -20,6 +21,11 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="PropertiesComponent"><![CDATA[{
@@ -31,6 +37,16 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)"
   }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/IRK-23/algeo1-tiga-serangkai.git&quot;,
+    &quot;accountId&quot;: &quot;6a8bf972-87f1-40c8-b385-eb724dc1a53c&quot;
+  }
+}</component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "customColor": "",
+  "associatedIndex": 7
 }]]></component>
   <component name="RunManager">
     <configuration default="true" type="JetRunConfigurationType">
