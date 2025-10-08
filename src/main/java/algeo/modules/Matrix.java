@@ -64,7 +64,16 @@ public class Matrix {
         System.out.println("Masukkan elemen matriks (" + row + "x" + col + "):");
         for (int i = 0; i < row; i++) {
             for (int j = 0; j < col; j++) {
-                m.setElmt(in.nextDouble(), i, j);
+                String input = in.next();
+                if (input.contains("/")){    //error jika pembilang atau penyebut == null
+                    String[] frac = input.split("/");
+                    m.setElmt((Double.parseDouble(frac[0])) / (Double.parseDouble(frac[1])), i, j);
+                }
+                else if (input.contains(",")){ //error jika pembilang atau penyebut == null
+                    String[] comma = input.split(",");
+                    m.setElmt((Double.parseDouble(comma[0])) + (Double.parseDouble(comma[1])/10), i, j);
+                }
+                else m.setElmt(Double.parseDouble(input), i, j);
             }
         }
         return m;
@@ -78,7 +87,16 @@ public class Matrix {
         for (int i = 0; i < row; i++) {
             for (int j = 0; j < col; j++) {
                 if (i != row-1 || j ==0){
-                    m.setElmt(in.nextDouble(), i, j);
+                    String input = in.next();
+                    if (input.contains("/")){    //error jika pembilang atau penyebut == null
+                        String[] frac = input.split("/");
+                        m.setElmt((Double.parseDouble(frac[0])) / (Double.parseDouble(frac[1])), i, j);
+                    }
+                    else if (input.contains(",")){ //error jika pembilang atau penyebut == null
+                        String[] comma = input.split(",");
+                        m.setElmt((Double.parseDouble(comma[0])) + (Double.parseDouble(comma[1])/10), i, j);
+                    }
+                    else m.setElmt(Double.parseDouble(input), i, j);
                 } else {
                     m.setElmt(0, i, j);
                 }
