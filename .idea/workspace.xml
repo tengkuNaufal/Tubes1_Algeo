@@ -5,6 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8fc5b52f-c386-4d7f-bffa-65933db34291" name="Changes" comment="" />
+    <list default="true" id="94000838-6831-47a7-a5c4-a9073688574a" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/src/main/java/algeo/modules/Spl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/algeo/modules/Spl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/algeo/modules/Util.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/algeo/modules/Util.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/algeo/modules/Determinan.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/algeo/modules/Determinan.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/algeo/modules/Interpolasi.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/algeo/modules/Interpolasi.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/algeo/modules/Invers.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/algeo/modules/Invers.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/algeo/modules/Matrix.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/algeo/modules/Matrix.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/algeo/modules/Spl.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/algeo/modules/Spl.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/algeo/modules/Util.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/algeo/modules/Util.class" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -18,10 +28,14 @@
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory">{
-  &quot;lastFilter&quot;: {
-    &quot;state&quot;: &quot;OPEN&quot;,
-    &quot;assignee&quot;: &quot;tengkuNaufal&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.App.executor": "Run",
+    "git-widget-placeholder": "F01/Spl",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)"
   }
 }</component>
   <component name="GithubPullRequestsUISettings">{
@@ -34,51 +48,18 @@
   "customColor": "",
   "associatedIndex": 7
 }]]></component>
-  <component name="ProjectId" id="33keL9hmT36hduAAlA93qQvq7xy" />
-  <component name="ProjectViewState">
-    <option name="hideEmptyMiddlePackages" value="true" />
-    <option name="showLibraryContents" value="true" />
-  </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.App.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;F07/ErrorHandling&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
-  }
-}</component>
-  <component name="RecentsManager">
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\Users\Naufal\IdeaProjects\algeo1-tiga-serangkai\.idea" />
-    </key>
-  </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.26830.84" />
-        <option value="bundled-js-predefined-d6986cc7102b-3aa1da707db6-JavaScript-IU-252.26830.84" />
-      </set>
-    </attachedChunks>
+  <component name="RunManager">
+    <configuration default="true" type="JetRunConfigurationType">
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
   </component>
   <component name="TaskManager">
     <servers />
-  </component>
-  <component name="TypeScriptGeneratedFilesManager">
-    <option name="version" value="3" />
-  </component>
-  <component name="Vcs.Log.Tabs.Properties">
-    <option name="TAB_STATES">
-      <map>
-        <entry key="MAIN">
-          <value>
-            <State />
-          </value>
-        </entry>
-      </map>
-    </option>
   </component>
 </project>
