@@ -5,11 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="fec26078-4bbd-441c-9247-5cd1a301e126" name="Changes" comment="Merge branch 'Develop' into F01/Spl&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml&#10;#&#9;target/classes/algeo/modules/Spl.class&#10;#&#9;target/classes/algeo/modules/Util.class">
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/algeo/App.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/algeo/App.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/algeo/modules/Spl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/algeo/modules/Spl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/algeo/modules/Util.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/algeo/modules/Util.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/algeo/modules/Determinan.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/algeo/modules/Determinan.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -76,7 +72,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1760002442300</updated>
-      <workItem from="1760002445298" duration="14796000" />
+      <workItem from="1760002445298" duration="15032000" />
     </task>
     <servers />
   </component>

@@ -1,7 +1,7 @@
 package algeo.modules;
 
 public class Determinan {
-    public static double reduksi(Matrix a){
+    public static double reduksi(Matrix a) {
         if (!a.isSquare()) {
             System.out.println("Matrix harus persegi!");
             return 0;
@@ -22,16 +22,26 @@ public class Determinan {
                     return 0.0;
                 }
             }
-            for (int j = i+1; j<a.getRow(); j++){
-                double pengali = a.getElmt(j, i)/a.getElmt(i,i);
-                if (a.getElmt(j, i)!=0) {
+            for (int j = i + 1; j < a.getRow(); j++) {
+                double pengali = a.getElmt(j, i) / a.getElmt(i, i);
+                if (a.getElmt(j, i) != 0) {
+                    if (a.getRow() < 12 && a.getCol() < 12) {
+                        a.printMatrix();
+                    }
                     for (int k = 0; k < a.getCol(); k++) {
-                        a.setElmt(a.getElmt(j, k) - (pengali*a.getElmt(i, k)), j, k);
+                        a.setElmt(a.getElmt(j, k) - (pengali * a.getElmt(i, k)), j, k);
+                    }
+                    if (a.getRow() < 12 && a.getCol() < 12) {
+                        System.out.println("        |");
+                        System.out.println("        |");
+                        System.out.printf("        |  R%d - %fR%d -> R%d\n", j + 1, pengali, i + 1, j + 1);
+                        System.out.println("        |");
+                        System.out.println("        V");
+                        a.printMatrix();
+                        System.out.println();
                     }
                 }
             }
-            a.printMatrix();
-            System.out.println(" ");
         }
         double sum = a.getElmt(0, 0);
         for (int i = 1; i < a.getRow(); i++) {
@@ -41,13 +51,27 @@ public class Determinan {
             System.out.println("Matrix Singular!");
             return sum;
         }
-        if ((swap % 2 )== 0) {
+        System.out.printf("((-1)^(%d)).", swap);
+        boolean printed = false;
+        for (int i = 1; i < a.getRow(); i++) {
+            if (printed) {
+                System.out.printf(".(%.3f)", a.getDiagonalElmt(i));
+            } else {
+                System.out.printf("(%.3f)", a.getDiagonalElmt(i));
+                printed = true;
+            }
+        }
+        if ((swap % 2) == 0) {
+            System.out.printf("= %.3f\n", sum);
             return sum;
-        } else return -sum;
+        } else {
+            System.out.printf("= %.3f\n", -sum);
+            return -sum;
+        }
 
     }
 
-    public static double ekspansi(Matrix m){
+        public static double ekspansi(Matrix m){
         if (!m.isSquare()) {
             System.out.println("Matrix harus persegi!");
             return 0;
