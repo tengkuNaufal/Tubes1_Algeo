@@ -7,7 +7,7 @@ public class Regresi {
     //Pre-kondisi : Matrix a adalah matrix sesuai persamaan dan matrix b adalah matrix hasil (nilai y)
     public static Matrix normalEquation(Matrix a, Matrix b){
         Matrix result = Matrix.multiplyMatrix(Matrix.multiplyMatrix(Invers.augment(Matrix.multiplyMatrix(Matrix.transpose(a), a)), Matrix.transpose(a)), b);
-        result.printMatrix(result.getRow(),  result.getCol());
+        result.printMatrix();
         return result;
     }
     // Generate semua kombinasi eksponen monomial
@@ -53,53 +53,59 @@ public class Regresi {
         return X;
     }
 
-    public static void Regression(int n, int k){
+    public static void Regression(int n, int k, Matrix A) {
         Matrix a = new Matrix(n,k);
         Matrix b = new Matrix(n,1);
         for (int i=0; i<n;i++){
             for(int j=0; j<k+1; j++){
                 if (j == k){
-                    b.setElmt(scan.nextDouble(), i, 0);
+                    b.setElmt(A.getElmt(i,j), i, 0);
                 } else {
-                    a.setElmt(scan.nextDouble(), i, j);
+                    a.setElmt(A.getElmt(i,j), i, j);
                 }
             }
         }
-        int m = scan.nextInt();
+        int m = (int) A.getElmt(n, 0);
+        List<int[]> exps = getExponentCombinations(k, m);
         if (m==1){
             Matrix M = normalEquation(a,b);
-            M.printMatrix(m+1,0);
+            printPolynomialEquation(M, exps);
         }
         else {
             Matrix X = normalEquation(buildDesignMatrix(a,m),b);
-            X.printMatrix(m+1,0);
+            printPolynomialEquation(X, exps);
         }
 
     }
 
-    public static void printPolinom(Matrix a, int m, int k){
-        if (k == 1){
-            for (int i = 0; i<= m; i++){
-                if (i== 0){
-                    System.out.printf("%.3f ", a.getElmt(i,0));
-                }
-                else if (i==1){
-                    if (a.getElmt(i,0)>0){
-                        System.out.printf("+%.3fx ", a.getElmt(i,0));
-                    }
-                    else {
-                        System.out.printf("%.3fx ", a.getElmt(i, 0));
-                    }
-                }
-                else {
-                    if (a.getElmt(i,0)>0){
-                       System.out.printf("+%.3fx^%d ", a.getElmt(i,0), i);
-                    }
-                    else {
-                        System.out.printf("%.3fx^%d ", a.getElmt(i, 0), i);
-                    }
+    private static void printPolynomialEquation(Matrix coeffs, List<int[]> exps) {
+        System.out.print("Persamaan regresi: ŷ = ");
+        boolean first = true;
+
+        for (int i = 0; i < coeffs.getRow(); i++) {
+            double c = coeffs.getElmt(i, 0);
+            int[] exp = exps.get(i);
+
+            if (Math.abs(c) < 1e-10) continue; // lewati koefisien nol
+
+            if (!first) {
+                if (c >= 0) System.out.print(" + ");
+                else System.out.print(" - ");
+            } else {
+                if (c < 0) System.out.print("-");
+                first = false;
+            }
+
+            System.out.printf("%.6f", Math.abs(c));
+
+            // tampilkan variabel yang eksponennya > 0
+            for (int j = 0; j < exp.length; j++) {
+                if (exp[j] > 0) {
+                    System.out.print("*x" + (j + 1));
+                    if (exp[j] > 1) System.out.print("^" + exp[j]);
                 }
             }
         }
+        System.out.println();
     }
 }

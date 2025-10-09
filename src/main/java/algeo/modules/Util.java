@@ -1,6 +1,157 @@
 package algeo.modules;
+import java.util.Scanner;
+import java.util.ArrayList;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.FileNotFoundException;
 
 public class Util {
+    public static Matrix readFileM(String name){
+        try{
+            File f = new File(name);
+            Scanner sc = new Scanner(f);
+            ArrayList<ArrayList<Double>> mtemp = new ArrayList<>();
+            while (sc.hasNextLine()){
+                String line = sc.nextLine();
+                if (line.isEmpty()) continue;
+                String[] parse = line.split("\\s+");
+
+                ArrayList<Double> row = new ArrayList<>();
+                for (int i = 0; i < parse.length; i++){
+                    if (parse[i].contains("/")){    //error jika pembilang atau penyebut == null
+                        String[] frac = parse[i].split("/");
+                        row.add((Double.parseDouble(frac[0])) / (Double.parseDouble(frac[1])));
+                    }
+                    else if (parse[i].contains(",")){ //error jika pembilang atau penyebut == null
+                        String[] comma = parse[i].split(",");
+                        row.add((Double.parseDouble(comma[0])) + (Double.parseDouble(comma[1])/10));
+                    }
+                    else row.add(Double.parseDouble(parse[i]));
+                }
+                mtemp.add(row);
+            }
+            int rows = mtemp.size(), cols = mtemp.get(0).size();
+            Matrix m = new Matrix(rows, cols);
+            for (int i = 0; i < rows; i++){
+                for (int j = 0; j < cols; j++){
+                    m.setElmt(mtemp.get(i).get(j), i, j);
+                }
+            }
+            sc.close();
+            return m;
+        }
+        catch (FileNotFoundException e){
+            System.out.printf("File dengan nama %s tidak ditemukan.\n", name);
+            return null;
+        }
+    }
+
+    public static Matrix readFileMRegression(String name) {
+        try {
+            File f = new File(name);
+            Scanner sc = new Scanner(f);
+
+            ArrayList<ArrayList<Double>> mtemp = new ArrayList<>();
+
+            while (sc.hasNextLine()) {
+                String line = sc.nextLine().trim();
+                if (line.isEmpty()) continue;
+
+                String[] parse = line.split("\\s+");
+                ArrayList<Double> row = new ArrayList<>();
+                for (String s : parse) {
+                    if (s.contains("/")){    //error jika pembilang atau penyebut == null
+                        String[] frac = s.split("/");
+                        row.add((Double.parseDouble(frac[0])) / (Double.parseDouble(frac[1])));
+                    }
+                    else if (s.contains(",")){ //error jika pembilang atau penyebut == null
+                        String[] comma = s.split(",");
+                        row.add((Double.parseDouble(comma[0])) + (Double.parseDouble(comma[1])/10));
+                    }
+                    else row.add(Double.parseDouble(s));
+                }
+                mtemp.add(row);
+            }
+
+            sc.close();
+
+            if (mtemp.isEmpty()) {
+                System.out.println("File kosong atau tidak mengandung data matriks.");
+                return null;
+            }
+
+            // Ambil jumlah kolom dari baris pertama
+            int cols = mtemp.get(0).size();
+            int rows = mtemp.size();
+
+            // Ambil baris terakhir (nilai m)
+            ArrayList<Double> lastRow = mtemp.get(rows - 1);
+
+            if (lastRow.size() == 1) {
+                // Jika hanya berisi 1 angka (m)
+                double m = lastRow.get(0);
+                ArrayList<Double> modifiedLastRow = new ArrayList<>();
+
+                // Kolom pertama isi m, sisanya nol
+                modifiedLastRow.add(m);
+                for (int j = 1; j < cols; j++) {
+                    modifiedLastRow.add(0.0);
+                }
+
+                mtemp.set(rows - 1, modifiedLastRow);
+            } else if (lastRow.size() != cols) {
+                System.out.println("Format file tidak konsisten: jumlah kolom tidak sama.");
+                return null;
+            }
+
+            // Buat matrix hasil akhir
+            Matrix matrix = new Matrix(rows, cols);
+            for (int i = 0; i < rows; i++) {
+                for (int j = 0; j < cols; j++) {
+                    matrix.setElmt(mtemp.get(i).get(j), i, j);
+                }
+            }
+
+            return matrix;
+
+        } catch (FileNotFoundException e) {
+            System.out.printf("File dengan nama %s tidak ditemukan.\n", name);
+            return null;
+        } catch (NumberFormatException e) {
+            System.out.println("File mengandung nilai non-numerik yang tidak valid.");
+            return null;
+        }
+    }
+
+    public static void writeFile(String fileName, String message, boolean isAppendFile){
+        try{
+            FileWriter target = new FileWriter(fileName, isAppendFile);
+            target.write(message);
+            target.close();
+        }
+        catch (IOException e){
+            System.out.printf("Terjadi error: %s\n", e.getMessage());
+        }
+    }
+
+    public static void writeFileMatrix(String fileName, Matrix M, boolean isAppendFile){
+        StringBuilder sb = new StringBuilder();
+        for(int i = 0; i < M.getRow(); i++){
+            for (int j = 0; j < M.getCol(); j++){
+                sb.append(formatADBK(M.getElmt(i, j)));
+                if (j == M.getCol()-1) sb.append("\n");
+                else sb.append(" ");
+            }
+        }
+        writeFile(fileName, sb.toString(), isAppendFile);
+    }
+
+    public static String formatADBK(Double d){
+        if (d == Math.floor(d)) return d.toString();
+        else return String.format("%.3f", d).replace(',', '.');
+    }
+    
     public static int countZeroRows(Matrix a){
         int i,j;
         int sum=0;
@@ -21,18 +172,39 @@ public class Util {
 
     // normalisasi -> 0 kan
     public static void swapRows(Matrix a, int n, int m){
+        a.printMatrix();
         for (int j=0; j<a.getCol(); j++){
             double temp = a.getElmt(n, j);
             a.setElmt( a.getElmt(m, j), n, j);
             a.setElmt(temp, m, j);
         }
+        System.out.println("        |");
+        System.out.println("        |");
+        System.out.printf("        |  R%d <-> R%d\n", n+1, m+1);
+        System.out.println("        |");
+        System.out.println("        V");
+        a.printMatrix();
+        System.out.println();
+
     }
 
     public static void normalisasiMatrix(Matrix a, int i) {
         if (a.getElmt(i, i)!=0 && a.getElmt(i, i)!=1) {
+            if (a.getRow() <12 && a.getCol() <12) {
+                a.printMatrix();
+            }
             double pembagi = a.getElmt(i, i);
-            for (int j = 0; j < a.cols; j++) {
+            for (int j = 0; j < a.getCol(); j++) {
                  a.setElmt(a.getElmt(i, j)/pembagi, i, j);
+            }
+            if (a.getRow() <12 && a.getCol() <12) {
+                System.out.println("        |");
+                System.out.println("        |");
+                System.out.printf("        |  R%d/%f\n", i + 1, pembagi);
+                System.out.println("        |");
+                System.out.println("        V");
+                a.printMatrix();
+                System.out.println();
             }
         }
     }
@@ -126,5 +298,11 @@ public class Util {
         double pow = 1;
         for (int i = 0; i < n; i++) pow *= x;
         return pow;
+    }
+
+    public static void printSolution(double[] solusi) {
+        for (int i = 0; i < solusi.length; i++) {
+            System.out.println("x" + (i+1) + " = " + solusi[i]);
+        }
     }
 }
