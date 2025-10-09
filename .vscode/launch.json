@@ -1,25 +1,25 @@
 {
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "type": "java",
-            "name": "AppFX",
-            "request": "launch",
-            "mainClass": "algeo.AppFX",
-            "projectName": "matrix-calculator"
-        },
-        {
-            "type": "java",
-            "name": "Run GUI",
-            "request": "launch",
-            "mainClass": "algeo.gui.AppFX",
-            "vmArgs": "--module-path \"C:/javafx-sdk-25/lib\" --add-modules javafx.controls,javafx.fxml"
-        },
-        {
-            "type": "java",
-            "name": "Run CLI",
-            "request": "launch",
-            "mainClass": "algeo.App"
-        }
-    ]
+  "version": "0.2.0",
+  "configurations": [
+    {
+        "type": "java",
+        "name": "AppFX",
+        "request": "launch",
+        "mainClass": "algeo.AppFX",
+        "projectName": "matrix-calculator"
+    },
+    {
+        "type": "java",
+        "name": "Run GUI",
+        "request": "launch",
+        "mainClass": "algeo.gui.AppFX",
+        "vmArgs": "--module-path \"C:/javafx-sdk-21/lib\" --add-modules javafx.controls,javafx.fxml"
+    },
+    {
+        "type": "java",
+        "name": "Run CLI",
+        "request": "launch",
+        "mainClass": "algeo.App"
+    }
+]
 }
