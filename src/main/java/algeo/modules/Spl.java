@@ -4,6 +4,12 @@ import java.util.Arrays;
 
 public class Spl {
     private static final double EPSILON = 1e-9;
+
+    /**
+    * function to check if the matrix has no solution
+    *
+    * @param a : matrix row echelon form
+     */
     public static boolean isTidakAdaSolusi(Matrix a){
         int i,j;
         for (i = 0; i<a.getRow(); i++){
@@ -30,16 +36,23 @@ public class Spl {
         return variabel > rank;
     }
 
+    /**
+     * function to eliminate matrix element below the leading one
+     *
+     * @param a : input matrix
+     * @param i : the row that contains the leading one
+     */
     public static void eliminateBelow(Matrix a, int i){
         for (int j = i + 1; j < a.getRow(); j++){
-            if (a.getRow() <12 && a.getCol() <12) {
-                a.printMatrix();
-            }
             // Pengali (Multiplier)
             double pengali = a.getElmt(j, i);
 
             // Cek dengan toleransi
             if (Math.abs(pengali) > EPSILON) {
+                if (a.getRow() <12 && a.getCol() <12) {
+                    a.printMatrix();
+                    System.out.println();
+                }
                 for (int k = 0; k < a.getCol(); k++) {
                     // Rj = Rj - pengali * Ri
                     a.setElmt(a.getElmt(j, k) - (pengali * a.getElmt(i, k)), j, k);
@@ -47,7 +60,7 @@ public class Spl {
                 if (a.getRow() <12 && a.getCol() <12) {
                     System.out.println("        |");
                     System.out.println("        |");
-                    System.out.printf("        |  R%d - %fR%d\n", j + 1, pengali, i + 1);
+                    System.out.printf("        |  R%d - %fR%d -> R%d\n", j + 1, pengali, i + 1, j+1);
                     System.out.println("        |");
                     System.out.println("        V");
                     a.printMatrix();
@@ -57,6 +70,12 @@ public class Spl {
         }
     }
 
+    /**
+     * function to eliminate matrix element above the leading one
+     *
+     * @param a : input matrix
+     * @param i : the row that contains the leading one
+     */
     public static void eliminateAbove(Matrix a, int i){
         for (int j = 0; j < i; j++){
             if (a.getRow() <12 && a.getCol() <12) {
@@ -74,7 +93,7 @@ public class Spl {
                 if (a.getRow() <12 && a.getCol() <12){
                     System.out.println("        |");
                     System.out.println("        |");
-                    System.out.printf("        |  R%d - %fR%d\n", j+1, pengali, i+1);
+                    System.out.printf("        |  R%d - %fR%d -> R%d\n", j+1, pengali, i+1, j+1);
                     System.out.println("        |");
                     System.out.println("        V");
                     a.printMatrix();
@@ -122,6 +141,11 @@ public class Spl {
         gaussJordan(Util.augmented(A, B));
     }
 
+    /**
+     * function to solve linear equation with gauss-Jordan method
+     *
+     * @param A : linear equation in an augmented matrix
+     */
     public static void gaussJordan(Matrix A){
         for (int i = 0; i < A.getRow(); i++) {
             if (A.getElmt(i, i)==0) {
@@ -147,6 +171,11 @@ public class Spl {
 
     }
 
+    /**
+     * function to solve linear equation with cramer method
+     *
+     * @param a : linear equation in an augmented n*(n+1) matrix
+     */
     public static void cramer(Matrix a) {
         int n = a.getRow();
         int m = a.getCol();
@@ -189,7 +218,7 @@ public class Spl {
                 Ax.setElmt(b.getElmt(i, 0), i, col);
             }
 
-            // pperhitungan determinan Ax [A1,A2,...] & solusi
+            // perhitungan determinan Ax [A1,A2,...] & solusi
             double detAx = Util.determinan(Ax);
             solusi[col] = detAx / detA;
         }
@@ -197,7 +226,12 @@ public class Spl {
             Util.printSolution(solusi);
     }
 
-        public static void matrixBalikan(Matrix a) {
+    /**
+     * function to solve linear equation with inverse method
+     *
+     * @param a : linear equation in an augmented n*(n+1) matrix
+     */
+    public static void matrixBalikan(Matrix a) {
         int n = a.getRow();
         int m = a.getCol();
 
@@ -239,7 +273,11 @@ public class Spl {
         Util.printSolution(solusi);
     }
 
-    // Mencetak hasil SPL dari matriks augmented yang sudah dalam bentuk eselon baris tereduksi (RREF)
+    /**
+     * function to show linear equation solution from the gauss-Jordan method
+     *
+     * @param a : reduced row echelon form matrix
+     */
     public static void solveFromReduced(Matrix a) {
         int n = a.getRow();
         int m = a.getCol() - 1; // jumlah variabel = kolom - 1

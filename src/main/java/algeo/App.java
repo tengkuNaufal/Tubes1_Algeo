@@ -43,7 +43,7 @@ public class App {
                                         break;
                                 }
                             } catch (Exception e){
-                                System.out.println("Masukan harus berupa angka integer (1-2)!");
+                                System.out.println("Masukan harus berupa angka!");
                                 sc.nextLine();
                             }
 
@@ -119,7 +119,7 @@ public class App {
                         } else {
                             hasilDet = det.ekspansi(A2);
                         }
-                        System.out.println("Determinannya = " + hasilDet);
+                        System.out.println("Determinan = " + hasilDet);
                         break;
 
                     case 3:
@@ -145,9 +145,22 @@ public class App {
                             }
                         }
                         Invers inv = new Invers();
-                        Matrix hasilInv = inv.augment(A3);
-                        System.out.println("Matriks Invers:");
-                        hasilInv.printMatrix();
+                        System.out.println("Pilih metode:");
+                        System.out.println("1. Augment");
+                        System.out.println("2. Adjoint");
+                        int pilihMasukanInv = sc.nextInt();
+                        switch (pilihMasukanInv) {
+                            case 1:
+                                Matrix hasilInv1 = inv.augment(A3);
+                                System.out.println("Matriks Invers:");
+                                hasilInv1.printMatrix();
+                                break;
+                            case 2:
+                                Matrix hasilInv2 = inv.adjoin(A3);
+                                System.out.println("Matriks Invers:");
+                                hasilInv2.printMatrix();
+                                break;
+                        }
                         break;
 
                     case 4:
