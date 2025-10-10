@@ -103,6 +103,21 @@ public class Spl {
         }
     }
 
+    public static void eliminateAboveNoPrint(Matrix a, int i){
+        for (int j = 0; j < i; j++){
+            // Pengali (Multiplier)
+            double pengali = a.getElmt(j, i);
+
+            // Cek dengan toleransi
+            if (Math.abs(pengali) > EPSILON) {
+                for (int k = 0; k < a.getCol(); k++) {
+                    // Rj = Rj - pengali * Ri
+                    a.setElmt(a.getElmt(j, k) - (pengali * a.getElmt(i, k)), j, k);
+                }
+            }
+        }
+    }
+
     public static double[] solveEquationUnique(Matrix a){
         int n = a.getRow();
         int m = a.getCol()-1;
@@ -134,6 +149,17 @@ public class Spl {
             }
             Util.normalisasiMatrix(A, i);
             eliminateBelow(A, i);
+        }
+        printPersamaan(A);
+        if (!isTidakAdaSolusi(A)){
+            for (int i = A.getRow() - 1; i >= 0; i--) {
+                eliminateAboveNoPrint(A,i);
+            }
+            System.out.println(" ");
+            solveFromReduced(A);
+        }
+        else{
+            System.out.println("Tidak ada solusi");
         }
     }
 
@@ -271,6 +297,56 @@ public class Spl {
         }
 
         Util.printSolution(solusi);
+    }
+
+    /**
+     * Menampilkan bentuk persamaan linear dari matriks augmented hasil Gauss
+     *
+     * @param a : matriks augmented setelah eliminasi Gauss
+     */
+    public static void printPersamaan(Matrix a) {
+        int n = a.getRow();
+        int m = a.getCol() - 1; // kolom terakhir = konstanta
+
+        System.out.println("Hasil eliminasi dalam bentuk persamaan linear:");
+        for (int i = 0; i < n; i++) {
+            StringBuilder persamaan = new StringBuilder();
+            boolean adaKoefisien = false;
+
+            for (int j = 0; j < m; j++) {
+                double coef = a.getElmt(i, j);
+
+                if (Math.abs(coef) > EPSILON) {
+                    adaKoefisien = true;
+
+                    // tanda + atau -
+                    if (persamaan.length() > 0) {
+                        if (coef >= 0) persamaan.append(" + ");
+                        else persamaan.append(" - ");
+                    } else if (coef < 0) {
+                        persamaan.append("-");
+                    }
+
+                    // nilai koefisien (tanpa 1)
+                    double absCoef = Math.abs(coef);
+                    if (Math.abs(absCoef - 1.0) > EPSILON)
+                        persamaan.append(String.format("%.4f", absCoef));
+
+                    // variabel xi
+                    persamaan.append("x").append(j + 1);
+                }
+            }
+
+            // konstanta di sisi kanan
+            double konst = a.getElmt(i, m);
+            if (adaKoefisien) {
+                persamaan.append(" = ").append(String.format("%.4f", konst));
+                System.out.println(persamaan);
+            } else if (Math.abs(konst) > EPSILON) {
+                // baris seperti [0 0 0 | c] (tidak konsisten)
+                System.out.printf("0 = %.4f (tidak konsisten)\n", konst);
+            }
+        }
     }
 
     /**
