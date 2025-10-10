@@ -21,6 +21,22 @@ public class Matrix {
         this.mat = new double[b][k];
     }
 
+    // GUI ADDITION //
+    public Matrix(Matrix other) {
+    this.rows = other.rows;
+    this.cols = other.cols;
+    this.mat = new double[rows][cols];
+
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                this.mat[i][j] = other.mat[i][j];
+            }
+        }
+    }
+    // GUI ADDITION //
+    
+
+
     //GETTER
     public int getRow(){
         return this.rows;
