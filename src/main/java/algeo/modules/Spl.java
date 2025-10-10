@@ -147,13 +147,13 @@ public class Spl {
 
     }
 
-    public static void cramer(Matrix a) {
+    public static void cramer(Matrix a, String outputFile) {
         int n = a.getRow();
         int m = a.getCol();
 
         // Kasus matrix salah ukuran (tidak bisa dilanjut)
         if (m != n + 1) {
-            System.out.println("Tidak dapat menggunakan metode Cramer: Matrix harus berukuran n * (n+1)");
+            Util.printW(outputFile, "Tidak dapat menggunakan metode Cramer: Matrix harus berukuran n * (n+1)");
             return;
         }
 
@@ -171,7 +171,7 @@ public class Spl {
         // Kasus determinan A = 0 (tidak bisa dilanjut karena pembangian dengan 0)
         double detA = Util.determinan(A);
         if (detA == 0) {
-            System.out.println("Tidak dapat menggunakan metode Cramer: determinan = 0, tidak dapat melakukan pembagian");
+            Util.printW(outputFile, "Tidak dapat menggunakan metode Cramer: determinan = 0, tidak dapat melakukan pembagian");
             return;
         }
 
@@ -194,16 +194,16 @@ public class Spl {
             solusi[col] = detAx / detA;
         }
 
-            Util.printSolution(solusi);
+            Util.printSolution(solusi, outputFile);
     }
 
-        public static void matrixBalikan(Matrix a) {
+    public static void matrixBalikan(Matrix a, String outputFile) {
         int n = a.getRow();
         int m = a.getCol();
 
         // Kasus matrix salah ukuran (tidak bisa dilanjut)
         if (m != n + 1) {
-            System.out.println("Tidak dapat menggunakan metode matriks balikan: Matrix harus berukuran n * (n+1)");
+            Util.printW(outputFile, "Tidak dapat menggunakan metode matriks balikan: Matrix harus berukuran n * (n+1)");
             return;
         }
 
@@ -221,7 +221,7 @@ public class Spl {
         // Kasus determinan a = 0 (tidak bisa dilanjut karena pembangian dengan 0)
         double det = Util.determinan(a);
         if (det == 0) {
-            System.out.println("Tidak dapat menggunakan metode matriks balikan: determinan = 0, SPL tidak memiliki solusi unik");
+            Util.printW(outputFile, "Tidak dapat menggunakan metode matriks balikan: determinan = 0, SPL tidak memiliki solusi unik");
             return;
         }
 
@@ -236,11 +236,11 @@ public class Spl {
             solusi[i] = x.getElmt(i, 0);
         }
 
-        Util.printSolution(solusi);
+        Util.printSolution(solusi, outputFile);
     }
 
     // Mencetak hasil SPL dari matriks augmented yang sudah dalam bentuk eselon baris tereduksi (RREF)
-    public static void solveFromReduced(Matrix a) {
+    public static void solveFromReduced(Matrix a, String outputFile) {
         int n = a.getRow();
         int m = a.getCol() - 1; // jumlah variabel = kolom - 1
 
@@ -269,7 +269,7 @@ public class Spl {
                 }
             }
             if (allZero && Math.abs(a.getElmt(i, m)) > 1e-9) {
-                System.out.println("Sistem tidak memiliki solusi.");
+                Util.printW(outputFile, "Sistem tidak memiliki solusi.");
                 return;
             }
         }
@@ -291,12 +291,12 @@ public class Spl {
                 if (pivotCol != -1)
                     sol[pivotCol] = a.getElmt(i, m);
             }
-            System.out.println("Sistem memiliki solusi unik:");
+            Util.printW(outputFile, "Sistem memiliki solusi unik:");
             for (int i = 0; i < m; i++) {
-                System.out.printf("x%d = %.6f\n", i + 1, sol[i]);
+                Util.printW(outputFile, String.format("x%d = %.6f\n", i + 1, sol[i]));
             }
         } else {
-            System.out.println("Sistem memiliki banyak solusi (parametrik):");
+            Util.printW(outputFile, "Sistem memiliki banyak solusi (parametrik):");
             // tampilkan solusi dalam bentuk parametrik
             for (int i = 0; i < m; i++) {
                 if (!isFreeVar[i]) {
@@ -327,10 +327,10 @@ public class Spl {
                             }
                         }
 
-                        System.out.println("x" + (i + 1) + " = " + expr);
+                        Util.printW(outputFile, String.format("x" + (i + 1) + " = " + expr));
                     }
                 } else {
-                    System.out.println("x" + (i + 1) + " = s" + (i + 1) + " (variabel bebas)");
+                    Util.printW(outputFile, String.format("x" + (i + 1) + " = s" + (i + 1) + " (variabel bebas)"));
                 }
             }
         }

@@ -163,6 +163,21 @@ public class Util {
         }
     }
 
+    public static void copyFile(String sourceFile, String targetFile){
+        try{
+            File source = new File(sourceFile);
+            Scanner sc = new Scanner(source);
+            while (sc.hasNextLine()){
+                String line = sc.nextLine();
+                writeFile(targetFile, line + "\n", true);
+            }
+        } catch (IOException e){
+            System.out.printf("Terjadi error pada file\n", e.getMessage());
+        }
+
+
+    }
+
     public static String formatADBK(Double d){
         if (d == Math.floor(d)) return d.toString();
         else return String.format("%.3f", d).replace(',', '.');
@@ -295,9 +310,9 @@ public class Util {
         return pow;
     }
 
-    public static void printSolution(double[] solusi) {
+    public static void printSolution(double[] solusi, String outputFile) {
         for (int i = 0; i < solusi.length; i++) {
-            System.out.println("x" + (i+1) + " = " + solusi[i]);
+            Util.printW(outputFile, "x" + (i+1) + " = " + solusi[i]);
         }
     }
 }
