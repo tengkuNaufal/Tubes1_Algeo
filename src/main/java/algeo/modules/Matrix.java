@@ -7,7 +7,7 @@ public class Matrix {
     //ATRIBUT
     private int rows;
     private int cols;
-    private double[][] mat = new double[1001][1001];
+    private double[][] mat = new double[1001][2002];
 
     //KONSTRUKTOR
     public Matrix(){
