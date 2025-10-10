@@ -67,15 +67,23 @@ public class Regresi {
         }
         int m = (int) A.getElmt(n, 0);
         List<int[]> exps = getExponentCombinations(k, m);
-        if (m==1){
-            Matrix M = normalEquation(a,b);
-            printPolynomialEquation(M, exps);
-        }
-        else {
-            Matrix X = normalEquation(buildDesignMatrix(a,m),b);
-            printPolynomialEquation(X, exps);
-        }
 
+        Matrix X = normalEquation(buildDesignMatrix(a,m),b);
+        printPolynomialEquation(X, exps);
+
+        System.out.println("Apakah ingin mencoba input baru dari hasil regresi?");
+        System.out.print("1. Ya\n");
+        System.out.print("2. Tidak");
+        int choice = scan.nextInt();
+        if (choice == 1) {
+            double[] nilaiX = new double[k];
+            for (int i =0; i< k; i++){
+                System.out.print("Nilai x" + (i+1) + ": ");
+                nilaiX[i]= scan.nextDouble();
+            }
+            Regresi.printPolynomialEquationInput(X, exps, nilaiX);
+            Regresi.printHasilPersamaan(k, m, X, nilaiX);
+        }
     }
 
     private static void printPolynomialEquation(Matrix coeffs, List<int[]> exps) {
@@ -107,5 +115,45 @@ public class Regresi {
             }
         }
         System.out.println();
+    }
+
+    private static void printPolynomialEquationInput(Matrix coeffs, List<int[]> exps, double[] variabel) {
+        System.out.print("Persamaan regresi: ŷ = ");
+        boolean first = true;
+
+        for (int i = 0; i < coeffs.getRow(); i++) {
+            double c = coeffs.getElmt(i, 0);
+            int[] exp = exps.get(i);
+
+            if (Math.abs(c) < 1e-10) continue; // lewati koefisien nol
+
+            if (!first) {
+                if (c >= 0) System.out.print(" + ");
+                else System.out.print(" - ");
+            } else {
+                if (c < 0) System.out.print("-");
+                first = false;
+            }
+
+            System.out.printf("%.6f", Math.abs(c));
+
+            // tampilkan variabel yang eksponennya > 0
+            for (int j = 0; j < exp.length; j++) {
+                if (exp[j] > 0) {
+                    System.out.print("*(" + variabel[j] + ")");
+                    if (exp[j] > 1) System.out.print("^" + exp[j]);
+                }
+            }
+        }
+        System.out.println();
+    }
+
+    public static void printHasilPersamaan(int k, int degree, Matrix coeffs, double[] variabel){
+        Matrix a = new Matrix(1, k);
+        for (int j = 0; j < k; j++) {
+            a.setElmt(variabel[j], 0, j);
+        }
+        buildDesignMatrix(a, degree);
+        Matrix.multiplyMatrixPrint(buildDesignMatrix(a, degree), coeffs);
     }
 }
