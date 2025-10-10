@@ -3,25 +3,19 @@ package algeo.modules;
 public class Interpolasi {
     public static double[] polinomial(Matrix m){
         Matrix n = new Matrix(m.getRow(), m.getRow()+1);
-        for (int i = 0; i < n.getCol(); i++){
+        for (int i = 0; i < n.getRow(); i++){
             for (int j = 0; j < n.getCol(); j++){
                 if(j == n.getCol()-1) n.setElmt(m.getElmt(i, 1), i, j);
                 else n.setElmt(Util.powdouble(m.getElmt(i, 0), j), i, j);
             }
         }
-        m.printMatrix();
-        Spl.gauss(n);
-        double[] result = Spl.solveEquationUnique(n); //butuh fungsi untuk mencari persamaan
-        return result; //ganti jadi hasil persamaan
+        Spl.gaussJordan(n);
+        double[] result = Spl.solveEquationUnique(n);
+        return result;
     }
 
-     public static void bezierSpline(Matrix pt) {
+     public static void bezierSpline(Matrix pt, String outputFile) {
         int n = pt.getRow() - 1;
-        // Validasi jumlah titik
-        if (pt.getRow() < 4) {
-            System.out.println("Jumlah titik minimal 4 untuk spline Bezier kubik.");
-            return;
-        }
 
         // Matriks hasil untuk koordinat x dan y
         double[][] Bx = new double[n + 1][1];
@@ -94,21 +88,21 @@ public class Interpolasi {
         }
 
         // Hitung titik kontrol Pi dan Qi+1 untuk tiap segmen
-        System.out.println("\nTitik kontrol Bezier per segmen:");
+        Util.printW(outputFile, "\nTitik kontrol Bezier per segmen:\n");
         for (int i = 0; i < n; i++) {
             double Px = (2.0f / 3.0f) * Bx[i][0] + (1.0f / 3.0f) * Bx[i + 1][0];
             double Py = (2.0f / 3.0f) * By[i][0] + (1.0f / 3.0f) * By[i + 1][0];
             double Qx = (1.0f / 3.0f) * Bx[i][0] + (2.0f / 3.0f) * Bx[i + 1][0];
             double Qy = (1.0f / 3.0f) * By[i][0] + (2.0f / 3.0f) * By[i + 1][0];
 
-            System.out.printf(
+            Util.printW(outputFile, String.format(
                 "Segmen %d: (%.3f, %.3f), (%.3f, %.3f), (%.3f, %.3f), (%.3f, %.3f)%n",
                 i + 1,
                 pt.getElmt(i, 0), pt.getElmt(i, 1),
                 Px, Py,
                 Qx, Qy,
                 pt.getElmt(i + 1, 0), pt.getElmt(i + 1, 1)
-            );
+            ));
         }
     }
 }

@@ -87,7 +87,7 @@ public class Regresi {
     }
 
     private static void printPolynomialEquation(Matrix coeffs, List<int[]> exps) {
-        System.out.print("Persamaan regresi: ŷ = ");
+        System.out.print("Persamaan regresi: y = ");
         boolean first = true;
 
         for (int i = 0; i < coeffs.getRow(); i++) {
@@ -104,7 +104,7 @@ public class Regresi {
                 first = false;
             }
 
-            System.out.printf("%.6f", Math.abs(c));
+            System.out.printf("%.3f", Math.abs(c));
 
             // tampilkan variabel yang eksponennya > 0
             for (int j = 0; j < exp.length; j++) {

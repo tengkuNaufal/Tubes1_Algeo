@@ -48,7 +48,7 @@ public class Determinan {
             sum *= a.getDiagonalElmt(i);
         }
         if (sum == 0.0) {
-            System.out.println("Matrix Singular!");
+            // System.out.println("Matrix Singular!");
             return sum;
         }
         System.out.printf("((-1)^(%d)).", swap);
@@ -96,7 +96,7 @@ public class Determinan {
             }
         }
         if (sum == 0.0) {
-            System.out.println("Matrix Singular!");
+            // System.out.println("Matrix Singular!");
         }
         return sum;
     }
