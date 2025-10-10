@@ -86,7 +86,30 @@ public class App {
             try{
                 int pilihMasukanSpl = sc.nextInt();
                 switch (pilihMasukanSpl) {
-                    case 1 -> A1 = Matrix.readMatrix(sc);
+                    case 1 ->
+                        {
+                            try{
+                                System.out.println("Pilih Jenis Matrix: ");
+                                System.out.println("1. Augmented");
+                                System.out.println("2. Terpisah");
+                                int pilihMatrix = sc.nextInt();
+                                switch (pilihMatrix){
+                                    case 1 -> {
+                                        A1 = Matrix.readMatrix(sc);
+                                        }
+                                    case 2 -> {
+                                        Matrix At1 = Matrix.readMatrix(sc);
+                                        Matrix At2 = Matrix.readMatrix(sc);
+                                        A1 = Util.augmented(At1, At2);
+                                        }
+                                    default -> System.out.println("Pilihan tidak valid."); 
+                                }
+                            } catch (InputMismatchException e){
+                                System.out.println("Input tidak sesuai.");
+                                sc.nextLine();
+                            }
+                        }
+                        
                     case 2 -> A1 = Util.readFileM(sc.next());
                     default -> System.out.println("Pilihan tidak valid.");
                 }
