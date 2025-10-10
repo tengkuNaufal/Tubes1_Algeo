@@ -1,6 +1,8 @@
 package algeo.modules;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 public class Spl {
     private static final double EPSILON = 1e-9;
@@ -156,7 +158,7 @@ public class Spl {
                 eliminateAboveNoPrint(A,i);
             }
             System.out.println(" ");
-            solveFromReduced(A);
+            solveFromReduced(A, null);
         }
         else{
             System.out.println("Tidak ada solusi");
@@ -454,4 +456,216 @@ public class Spl {
         }
     }
 
+// GUI ADDITION //
+    public static class GaussStep {
+            private final Matrix matrix;
+            private final int activeRow;
+            private final String operationDescription;
+
+            public GaussStep(Matrix matrix, int activeRow, String operationDescription) {
+                this.matrix = new Matrix(matrix); // salinan supaya tidak berubah di luar
+                this.activeRow = activeRow;
+                this.operationDescription = operationDescription;
+            }
+
+            public Matrix getMatrix() { return matrix; }
+            public int getActiveRow() { return activeRow; }
+            public String getOperationDescription() { return operationDescription; }
+            
+    }
+
+    public static List<GaussStep> gaussJordanWithSteps(Matrix A) {
+        Matrix m = new Matrix(A); // salinan supaya A tidak berubah
+        List<GaussStep> steps = new ArrayList<>();
+
+        // --- Forward elimination ---
+        for (int i = 0; i < m.getRow(); i++) {
+            // Jika pivot nol → swap
+            if (m.getElmt(i, i) == 0) {
+                for (int r = i; r < m.getRow(); r++) {
+                    if (m.getElmt(r, i) != 0) {
+                        Util.swapRows(m, i, r);
+                        steps.add(new GaussStep(new Matrix(m), i, "Swap R" + (i+1) + " ↔ R" + (r+1)));
+                        break;
+                    }
+                }
+            }
+
+            Util.normalisasiMatrix(m, i);
+            steps.add(new GaussStep(new Matrix(m), i, "Normalize R" + (i+1)));
+
+            eliminateBelow(m, i, steps);
+        }
+
+        // --- Cek apakah ada solusi ---
+        if (isTidakAdaSolusi(m)) {
+            steps.add(new GaussStep(new Matrix(m), -1, "Tidak ada solusi."));
+            return steps;
+        }
+
+        // --- Backward elimination (reduksi ke atas) ---
+        for (int i = m.getRow() - 1; i >= 0; i--) {
+            if (Math.abs(m.getElmt(i, i)) < EPSILON) continue;
+            eliminateAbove(m, i, steps);
+        }
+
+        // --- Simpan hasil akhir ---
+        steps.add(new GaussStep(new Matrix(m), -1, "Matriks dalam bentuk RREF (Selesai)"));
+
+        return steps;
+    }
+
+
+    public static List<GaussStep> gaussWithSteps(Matrix A) {
+        List<GaussStep> steps = new ArrayList<>();
+
+        for (int i = 0; i < A.getRow(); i++) {
+            if (A.getElmt(i, i) == 0) {
+                for (int r = i; r < A.getRow(); r++) {
+                    if (A.getElmt(r, i) != 0) {
+                        Util.swapRows(A, i, r);
+                        steps.add(new GaussStep(A, i, "Swap R" + (i+1) + " ↔ R" + (r+1)));
+                        break;
+                    }
+                }
+            }
+
+            Util.normalisasiMatrix(A, i);
+            steps.add(new GaussStep(A, i, "Normalisasi R" + (i+1)));
+
+            eliminateBelow(A, i, steps);
+        }
+
+        return steps;
+    }
+
+    
+    private static void eliminateBelow(Matrix a, int i, List<GaussStep> steps) {
+        for (int j = i + 1; j < a.getRow(); j++) {
+            double pengali = a.getElmt(j, i);
+            if (Math.abs(pengali) > EPSILON) {
+                for (int k = 0; k < a.getCol(); k++) {
+                    a.setElmt(a.getElmt(j, k) - (pengali * a.getElmt(i, k)), j, k);
+                }
+                steps.add(new GaussStep(a, j, "R" + (j+1) + " ← R" + (j+1) + " - (" + pengali + ")·R" + (i+1)));
+            }
+        }
+    }
+
+    private static void eliminateAbove(Matrix a, int i, List<GaussStep> steps) {
+    for (int j = i - 1; j >= 0; j--) {
+        double pengali = a.getElmt(j, i);
+        if (Math.abs(pengali) > EPSILON) {
+            for (int k = 0; k < a.getCol(); k++) {
+                a.setElmt(a.getElmt(j, k) - (pengali * a.getElmt(i, k)), j, k);
+            }
+            steps.add(new GaussStep(a, j, "R" + (j+1) + " ← R" + (j+1) + " - (" + pengali + ")·R" + (i+1)));
+        }
+    }
 }
+
+
+    public static String solveFromReducedToString(Matrix a) {
+        StringBuilder sb = new StringBuilder();
+        int n = a.getRow();
+        int m = a.getCol() - 1; // kolom terakhir = konstanta
+        boolean[] isFreeVar = new boolean[m];
+        Arrays.fill(isFreeVar, true);
+
+        // Deteksi pivot untuk tiap baris
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                if (Math.abs(a.getElmt(i, j)) > 1e-9) {
+                    isFreeVar[j] = false;
+                    break;
+                }
+            }
+        }
+
+        // Cek baris inkonsisten (semua 0 kecuali konstanta)
+        for (int i = 0; i < n; i++) {
+            boolean allZero = true;
+            for (int j = 0; j < m; j++) {
+                if (Math.abs(a.getElmt(i, j)) > 1e-9) {
+                    allZero = false;
+                    break;
+                }
+            }
+            if (allZero && Math.abs(a.getElmt(i, m)) > 1e-9) {
+                sb.append("Sistem tidak memiliki solusi.\n");
+                return sb.toString();
+            }
+        }
+
+        // Cek apakah ada variabel bebas
+        boolean hasFree = false;
+        for (boolean free : isFreeVar)
+            if (free) hasFree = true;
+
+        // Jika tidak ada variabel bebas → solusi unik
+        if (!hasFree) {
+            double[] sol = new double[m];
+            for (int i = n - 1; i >= 0; i--) {
+                int pivotCol = -1;
+                for (int j = 0; j < m; j++) {
+                    if (Math.abs(a.getElmt(i, j)) > 1e-9) {
+                        pivotCol = j;
+                        break;
+                    }
+                }
+                if (pivotCol != -1) {
+                    double sum = a.getElmt(i, m);
+                    for (int j = pivotCol + 1; j < m; j++) {
+                        sum -= a.getElmt(i, j) * sol[j];
+                    }
+                    sol[pivotCol] = sum / a.getElmt(i, pivotCol);
+                }
+            }
+            sb.append("Sistem memiliki solusi unik:\n");
+            for (int i = 0; i < m; i++) {
+                sb.append(String.format("x%d = %.6f\n", i + 1, sol[i]));
+            }
+        } else {
+            // Solusi parametrik
+            sb.append("Sistem memiliki banyak solusi (parametrik):\n");
+            for (int i = 0; i < m; i++) {
+                if (!isFreeVar[i]) {
+                    StringBuilder expr = new StringBuilder();
+                    double konst = 0.0;
+                    int rowWithPivot = -1;
+                    for (int r = 0; r < n; r++) {
+                        if (Math.abs(a.getElmt(r, i) - 1.0) < 1e-9) {
+                            rowWithPivot = r;
+                            break;
+                        }
+                    }
+                    if (rowWithPivot != -1) {
+                        konst = a.getElmt(rowWithPivot, m);
+                        expr.append(String.format("%.6f", konst));
+                        for (int j = 0; j < m; j++) {
+                            if (isFreeVar[j] && Math.abs(a.getElmt(rowWithPivot, j)) > 1e-9) {
+                                double coef = -a.getElmt(rowWithPivot, j);
+                                expr.append(coef >= 0 ? " + " : " - ");
+                                expr.append(String.format("%.6f", Math.abs(coef)))
+                                    .append("t").append(j + 1);
+                            }
+                        }
+                        sb.append(String.format("x%d = %s\n", i + 1, expr));
+                    }
+                } else {
+                    sb.append(String.format("x%d = t%d (variabel bebas)\n", i + 1, i + 1));
+                }
+            }
+        }
+
+        return sb.toString();
+    }
+
+
+
+
+}
+
+
+// GUI ADDITION //
+

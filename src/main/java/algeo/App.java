@@ -321,8 +321,9 @@ public class App {
         outputFile = "src/test/java/output/regresi_polinomial-berganda.txt";
         Util.writeFile(outputFile, "Metode:\nRegresi Polinomial Berganda\n\nInput:\n", false);
         Util.writeFileMatrixRegresi(outputFile, A5, true);
+        Util.writeFile(outputFile, "\nSolusi:\n", true);
         }
-        Regresi.Regression(n, k, A5);
+        Regresi.Regression(n, k, A5, outputFile);
     }
 
     public static boolean mainRunOutputFile(Scanner sc){
