@@ -220,7 +220,7 @@ public class App {
                 hasilInvers.printMatrix();
                 break;
             }
-            else if (cara == 1){
+            else if (cara == 2){
                 hasilInvers = Invers.augment(A3);
                 if (isOutputFile){
                 outputFile = "src/test/java/output/inverse_augment.txt";
@@ -261,7 +261,7 @@ public class App {
         String outputFile = null;
         double[] hasil = null;
         
-         while (true) {
+        while (true) {
             int cara = sc.nextInt();
             if (cara == 1){
                 if (isOutputFile){
@@ -289,13 +289,7 @@ public class App {
                 Util.writeFile(outputFile, "Metode:\nInterpolasi splina Bezier Kubik\n\nInput:\n", false);
                 Util.writeFileMatrix(outputFile, A4, true);
                 }
-                Util.printW(outputFile, "\nDomain:\n");
-                Util.printW(outputFile, String.format("[%s, %s]\n", Util.formatADBK(Util.minDomainInterpolasi(A4)), Util.formatADBK(Util.maxDomainInterpolasi(A4))));
-                hasil = Interpolasi.polinomial(A4);
-                Util.printW(outputFile, "\nPersamaan:\n");
-                Util.printPersPolinom(hasil, outputFile);
-                System.out.println("Input x yang ingin diuji ke persamaan (input 'q' untuk keluar)");
-                Util.functionPers(hasil);
+                Interpolasi.bezierSpline(A4, outputFile);
                 break;
             }
             else System.out.println("Input tidak valid.");
@@ -304,7 +298,9 @@ public class App {
 
     public static void mainRunRegresi(Scanner sc, boolean isOutputFile) {
         System.out.println("=== Regresi Linear Berganda ===");
+        System.out.println("Masukkan jumlah titik sampel: ");
         int n = sc.nextInt();
+        System.out.println("Masukkan jumlah peubah: ");
         int k = sc.nextInt();
         Matrix A5 = null;
         while (A5 == null) {
@@ -319,8 +315,14 @@ public class App {
             }
         }
 
-        Regresi regresi = new Regresi();
-        regresi.Regression(n, k, A5);
+        String outputFile = null;
+
+        if (isOutputFile){
+        outputFile = "src/test/java/output/regresi_polinomial-berganda.txt";
+        Util.writeFile(outputFile, "Metode:\nRegresi Polinomial Berganda\n\nInput:\n", false);
+        Util.writeFileMatrixRegresi(outputFile, A5, true);
+        }
+        Regresi.Regression(n, k, A5);
     }
 
     public static boolean mainRunOutputFile(Scanner sc){

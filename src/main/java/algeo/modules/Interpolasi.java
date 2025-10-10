@@ -14,7 +14,7 @@ public class Interpolasi {
         return result;
     }
 
-     public static void bezierSpline(Matrix pt) {
+     public static void bezierSpline(Matrix pt, String outputFile) {
         int n = pt.getRow() - 1;
 
         // Matriks hasil untuk koordinat x dan y
@@ -88,21 +88,21 @@ public class Interpolasi {
         }
 
         // Hitung titik kontrol Pi dan Qi+1 untuk tiap segmen
-        System.out.println("\nTitik kontrol Bezier per segmen:");
+        Util.printW(outputFile, "\nTitik kontrol Bezier per segmen:\n");
         for (int i = 0; i < n; i++) {
             double Px = (2.0f / 3.0f) * Bx[i][0] + (1.0f / 3.0f) * Bx[i + 1][0];
             double Py = (2.0f / 3.0f) * By[i][0] + (1.0f / 3.0f) * By[i + 1][0];
             double Qx = (1.0f / 3.0f) * Bx[i][0] + (2.0f / 3.0f) * Bx[i + 1][0];
             double Qy = (1.0f / 3.0f) * By[i][0] + (2.0f / 3.0f) * By[i + 1][0];
 
-            System.out.printf(
+            Util.printW(outputFile, String.format(
                 "Segmen %d: (%.3f, %.3f), (%.3f, %.3f), (%.3f, %.3f), (%.3f, %.3f)%n",
                 i + 1,
                 pt.getElmt(i, 0), pt.getElmt(i, 1),
                 Px, Py,
                 Qx, Qy,
                 pt.getElmt(i + 1, 0), pt.getElmt(i + 1, 1)
-            );
+            ));
         }
     }
 }

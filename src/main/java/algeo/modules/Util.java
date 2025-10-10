@@ -147,6 +147,19 @@ public class Util {
         writeFile(fileName, sb.toString(), isAppendFile);
     }
 
+    public static void writeFileMatrixRegresi(String fileName, Matrix M, boolean isAppendFile){
+        StringBuilder sb = new StringBuilder();
+        for(int i = 0; i < M.getRow()-1; i++){
+            for (int j = 0; j < M.getCol(); j++){
+                sb.append(formatADBK(M.getElmt(i, j)));
+                if (j == M.getCol()-1) sb.append("\n");
+                else sb.append(" ");
+            }
+        }
+        sb.append(M.getElmt(M.getRow()-1, 0) + "\n");
+        writeFile(fileName, sb.toString(), isAppendFile);
+    }
+
     public static void printW(String fileName, String msg){
         System.out.print(msg);
         if (fileName != null) writeFile(fileName, msg, true);
@@ -321,11 +334,15 @@ public class Util {
         for (int i = solusi.length-1; i >= 0; i--) {
             if (solusi[i] == 0) continue;
             else{
-                if (isFirst) isFirst = false;
-                else Util.printW(outputFile, " + ");
-                if (i == 0) Util.printW(outputFile, String.format("%s", Util.formatADBK(solusi[i])));
-                else if (i == 1) Util.printW(outputFile, String.format("%sx", Util.formatADBK(solusi[i])));
-                else Util.printW(outputFile, String.format("%sx^%d", Util.formatADBK(solusi[i]), i));
+                if (isFirst) {
+                    isFirst = false;
+                    if (solusi[i] < 0) Util.printW(outputFile, "-");
+                }
+                else if (solusi[i] > 0) Util.printW(outputFile, " + ");
+                else Util.printW(outputFile, " - ");
+                if (i == 0) Util.printW(outputFile, String.format("%s", Util.formatADBK(Math.abs(solusi[i]))));
+                else if (i == 1) Util.printW(outputFile, String.format("%sx", Util.formatADBK(Math.abs(solusi[i]))));
+                else Util.printW(outputFile, String.format("%sx^%d", Util.formatADBK(Math.abs(solusi[i])), i));
             }
         }
         Util.printW(outputFile, "\n");
