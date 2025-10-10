@@ -404,7 +404,17 @@ public class Util {
         String line = "";
         while (!line.equalsIgnoreCase("q")){
             try{
-                double x = in.nextDouble();
+                line = in.nextLine();
+                double x;
+                if (line.contains("/")){    //error jika pembilang atau penyebut == null
+                        String[] frac = line.split("/");
+                        x = ((Double.parseDouble(frac[0])) / (Double.parseDouble(frac[1])));
+                    }
+                    else if (line.contains(",")){ //error jika pembilang atau penyebut == null
+                        String[] comma = line.split(",");
+                        x = ((Double.parseDouble(comma[0])) + (Double.parseDouble(comma[1])/10));
+                    }
+                    else x = (Double.parseDouble(line));
                 double result = 0;
                 for (int i = 0; i < pers.length; i++){
                     result += pers[i]*(powdouble(x, i));

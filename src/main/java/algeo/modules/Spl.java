@@ -140,7 +140,7 @@ public class Spl {
     }
 
     public static void gauss(Matrix A){
-        for (int i = 0; i < A.getRow(); i++) {
+        for (int i = 0; i < A.getRow() && i < A.getCol(); i++) {
             if (A.getElmt(i, i)==0) {
                 for (int r = i; r<A.getRow(); r++) {
                     if (A.getElmt(r, i)!=0) {
@@ -175,7 +175,7 @@ public class Spl {
      * @param A : linear equation in an augmented matrix
      */
     public static void gaussJordan(Matrix A){
-        for (int i = 0; i < A.getRow(); i++) {
+        for (int i = 0; i < A.getRow() && i < A.getCol(); i++) {
             if (A.getElmt(i, i)==0) {
                 for (int r = i; r<A.getRow(); r++) {
                     if (A.getElmt(r, i)!=0) {
@@ -290,7 +290,7 @@ public class Spl {
         // Util.writeFileMatrix(outputFile, A, true);
 
         // Hitung A^-1
-        Matrix Ainv = Invers.adjoin(A);
+        Matrix Ainv = Invers.augment(A);
         // Util.writeFileMatrix(outputFile, A, true);
         // Util.writeFileMatrix(outputFile, Ainv, true);
         // Util.writeFileMatrix(outputFile, b, true);
