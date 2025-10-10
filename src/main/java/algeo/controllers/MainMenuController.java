@@ -61,7 +61,7 @@ public class MainMenuController {
         operationAccordion.getPanes().addAll(
                 createSection("Sistem Persamaan Linier", "Menyelesaikan sistem persamaan dengan berbagai metode.",
                         "/algeo/assets/Spl.png",
-                        "Eliminasi Gauss", "Eliminasi Gauss–Jordan", "Kaidah Cramer", "Metode Matriks Balikan"),
+                        "Eliminasi Gauss", "Eliminasi Gauss-Jordan", "Kaidah Cramer", "Metode Matriks Balikan"),
                 createSection("Determinan", "Hitung determinan matriks dengan berbagai metode.",
                         "/algeo/assets/Determinan.png",
                         "Metode Ekspansi Kofaktor", "Metode Reduksi Baris (OBE)"),
@@ -108,9 +108,10 @@ public class MainMenuController {
             btn.setOnAction(e -> {
                 switch (method) {
                     case "Eliminasi Gauss" -> openGaussSolutionPage();
-                    // nanti bisa tambahkan kasus lain (Gauss–Jordan, Cramer, dll)
+                    case "Eliminasi Gauss-Jordan" -> openGaussJordanSolutionPage();
                 }
             });
+
 
             contentBox.getChildren().add(btn);
         }
@@ -281,7 +282,7 @@ private String getDisableReason(String section, String method, int rows, int col
         if (rows < 1 || cols < 2) return false;
 
         return switch (method) {
-            case "Eliminasi Gauss", "Eliminasi Gauss–Jordan" -> true;
+            case "Eliminasi Gauss", "Eliminasi Gauss-Jordan" -> true;
             case "Kaidah Cramer", "Metode Matriks Balikan" -> (cols == rows + 1);
             default -> false;
         };
@@ -314,31 +315,41 @@ private String getDisableReason(String section, String method, int rows, int col
         }
     }
 
+ private void openSolutionPage(String method) {
+    try {
+        if (currentMatrix == null) {
+            System.err.println("Matrix belum diinisialisasi sebelum membuka halaman " + method);
+            return;
+        }
+
+        FXMLLoader loader = new FXMLLoader(
+            getClass().getResource("/algeo/fxml/GaussSolution.fxml")
+        );
+        Parent root = loader.load();
+
+        GaussSolutionController controller = loader.getController();
+
+        if (method.equals("Gauss")) {
+            controller.showGaussSteps(currentMatrix);
+        } else if (method.equals("Gauss-Jordan")) {
+            controller.showGaussJordanSteps(currentMatrix);
+        }
+
+        Stage stage = (Stage) logoImage.getScene().getWindow();
+        stage.setScene(new Scene(root));
+        stage.show();
+
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+}
 
     private void openGaussSolutionPage() {
-        try {
-            if (currentMatrix == null) {
-                System.err.println("Matrix belum diinisialisasi sebelum membuka halaman GaussSolution.");
-                return;
-            }
+        openSolutionPage("Gauss");
+    }
 
-            FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/algeo/fxml/GaussSolution.fxml")
-            );
-            Parent root = loader.load();
-
-            GaussSolutionController controller = loader.getController();
-
-            controller.showGaussSteps(currentMatrix);
-
-            Stage stage = (Stage) logoImage.getScene().getWindow();
-
-            stage.setScene(new Scene(root));
-            stage.show();
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    private void openGaussJordanSolutionPage() {
+        openSolutionPage("Gauss-Jordan");
     }
 
 }

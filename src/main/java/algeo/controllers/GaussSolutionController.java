@@ -7,6 +7,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.TextFlow;
 import javafx.scene.layout.HBox;
 import javafx.scene.control.Label;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import java.util.List;
 import javafx.scene.text.Text;
@@ -133,6 +134,73 @@ public class GaussSolutionController {
         }
         return box;
     }
+
+    public void showGaussJordanSteps(Matrix matrix) {
+    contentBox.getChildren().clear();
+
+    // 1) Matriks awal
+    Label initTitle = new Label("Matriks Awal:");
+    initTitle.setStyle("-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #2c3e50;");
+    VBox initMatrixBox = buildMatrixView(matrix, -1);
+    VBox initBox = new VBox(6, initTitle, initMatrixBox);
+    initBox.setAlignment(Pos.CENTER_LEFT);
+    initBox.setStyle("-fx-background-color: #fafafa; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10;");
+    contentBox.getChildren().add(initBox);
+
+    // 2) Ambil langkah-langkah Gauss-Jordan dari Spl
+    List<Spl.GaussStep> steps = Spl.gaussJordanWithSteps(matrix);
+
+    int stepIndex = 1;
+    for (Spl.GaussStep step : steps) {
+        VBox stepBox = new VBox(8);
+        stepBox.setAlignment(Pos.CENTER_LEFT);
+        stepBox.setStyle("-fx-background-color: #f9f9f9; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10;");
+
+        Label stepTitle = new Label("Step " + stepIndex + ": " + step.getOperationDescription());
+        stepTitle.setStyle("-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #2c3e50;");
+
+        VBox matrixBox = buildMatrixView(step.getMatrix(), step.getActiveRow());
+
+        stepBox.getChildren().addAll(stepTitle, matrixBox);
+        contentBox.getChildren().add(stepBox);
+        stepIndex++;
+    }
+
+    // 3) Hasil akhir (RREF) & solusi
+    if (!steps.isEmpty()) {
+        Matrix finalMatrix = steps.get(steps.size() - 1).getMatrix();
+
+        Label resultTitle = new Label("Hasil Akhir SPL (RREF):");
+        resultTitle.setStyle("-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #2c3e50;");
+
+        // gunakan Spl yang sudah kamu buat untuk mengembalikan string solusi
+        String solutionText = Spl.solveFromReducedToString(finalMatrix);
+
+        // TextFlow lebih andal untuk wrapping di ScrollPane
+        Text resultText = new Text(solutionText);
+        resultText.setStyle("-fx-font-family: 'Consolas'; -fx-font-size: 13px; -fx-fill: #2e7d32;");
+
+        TextFlow resultFlow = new TextFlow(resultText);
+        resultFlow.setPrefWidth(320);      // sesuaikan lebar card (screen 360)
+        resultFlow.setLineSpacing(4);
+        resultFlow.setStyle("-fx-background-color: transparent;");
+
+        VBox resultBox = new VBox(6, resultTitle, resultFlow);
+        resultBox.setAlignment(Pos.CENTER_LEFT);
+        resultBox.setStyle("-fx-background-color: #f0f9f0; -fx-border-color: #cdeccd; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10;");
+
+        // beri margin / grow agar terlihat penuh di ScrollPane
+        VBox.setMargin(resultBox, new Insets(10, 0, 20, 0));
+        VBox.setVgrow(resultBox, javafx.scene.layout.Priority.ALWAYS);
+
+        contentBox.getChildren().add(resultBox);
+
+        // debug console (boleh dihapus nanti)
+        System.out.println("=== HASIL RREF ===");
+        System.out.println(solutionText);
+        System.out.println("==================");
+    }
+}
 
     /**
      * Untuk debug manual tanpa main app.
