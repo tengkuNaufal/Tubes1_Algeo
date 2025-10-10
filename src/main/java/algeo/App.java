@@ -59,8 +59,6 @@ public class App {
                             switch (metode) {
                                 case 1:
                                     solver.gauss(A1);
-                                    solver.gaussJordan(A1);
-                                    solver.solveFromReduced(A1);
                                     break;
 
                                 case 2:
@@ -217,6 +215,7 @@ public class App {
                             }
                         }
                         regresi.Regression(n, k, A5);
+
                         break;
 
                     case 6:
