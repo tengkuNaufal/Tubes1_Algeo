@@ -1,226 +1,187 @@
 package algeo.controllers;
 
-import algeo.modules.Matrix;
-import algeo.modules.Util;
-import javafx.application.Platform;
-import javafx.fxml.FXML;
-import javafx.scene.control.*;
-import javafx.scene.image.ImageView;
-import javafx.scene.input.DragEvent;
-import javafx.scene.input.Dragboard;
-import javafx.scene.input.TransferMode;
-import javafx.scene.layout.*;
-import javafx.stage.FileChooser;
-import javafx.stage.Window;
-
-import java.io.File;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+
+import javafx.fxml.FXML;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.control.Accordion;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TitledPane;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 
 public class MainMenuController {
 
-    @FXML private TextArea rawInputArea;
-    @FXML private Spinner<Integer> rowSpinner;
-    @FXML private Spinner<Integer> colSpinner;
-    @FXML private Button setSizeBtn;
-    @FXML private Button clearBtn;
+    @FXML
+    private ImageView logoImage;
 
-    @FXML private GridPane previewGrid;
-    @FXML private ScrollPane previewScroll;
-
-    @FXML private Pane dragDropPane;
-    @FXML private ImageView dragIcon;
-    @FXML private Label dragLabel;
-    @FXML private Button chooseFileBtn;
-    @FXML private Button retryBtn;
-    @FXML private Label uploadMsg;
-
-    private Integer forcedRows = null;
-    private Integer forcedCols = null;
-
-    public void initialize(){
-        rowSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 11, 3));
-        colSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 11, 3));
-
-        rawInputArea.textProperty().addListener((obs, oldV, newV) -> Platform.runLater(this::updatePreviewFromRawInput));
-
-        setSizeBtn.setOnAction(e -> {
-            forcedRows = rowSpinner.getValue();
-            forcedCols = colSpinner.getValue();
-            updatePreviewFromRawInput();
-        });
-
-        clearBtn.setOnAction(e -> {
-            rawInputArea.clear();
-            forcedRows = null;
-            forcedCols = null;
-            updatePreviewFromRawInput();
-        });
-
-        dragDropPane.setOnDragOver(this::onDragOver);
-        dragDropPane.setOnDragEntered(e -> dragDropPane.getStyleClass().add("drag-hover"));
-        dragDropPane.setOnDragExited(e -> dragDropPane.getStyleClass().remove("drag-hover"));
-        dragDropPane.setOnDragDropped(this::onDragDropped);
-
-        chooseFileBtn.setOnAction(e -> openFileChooser());
-        retryBtn.setOnAction(e -> resetUploadState());
+    @FXML
+    public void initialize() {
+        try {
+            Image logo = new Image(getClass().getResourceAsStream("/algeo/assets/logo.png"));
+            logoImage.setImage(logo);
+        } catch (Exception e) {
+            System.out.println("Logo tidak ditemukan");
+        }
+        matrixInput.setPromptText("Contoh: 1 2 3");
+        buildOperationAccordion();
     }
 
-    private void updatePreviewFromRawInput(){
-        String text = rawInputArea.getText().trim();
-        String[] lines = text.isEmpty() ? new String[0] : text.split("\\r?\\n");
-
-        int rows = lines.length;
-        int cols = 0;
-
-        for (String line : lines){
-            if (line.trim().isEmpty()) continue;
-            String[] parts = line.trim().split("\\s+");
-            if (parts.length > cols) cols = parts.length;
-        }
-
-        int useRows = forcedRows != null ? forcedRows : Math.max(rows, 0);
-        int useCols = forcedCols != null ? forcedCols : Math.max(cols, 0);
-
-        String[][] values = new String[useRows][useCols];
-
-        for (int i = 0; i < useRows; i++){
-            if (i < lines.length){
-                String line = lines[i].trim();
-                if (!line.isEmpty()){
-                    String[] parts = line.split("\\s+");
-                    for (int j = 0; j < useCols; j++){
-                        if (j < parts.length) values[i][j] = parts[j];
-                        else values[i][j] = null;
-                    }
-                } else {
-                    for (int j = 0; j < useCols; j++) values[i][j] = null;
-                }
-            } else {
-                for (int j = 0; j < useCols; j++) values[i][j] = null;
-            }
-        }
-
-        renderPreviewGrid(values, useRows, useCols);
+    @FXML
+    private void onPreviewClicked(javafx.event.ActionEvent event) {
+        System.out.println("Preview button clicked!");
+        // TODO: nanti kita isi logic untuk parsing input dan menampilkan preview grid
     }
 
-  private void renderPreviewGrid(String[][] values, int rows, int cols){
+    @FXML
+    private void onClearClicked(javafx.event.ActionEvent event) {
+        System.out.println("Clear button clicked!");
+        // TODO: nanti kita isi logic untuk clear input
+    }
+
+    @FXML
+private TextArea matrixInput;
+@FXML
+private GridPane previewGrid;
+@FXML
+private Label alertLabel;
+
+@FXML
+private void onMatrixInputChanged(KeyEvent event) {
+    updatePreview(matrixInput.getText());
+}
+
+private void updatePreview(String input) {
     previewGrid.getChildren().clear();
-    previewGrid.getRowConstraints().clear();
-    previewGrid.getColumnConstraints().clear();
+    alertLabel.setText("");
 
-    for (int r = 0; r < rows; r++) {
-        // Tambahkan kurung siku kiri "["
-        Label leftBracket = new Label("[");
-        leftBracket.getStyleClass().add("row-bracket");
-        previewGrid.add(leftBracket, 0, r);
+    if (input.trim().isEmpty()) return;
 
-        for (int c = 0; c < cols; c++) {
-            StackPane cell = new StackPane();
-            cell.getStyleClass().add("cell-slot");
+    try {
+        String[] rows = input.strip().split("\\n+");
+        int maxCols = 0;
+        List<List<String>> matrixData = new ArrayList<>();
 
-            Label lbl = new Label();
-            String v = values[r][c];
-
-            if (v == null || v.isEmpty()) {
-                lbl.setText("-");
-                cell.getStyleClass().add("cell-empty"); 
-            } else {
-                lbl.setText(v);
-            }
-
-            cell.getChildren().add(lbl);
-            previewGrid.add(cell, c + 1, r); 
+        for (String row : rows) {
+            String[] cols = row.trim().split("\\s+");
+            matrixData.add(Arrays.asList(cols));
+            maxCols = Math.max(maxCols, cols.length);
         }
 
-        Label rightBracket = new Label("]");
-        rightBracket.getStyleClass().add("row-bracket");
-        previewGrid.add(rightBracket, cols + 1, r);
-    }
-}
+        for (int i = 0; i < rows.length; i++) {
+            List<String> row = matrixData.get(i);
 
+            // tanda pembuka [
+            Label open = new Label("[");
+            open.setStyle("-fx-font-weight: bold;");
+            previewGrid.add(open, 0, i);
 
-    private void onDragOver(DragEvent event){
-        Dragboard db = event.getDragboard();
-        if (db.hasFiles()){
-            List<File> files = db.getFiles();
-            if (files.size() == 1 && files.get(0).getName().toLowerCase().endsWith(".txt")){
-                event.acceptTransferModes(TransferMode.COPY);
-            }
-        }
-        event.consume();
-    }
+            for (int j = 0; j < maxCols; j++) {
+                Label cell = new Label();
+                cell.setAlignment(Pos.CENTER);
+                cell.getStyleClass().add("matrix-cell");
 
-    private void onDragDropped(DragEvent event){
-        Dragboard db = event.getDragboard();
-        boolean success = false;
-        if (db.hasFiles()){
-            File file = db.getFiles().get(0);
-            if (file.getName().toLowerCase().endsWith(".txt")){
-                Matrix m = Util.readFileM(file.getAbsolutePath());
-                if (m != null){
-                    onFileLoadedSuccess(m);
-                    success = true;
+                if (j < row.size()) {
+                    cell.setText(row.get(j));
                 } else {
-                    onFileLoadedFail("Format file tidak valid atau file tidak ditemukan.");
+                    cell.setText("-");
+                    cell.getStyleClass().add("matrix-cell-error");
                 }
-            } else {
-                onFileLoadedFail("Hanya file .txt yang diperbolehkan.");
+
+                previewGrid.add(cell, j + 1, i);
             }
+
+            // tanda penutup ]
+            Label close = new Label("]");
+            close.setStyle("-fx-font-weight: bold;");
+            previewGrid.add(close, maxCols + 1, i);
         }
-        event.setDropCompleted(success);
-        event.consume();
-    }
 
-    private void openFileChooser(){
-        FileChooser chooser = new FileChooser();
-        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Text Files", "*.txt"));
-        Window stage = chooseFileBtn.getScene().getWindow();
-        File file = chooser.showOpenDialog(stage);
-        if (file != null){
-            Matrix m = Util.readFileM(file.getAbsolutePath());
-            if (m != null) onFileLoadedSuccess(m);
-            else onFileLoadedFail("Gagal memuat file. Periksa format.");
+        // Deteksi error kolom tidak konsisten
+        boolean inconsistent = matrixData.stream()
+                .mapToInt(List::size)
+                .distinct()
+                .count() > 1;
+
+        if (inconsistent) {
+            alertLabel.setText("Jumlah kolom belum konsisten antar baris.");
         }
-    }
 
-    private void onFileLoadedSuccess(Matrix m){
-        Platform.runLater(() -> {
-            uploadMsg.setText(String.format("✔ Berhasil dimuat: %dx%d", m.getRow(), m.getCol()));
-            uploadMsg.getStyleClass().removeAll("upload-error");
-            if (!uploadMsg.getStyleClass().contains("upload-success")) {
-                uploadMsg.getStyleClass().add("upload-success");
-            }
-            retryBtn.setVisible(true);
-        });
-
-        // Update preview otomatis dengan matriks dari file
-        int r = m.getRow();
-        int c = m.getCol();
-        String[][] vals = new String[r][c];
-        for (int i = 0; i < r; i++){
-            for (int j = 0; j < c; j++) vals[i][j] = String.valueOf(m.getElmt(i,j));
-        }
-        renderPreviewGrid(vals, r, c);
-        forcedRows = r; forcedCols = c;
-        rowSpinner.getValueFactory().setValue(r);
-        colSpinner.getValueFactory().setValue(c);
-    }
-
-    private void onFileLoadedFail(String message){
-        Platform.runLater(() -> {
-            uploadMsg.setText("⚠ " + message);
-            uploadMsg.getStyleClass().removeAll("upload-success");
-            if (!uploadMsg.getStyleClass().contains("upload-error")) {
-                uploadMsg.getStyleClass().add("upload-error");
-            }
-            retryBtn.setVisible(true);
-        });
-    }
-
-
-    private void resetUploadState(){
-        uploadMsg.setText("");
-        uploadMsg.getStyleClass().removeAll("upload-success", "upload-error");
-        retryBtn.setVisible(false);
+    } catch (Exception e) {
+        alertLabel.setText("Format input tidak valid.");
     }
 }
+
+@FXML
+private Accordion operationAccordion;
+
+private void buildOperationAccordion() {
+    operationAccordion.getPanes().clear();
+
+    operationAccordion.getPanes().addAll(
+            createSection("Sistem Persamaan Linier", "Menyelesaikan sistem persamaan dengan berbagai metode.",
+                    "/algeo/assets/Spl.png",
+                    "Eliminasi Gauss", "Eliminasi Gauss–Jordan", "Kaidah Cramer", "Metode Matriks Balikan"),
+            createSection("Determinan", "Hitung determinan matriks dengan berbagai metode.",
+                    "/algeo/assets/Determinan.png",
+                    "Metode Ekspansi Kofaktor", "Metode Reduksi Baris (OBE)"),
+            createSection("Invers", "Temukan matriks invers dengan berbagai metode.",
+                    "/algeo/assets/Invers.png",
+                    "Metode Augment", "Metode Adjoin"),
+            createSection("Interpolasi", "Bentuk kurva dari titik data dengan metode polinomial dan Bézier.",
+                    "/algeo/assets/Interpolasi.png",
+                    "Interpolasi Polinomial", "Interpolasi splina Bézier kubik"),
+            createSection("Regresi", "Temukan hubungan data dengan regresi polinomial berganda.",
+                    "/algeo/assets/Regresi.png",
+                    "Regresi Polinomial Berganda")
+    );
+}
+
+private TitledPane createSection(String title, String desc, String iconPath, String... methods) {
+    // Header
+    ImageView icon = new ImageView(new Image(getClass().getResourceAsStream(iconPath)));
+    icon.setFitWidth(28);
+    icon.setFitHeight(28);
+    icon.setPreserveRatio(true);
+
+    Label titleLabel = new Label(title);
+    titleLabel.getStyleClass().add("header-title");
+
+    Label descLabel = new Label(desc);
+    descLabel.getStyleClass().add("header-desc");
+
+    VBox titleBox = new VBox(2, titleLabel, descLabel);
+    HBox header = new HBox(10, icon, titleBox);
+    header.setAlignment(Pos.CENTER_LEFT);
+    header.getStyleClass().add("custom-header");
+
+    // Content
+    VBox contentBox = new VBox(8);
+    contentBox.setAlignment(Pos.CENTER_LEFT);
+    contentBox.setPadding(new Insets(10));
+
+    for (String method : methods) {
+        Button btn = new Button(method);
+        btn.getStyleClass().add("operation-btn");
+        contentBox.getChildren().add(btn);
+    }
+
+    TitledPane pane = new TitledPane();
+    pane.setGraphic(header);
+    pane.setContent(contentBox);
+    pane.setExpanded(false);
+
+    return pane;
+}
+
+}
+
