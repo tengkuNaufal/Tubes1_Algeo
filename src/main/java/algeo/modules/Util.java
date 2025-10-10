@@ -5,6 +5,7 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.FileNotFoundException;
+import java.util.InputMismatchException;
 
 public class Util {
     public static Matrix readFileM(String name){
@@ -261,7 +262,7 @@ public class Util {
     }
 
     public static double determinan(Matrix m){ //fungsi agar determinan menggunakan lebih sedikit waktu
-        if (m.getRow() <= 4) return Determinan.ekspansi(m);
+        if (m.getRow() <= 3) return Determinan.ekspansi(m);
         else return Determinan.reduksi(m);
     }
 
@@ -324,7 +325,7 @@ public class Util {
 
     public static void printSolution(double[] solusi, String outputFile) {
         for (int i = 0; i < solusi.length; i++) {
-            Util.printW(outputFile, "x" + (i+1) + " = " + solusi[i]);
+            Util.printW(outputFile, "x" + (i+1) + " = " + solusi[i] + "\n");
         }
     }
 
@@ -352,12 +353,16 @@ public class Util {
         Scanner in = new Scanner(System.in);
         String line = "";
         while (!line.equalsIgnoreCase("q")){
-            double x = in.nextDouble();
-            double result = 0;
-            for (int i = 0; i < pers.length; i++){
-                result += pers[i]*(powdouble(x, i));
+            try{
+                double x = in.nextDouble();
+                double result = 0;
+                for (int i = 0; i < pers.length; i++){
+                    result += pers[i]*(powdouble(x, i));
+                }
+                System.out.printf("f(%s) = %s\n", Util.formatADBK(x), Util.formatADBK(result));
+            } catch (InputMismatchException e) {
+                System.out.println("Input harus berupa bilangan");
             }
-            System.out.printf("f(%s) = %s\n", Util.formatADBK(x), Util.formatADBK(result));
         }
         
     }

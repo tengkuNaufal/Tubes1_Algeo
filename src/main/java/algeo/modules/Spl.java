@@ -212,24 +212,28 @@ public class Spl {
         Matrix b = new Matrix(n, 1);
 
         for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
+            for (int j = 0; j < m-1; j++) {
                 A.setElmt(a.getElmt(i, j), i, j);
             }
-            b.setElmt(a.getElmt(i, n), i, 0);
+            b.setElmt(a.getElmt(i, m-1), i, 0);
         }
 
         // Kasus determinan a = 0 (tidak bisa dilanjut karena pembangian dengan 0)
-        double det = Util.determinan(a);
+        double det = Util.determinan(A);
         if (det == 0) {
             Util.printW(outputFile, "Tidak dapat menggunakan metode matriks balikan: determinan = 0, SPL tidak memiliki solusi unik");
             return;
         }
 
         // Hitung A^-1
-        Matrix Ainv = Invers.augment(A);
-
+        Matrix Ainv = Invers.adjoin(A);
+        // Util.writeFileMatrix(outputFile, A, true);
+        // Util.writeFileMatrix(outputFile, Ainv, true);
+        // Util.writeFileMatrix(outputFile, b, true);
+        
         // Hitung X = A^-1 * B
-        Matrix x = A.multiplyMatrix(Ainv, b);
+        Matrix x = Matrix.multiplyMatrix(Ainv, b);
+        // Util.writeFileMatrix(outputFile, x, true);
 
         double[] solusi = new double[n];
         for (int i = 0; i < n; i++) {
@@ -269,7 +273,7 @@ public class Spl {
                 }
             }
             if (allZero && Math.abs(a.getElmt(i, m)) > 1e-9) {
-                Util.printW(outputFile, "Sistem tidak memiliki solusi.");
+                Util.printW(outputFile, "Sistem tidak memiliki solusi.\n");
                 return;
             }
         }
@@ -291,12 +295,12 @@ public class Spl {
                 if (pivotCol != -1)
                     sol[pivotCol] = a.getElmt(i, m);
             }
-            Util.printW(outputFile, "Sistem memiliki solusi unik:");
+            Util.printW(outputFile, "Sistem memiliki solusi unik:\n");
             for (int i = 0; i < m; i++) {
-                Util.printW(outputFile, String.format("x%d = %.6f\n", i + 1, sol[i]));
+                Util.printW(outputFile, String.format("x%d = %.3f\n", i + 1, sol[i]));
             }
         } else {
-            Util.printW(outputFile, "Sistem memiliki banyak solusi (parametrik):");
+            Util.printW(outputFile, "Sistem memiliki banyak solusi (parametrik):\n");
             // tampilkan solusi dalam bentuk parametrik
             for (int i = 0; i < m; i++) {
                 if (!isFreeVar[i]) {
@@ -315,14 +319,14 @@ public class Spl {
 
                     if (rowWithPivot != -1) {
                         konst = a.getElmt(rowWithPivot, m);
-                        expr.append(String.format("%.6f", konst));
+                        expr.append(String.format("%.3f", konst));
 
                         for (int j = 0; j < m; j++) {
                             if (isFreeVar[j] && Math.abs(a.getElmt(rowWithPivot, j)) > 1e-9) {
                                 double coef = -a.getElmt(rowWithPivot, j);
                                 if (coef >= 0) expr.append(" + ");
                                 else expr.append(" - ");
-                                expr.append(String.format("%.6f", Math.abs(coef)))
+                                expr.append(String.format("%.3f", Math.abs(coef)))
                                         .append("s").append(j + 1);
                             }
                         }

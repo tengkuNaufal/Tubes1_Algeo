@@ -98,39 +98,39 @@ public class App {
                 Util.writeFile(outputFile, "Metode:\nEliminasi Gauss\n\nInput:\n", false);
                 Util.writeFileMatrix(outputFile, A1, true);
                 Util.writeFile(outputFile, "\nSolusi:\n", true);
-                break;
-                }
+            }
                 solver.gauss(A1);
                 solver.gaussJordan(A1);
                 solver.solveFromReduced(A1, outputFile);
+                break;
             } else if (metode == 2){
                 if (isOutputFile){
                 outputFile = "src/test/java/output/spl_gauss-jordan.txt";
                 Util.writeFile(outputFile, "Metode:\nEliminasi Gauss-Jordan\n\nInput:\n", false);
                 Util.writeFileMatrix(outputFile, A1, true);
                 Util.writeFile(outputFile, "\nSolusi:\n", true);
-                break;
                 }
                 solver.gaussJordan(A1);
                 solver.solveFromReduced(A1, outputFile);
+                break;
             } else if (metode == 3){
                 if (isOutputFile){
                 outputFile = "src/test/java/output/spl_cramer.txt";
                 Util.writeFile(outputFile, "Metode:\nKaidah Cramer\n\nInput:\n", false);
                 Util.writeFileMatrix(outputFile, A1, true);
                 Util.writeFile(outputFile, "\nSolusi:\n", true);
-                break;
                 }
                 solver.cramer(A1,outputFile);
+                break;
             } else if (metode == 4){
                 if (isOutputFile){
                 outputFile = "src/test/java/output/spl_matriks-balikan.txt";
                 Util.writeFile(outputFile, "Metode:\nMetode Matriks Balikan\n\nInput:\n", false);
                 Util.writeFileMatrix(outputFile, A1, true);
                 Util.writeFile(outputFile, "\nSolusi:\n", true);
-                break;
                 }
                 solver.matrixBalikan(A1, outputFile);
+                break;
             }
             else System.out.println("Input tidak valid.");
         }
@@ -160,24 +160,24 @@ public class App {
         while (true){
             int cara = sc.nextInt();
             if (cara == 1){
-                hasilDet = Determinan.reduksi(A2);
                 if (isOutputFile){
-                outputFile = "src/test/java/output/determinan_reduksi.txt";
-                Util.writeFile(outputFile, "Metode:\nReduksi Baris (OBE)\n\nInput:\n", false);
-                Util.writeFileMatrix(outputFile, A2, true);
-                Util.writeFile(outputFile, "\nSolusi:\n", true);
+                    outputFile = "src/test/java/output/determinan_reduksi.txt";
+                    Util.writeFile(outputFile, "Metode:\nReduksi Baris (OBE)\n\nInput:\n", false);
+                    Util.writeFileMatrix(outputFile, A2, true);
+                    Util.writeFile(outputFile, "\nSolusi:\n", true);
                 }
+                hasilDet = Determinan.reduksi(A2);
                 Util.printW(outputFile, String.format("Determinan = %s\n", Util.formatADBK(hasilDet)));
                 break;
             }
             else if (cara == 2){   
-                hasilDet = Determinan.ekspansi(A2);
                 if (isOutputFile){
-                outputFile = "src/test/java/output/determinan_ekspansi.txt";
-                Util.writeFile(outputFile, "Metode:\nEkspansi Kofaktor\n\nInput:\n", false);
-                Util.writeFileMatrix(outputFile, A2, true);                
-                Util.writeFile(outputFile, "\nSolusi:\n", true);
+                    outputFile = "src/test/java/output/determinan_ekspansi.txt";
+                    Util.writeFile(outputFile, "Metode:\nEkspansi Kofaktor\n\nInput:\n", false);
+                    Util.writeFileMatrix(outputFile, A2, true);                
+                    Util.writeFile(outputFile, "\nSolusi:\n", true);
                 }
+                hasilDet = Determinan.ekspansi(A2);
                 Util.printW(outputFile, String.format("Determinan = %s\n", Util.formatADBK(hasilDet)));
                 break;
             }
@@ -209,26 +209,26 @@ public class App {
         while (true) {
             int cara = sc.nextInt();
             if (cara == 1){
-                hasilInvers = Invers.augment(A3);
                 if (isOutputFile){
                 outputFile = "src/test/java/output/inverse_augment.txt";
                 Util.writeFile(outputFile, "Metode:\nMetode Augment\n\nInput:\n", false);
                 Util.writeFileMatrix(outputFile, A3, true);
                 Util.writeFile(outputFile, "\nSolusi:\n", true);
-                Util.writeFileMatrix(outputFile, hasilInvers, true);
                 }
+                hasilInvers = Invers.augment(A3);
+                if (isOutputFile) Util.writeFileMatrix(outputFile, hasilInvers, true);
                 hasilInvers.printMatrix();
                 break;
             }
             else if (cara == 2){
-                hasilInvers = Invers.augment(A3);
                 if (isOutputFile){
-                outputFile = "src/test/java/output/inverse_augment.txt";
-                Util.writeFile(outputFile, "Metode:\nMetode Augment\n\nInput:\n", false);
+                outputFile = "src/test/java/output/inverse_adjoin.txt";
+                Util.writeFile(outputFile, "Metode:\nMetode Adjoin\n\nInput:\n", false);
                 Util.writeFileMatrix(outputFile, A3, true);
                 Util.writeFile(outputFile, "\nSolusi:\n", true);
-                Util.writeFileMatrix(outputFile, hasilInvers, true);
-                }
+            }
+                hasilInvers = Invers.adjoin(A3);
+                if (isOutputFile) Util.writeFileMatrix(outputFile, hasilInvers, true);
                 hasilInvers.printMatrix();
                 break;
             }
