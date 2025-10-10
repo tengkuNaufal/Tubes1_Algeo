@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.media.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="algeo.controllers.WelcomeScreenController"
+            prefWidth="360" prefHeight="640"
+            style="-fx-background-color: #022440;">
+    <MediaView fx:id="mediaView"
+               fitWidth="360" fitHeight="640"
+               AnchorPane.topAnchor="0"
+               AnchorPane.bottomAnchor="0"
+               AnchorPane.leftAnchor="0"
+               AnchorPane.rightAnchor="0" />
+</AnchorPane>

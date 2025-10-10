@@ -1,11 +1,41 @@
 package algeo;
-import algeo.modules.*;
 
+import algeo.modules.*;
 import java.util.Scanner;
 
 public class App {
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        int mode = 0;
+
+        // Pilihan tampilan
+        while (true) {
+            System.out.println("==== OPSI TAMPILAN ====");
+            System.out.println("1. GUI");
+            System.out.println("2. CLI (via Terminal)");
+            System.out.print("Pilih tampilan (1/2): ");
+
+            String input = sc.nextLine();
+            if (input.equals("1") || input.equals("2")) {
+                mode = Integer.parseInt(input);
+                break;
+            } else {
+                System.out.println("Input tidak valid! Masukkan 1 atau 2.\n");
+            }
+        }
+
+        if (mode == 1) {
+            AppFX.main(args);
+        } else {
+            runCLI(sc);
+        }
+
+        sc.close();
+    }
+
+    // ==================== MENU CLI ====================
+    private static void runCLI(Scanner sc) {
         boolean running = true;
 
         while (running) {
@@ -17,209 +47,146 @@ public class App {
             System.out.println("5. Regresi Linear Berganda");
             System.out.println("6. Keluar");
             System.out.print("Pilih menu: ");
-            try {
-                int pilih = sc.nextInt();
-                switch (pilih) {
-                    case 1:
-                        System.out.println("=== SPL ===");
-                        Matrix A1 = null;
-                        while (A1 == null) {
-                            System.out.println("Pilih Masukan: ");
-                            System.out.println("1. Input");
-                            System.out.println("2. Txt file");
-                            try {
-                                int pilihMasukanSpl = sc.nextInt();
-                                switch (pilihMasukanSpl) {
-                                    case 1:
-                                        A1 = Matrix.readMatrix(sc);
-                                        break;
+            int pilih = sc.nextInt();
 
-                                    case 2:
-                                        A1 = Util.readFileM(sc.next());
-                                        break;
-
-                                    default:
-                                        System.out.println("Pilihan tidak valid.");
-                                        break;
-                                }
-                            } catch (Exception e){
-                                System.out.println("Masukan harus berupa angka integer (1-2)!");
-                                sc.nextLine();
-                            }
-
-                        }
-                        Spl solver = new Spl();
-                        System.out.println("Pilih metode SPL:");
-                        System.out.println("1. Eliminasi Gauss");
-                        System.out.println("2. Eliminasi Gauss-Jordan");
-                        System.out.println("3. Kaidah Cramer");
-                        System.out.println("4. Metode Invers");
-                        try {
-                            int metode = sc.nextInt();
-                            switch (metode) {
-                                case 1:
-                                    solver.gauss(A1);
-                                    solver.gaussJordan(A1);
-                                    solver.solveFromReduced(A1);
-                                    break;
-
-                                case 2:
-                                    solver.gaussJordan(A1);
-                                    solver.solveFromReduced(A1);
-                                    break;
-
-                                case 3:
-                                    solver.cramer(A1);
-                                    break;
-
-                                case 4:
-                                    solver.matrixBalikan(A1);
-                                    break;
-
-                                default:
-                                    System.out.println("Pilihan tidak valid.");
-                                    break;
-                            }
-                        } catch (Exception e){
-                            System.out.println("Pilihan tidak valid.");
-                            sc.nextLine();
-                        }
-                        break;
-
-                    case 2:
-                        System.out.println("=== Determinan ===");
-                        Matrix A2 = null;
-                        while (A2 == null) {
-                            System.out.println("Pilih Masukan: ");
-                            System.out.println("1. Input");
-                            System.out.println("2. Txt file");
-                            int pilihMasukanSpl = sc.nextInt();
-                            switch (pilihMasukanSpl) {
-                                case 1:
-                                    A2 = Matrix.readMatrix(sc);
-                                    break;
-
-                                case 2:
-                                    A2 = Util.readFileM(sc.next());
-                                    break;
-
-                                default:
-                                    System.out.println("Pilihan tidak valid.");
-                                    break;
-                            }
-                        }
-                        Determinan det = new Determinan();
-                        System.out.println("Pilih metode:");
-                        System.out.println("1. Reduksi Baris");
-                        System.out.println("2. Ekspansi Kofaktor");
-                        int cara = sc.nextInt();
-                        double hasilDet;
-                        if (cara == 1) {
-                            hasilDet = det.reduksi(A2);
-                        } else {
-                            hasilDet = det.ekspansi(A2);
-                        }
-                        System.out.println("Determinannya = " + hasilDet);
-                        break;
-
-                    case 3:
-                        System.out.println("=== Invers Matriks ===");
-                        Matrix A3 = null;
-                        while (A3 == null) {
-                            System.out.println("Pilih Masukan: ");
-                            System.out.println("1. Input");
-                            System.out.println("2. Txt file");
-                            int pilihMasukanSpl = sc.nextInt();
-                            switch (pilihMasukanSpl) {
-                                case 1:
-                                    A3 = Matrix.readMatrix(sc);
-                                    break;
-
-                                case 2:
-                                    A3 = Util.readFileM(sc.next());
-                                    break;
-
-                                default:
-                                    System.out.println("Pilihan tidak valid.");
-                                    break;
-                            }
-                        }
-                        Invers inv = new Invers();
-                        Matrix hasilInv = inv.augment(A3);
-                        System.out.println("Matriks Invers:");
-                        hasilInv.printMatrix();
-                        break;
-
-                    case 4:
-                        System.out.println("=== Interpolasi Polinomial ===");
-                        Matrix A4 = null;
-                        while (A4 == null) {
-                            System.out.println("Pilih Masukan: ");
-                            System.out.println("1. Input");
-                            System.out.println("2. Txt file");
-                            int pilihMasukanSpl = sc.nextInt();
-                            switch (pilihMasukanSpl) {
-                                case 1:
-                                    A4 = Matrix.readMatrix(sc);
-                                    break;
-
-                                case 2:
-                                    A4 = Util.readFileM(sc.next());
-                                    break;
-
-                                default:
-                                    System.out.println("Pilihan tidak valid.");
-                                    break;
-                            }
-                        }
-                        Interpolasi interp = new Interpolasi();
-                        interp.polinomial(A4);
-                        break;
-
-                    case 5:
-                        System.out.println("=== Regresi Linear Berganda ===");
-                        Regresi regresi = new Regresi();
-                        System.out.println("Jumlah titik sampel: ");
-                        int n = sc.nextInt();
-                        System.out.println("Jumlah peubah: ");
-                        int k = sc.nextInt();
-                        Matrix A5 = null;
-                        while (A5 == null) {
-                            System.out.println("Pilih Masukan: ");
-                            System.out.println("1. Input");
-                            System.out.println("2. Txt file");
-                            int pilihMasukanSpl = sc.nextInt();
-                            switch (pilihMasukanSpl) {
-                                case 1:
-                                    A5 = Matrix.readMatrixRegresi(sc, n, k);
-                                    break;
-
-                                case 2:
-                                    A5 = Util.readFileMRegression(sc.next());
-                                    break;
-
-                                default:
-                                    System.out.println("Pilihan tidak valid.");
-                                    break;
-                            }
-                        }
-                        regresi.Regression(n, k, A5);
-                        break;
-
-                    case 6:
-                        running = false;
-                        System.out.println("Program selesai.");
-                        break;
-
-                    default:
-                        System.out.println("Pilihan tidak valid.");
+            switch (pilih) {
+                case 1 -> mainRunSPL(sc);
+                case 2 -> mainRunDeterminan(sc);
+                case 3 -> mainRunInvers(sc);
+                case 4 -> mainRunInterpolasi(sc);
+                case 5 -> mainRunRegresi(sc);
+                case 6 -> {
+                    running = false;
+                    System.out.println("Program selesai.");
                 }
-            } catch (Exception e){
-                System.out.println("Masukan tidak valid!");
-                sc.nextLine();
+                default -> System.out.println("Pilihan tidak valid.");
+            }
+            System.out.println();
+        }
+    }
+
+    // ==================== METHOD STATIC UNTUK GUI ====================
+
+    public static void mainRunSPL(Scanner sc) {
+        System.out.println("=== SPL ===");
+        Matrix A1 = null;
+        while (A1 == null) {
+            System.out.println("Pilih Masukan: ");
+            System.out.println("1. Input");
+            System.out.println("2. Txt file");
+            int pilihMasukanSpl = sc.nextInt();
+            switch (pilihMasukanSpl) {
+                case 1 -> A1 = Matrix.readMatrix(sc);
+                case 2 -> A1 = Util.readFileM(sc.next());
+                default -> System.out.println("Pilihan tidak valid.");
             }
         }
-        sc.close();
+
+        Spl solver = new Spl();
+        System.out.println("Pilih metode SPL:");
+        System.out.println("1. Eliminasi Gauss");
+        System.out.println("2. Eliminasi Gauss-Jordan");
+        System.out.println("3. Kaidah Cramer");
+        System.out.println("4. Metode Invers");
+        int metode = sc.nextInt();
+
+        if (metode == 1) {
+            solver.gauss(A1);
+            solver.gaussJordan(A1);
+            solver.solveFromReduced(A1);
+        } else if (metode == 2){
+            solver.gaussJordan(A1);
+            solver.solveFromReduced(A1);
+        } else if (metode == 3){
+            solver.cramer(A1);
+        } else if (metode == 4){
+            solver.matrixBalikan(A1);
+        }
+    }
+
+    public static void mainRunDeterminan(Scanner sc) {
+        System.out.println("=== Determinan ===");
+        Matrix A2 = null;
+        while (A2 == null) {
+            System.out.println("Pilih Masukan: ");
+            System.out.println("1. Input");
+            System.out.println("2. Txt file");
+            int pilihMasukan = sc.nextInt();
+            switch (pilihMasukan) {
+                case 1 -> A2 = Matrix.readMatrix(sc);
+                case 2 -> A2 = Util.readFileM(sc.next());
+                default -> System.out.println("Pilihan tidak valid.");
+            }
+        }
+
+        Determinan det = new Determinan();
+        System.out.println("Pilih metode:");
+        System.out.println("1. Reduksi Baris");
+        System.out.println("2. Ekspansi Kofaktor");
+        int cara = sc.nextInt();
+        double hasilDet = (cara == 1) ? det.reduksi(A2) : det.ekspansi(A2);
+        System.out.println("Determinannya = " + hasilDet);
+    }
+
+    public static void mainRunInvers(Scanner sc) {
+        System.out.println("=== Invers Matriks ===");
+        Matrix A3 = null;
+        while (A3 == null) {
+            System.out.println("Pilih Masukan: ");
+            System.out.println("1. Input");
+            System.out.println("2. Txt file");
+            int pilihMasukan = sc.nextInt();
+            switch (pilihMasukan) {
+                case 1 -> A3 = Matrix.readMatrix(sc);
+                case 2 -> A3 = Util.readFileM(sc.next());
+                default -> System.out.println("Pilihan tidak valid.");
+            }
+        }
+
+        Invers inv = new Invers();
+        Matrix hasilInv = inv.augment(A3);
+        System.out.println("Matriks Invers:");
+        hasilInv.printMatrix();
+    }
+
+    public static void mainRunInterpolasi(Scanner sc) {
+        System.out.println("=== Interpolasi Polinomial ===");
+        Matrix A4 = null;
+        while (A4 == null) {
+            System.out.println("Pilih Masukan: ");
+            System.out.println("1. Input");
+            System.out.println("2. Txt file");
+            int pilihMasukan = sc.nextInt();
+            switch (pilihMasukan) {
+                case 1 -> A4 = Matrix.readMatrix(sc);
+                case 2 -> A4 = Util.readFileM(sc.next());
+                default -> System.out.println("Pilihan tidak valid.");
+            }
+        }
+
+        Interpolasi interp = new Interpolasi();
+        interp.polinomial(A4);
+    }
+
+    public static void mainRunRegresi(Scanner sc) {
+        System.out.println("=== Regresi Linear Berganda ===");
+        int n = sc.nextInt();
+        int k = sc.nextInt();
+        Matrix A5 = null;
+        while (A5 == null) {
+            System.out.println("Pilih Masukan: ");
+            System.out.println("1. Input");
+            System.out.println("2. Txt file");
+            int pilihMasukan = sc.nextInt();
+            switch (pilihMasukan) {
+                case 1 -> A5 = Matrix.readMatrixRegresi(sc, n, k);
+                case 2 -> A5 = Util.readFileMRegression(sc.next());
+                default -> System.out.println("Pilihan tidak valid.");
+            }
+        }
+
+        Regresi regresi = new Regresi();
+        regresi.Regression(n, k, A5);
     }
 }
 
