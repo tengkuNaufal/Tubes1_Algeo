@@ -1,7 +1,8 @@
 package algeo.modules;
 
 public class Determinan {
-    public static double reduksi(Matrix a) {
+    public static double reduksi(Matrix a_) {
+        Matrix a = Util.copyMatrix(a_);
         if (!a.isSquare()) {
             System.out.println("Matrix harus persegi!");
             return 0;
@@ -71,7 +72,8 @@ public class Determinan {
 
     }
 
-        public static double ekspansi(Matrix m){
+        public static double ekspansi(Matrix m_){
+        Matrix m = Util.copyMatrix(m_);
         if (!m.isSquare()) {
             System.out.println("Matrix harus persegi!");
             return 0;
