@@ -151,7 +151,7 @@ public class Util {
         if (d == Math.floor(d)) return d.toString();
         else return String.format("%.3f", d).replace(',', '.');
     }
-    
+
     public static int countZeroRows(Matrix a){
         int i,j;
         int sum=0;
@@ -170,24 +170,62 @@ public class Util {
         return sum;
     }
 
-    // normalisasi -> 0 kan
+    /**
+     * function to swap rows in elementary row operations process
+     *
+     * @param a : processed matrix
+     * @param n : first row index to swap
+     * @param m : second row index to swap
+     */
     public static void swapRows(Matrix a, int n, int m){
+        a.printMatrix();
         for (int j=0; j<a.getCol(); j++){
             double temp = a.getElmt(n, j);
             a.setElmt( a.getElmt(m, j), n, j);
             a.setElmt(temp, m, j);
         }
+        System.out.println("        |");
+        System.out.println("        |");
+        System.out.printf("        |  R%d <-> R%d\n", n+1, m+1);
+        System.out.println("        |");
+        System.out.println("        V");
+        a.printMatrix();
+        System.out.println();
+
     }
 
+    /**
+     * function to normalized row in elementary row operations process
+     *
+     * @param a : processed matrix
+     * @param i : target row index
+     */
     public static void normalisasiMatrix(Matrix a, int i) {
         if (a.getElmt(i, i)!=0 && a.getElmt(i, i)!=1) {
+            if (a.getRow() <12 && a.getCol() <12) {
+                a.printMatrix();
+            }
             double pembagi = a.getElmt(i, i);
             for (int j = 0; j < a.getCol(); j++) {
                  a.setElmt(a.getElmt(i, j)/pembagi, i, j);
             }
+            if (a.getRow() <12 && a.getCol() <12) {
+                System.out.println("        |");
+                System.out.println("        |");
+                System.out.printf("        |  R%d/%f -> R%d\n", i + 1, pembagi, i+1);
+                System.out.println("        |");
+                System.out.println("        V");
+                a.printMatrix();
+                System.out.println();
+            }
         }
     }
 
+    /**
+     * function to generate identity matrix with n rows and n columns
+     *
+     * @param n : identity matrix size
+     */
     public static Matrix identity(int n) {
         Matrix I = new Matrix(n,n);
         for (int i = 0; i < n; i++) {
@@ -202,6 +240,12 @@ public class Util {
         return I;
     }
 
+    /**
+     * function to generate concatenate matrix a and b
+     *
+     * @param a : first processed matrix
+     * @param b : second processed matrix
+     */
     public static Matrix augmented(Matrix a, Matrix b){
         Matrix augmented = new Matrix(a.getRow(), a.getCol() + b.getCol());
         for (int i = 0; i < augmented.getRow(); i++) {
