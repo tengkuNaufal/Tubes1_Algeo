@@ -199,6 +199,36 @@ public class Matrix {
         return result;
     }
 
+    public static void multiplyMatrixPrint(Matrix a, Matrix b){
+        double result=0;
+        System.out.printf("y = ");
+        for (int i = 0; i< a.getRow(); i++){
+            for (int j=0; j< b.getCol(); j++){
+                boolean first = true;
+                for (int k = 0 ; k < a.getCol(); k++){
+                    result += a.getElmt(i, k)* b.getElmt(k, j);
+                    if (Math.abs(a.getElmt(i, k)* b.getElmt(k, j))>0){
+                        if (!first){
+                            if (a.getElmt(i, k)* b.getElmt(k, j)>0){
+                                System.out.printf(" + ");
+                                System.out.printf("%.3f", Math.abs(a.getElmt(i, k)* b.getElmt(k, j)));
+                            } else{
+                                System.out.printf(" - ");
+                                System.out.printf("%.3f", Math.abs(a.getElmt(i, k)* b.getElmt(k, j)));
+                            }
+                        }
+                        else System.out.printf("%.3f", a.getElmt(i, k)* b.getElmt(k, j));
+                        first = false;
+                    }
+
+                }
+            }
+            System.out.print(" = ");
+            System.out.print(result);
+            System.out.println(" ");
+        }
+    }
+
     public static Matrix multMatrixByK(double k, Matrix a){
         Matrix result = new Matrix(a.getRow(), a.getCol());
         for (int i = 0; i< a.getRow(); i++){
@@ -218,5 +248,5 @@ public class Matrix {
         }
         return result;
     }
-
+    
 }

@@ -4,6 +4,12 @@ import java.util.Arrays;
 
 public class Spl {
     private static final double EPSILON = 1e-9;
+
+    /**
+    * function to check if the matrix has no solution
+    *
+    * @param a : matrix row echelon form
+     */
     public static boolean isTidakAdaSolusi(Matrix a){
         int i,j;
         for (i = 0; i<a.getRow(); i++){
@@ -30,16 +36,23 @@ public class Spl {
         return variabel > rank;
     }
 
+    /**
+     * function to eliminate matrix element below the leading one
+     *
+     * @param a : input matrix
+     * @param i : the row that contains the leading one
+     */
     public static void eliminateBelow(Matrix a, int i){
         for (int j = i + 1; j < a.getRow(); j++){
-            if (a.getRow() <12 && a.getCol() <12) {
-                a.printMatrix();
-            }
             // Pengali (Multiplier)
             double pengali = a.getElmt(j, i);
 
             // Cek dengan toleransi
             if (Math.abs(pengali) > EPSILON) {
+                if (a.getRow() <12 && a.getCol() <12) {
+                    a.printMatrix();
+                    System.out.println();
+                }
                 for (int k = 0; k < a.getCol(); k++) {
                     // Rj = Rj - pengali * Ri
                     a.setElmt(a.getElmt(j, k) - (pengali * a.getElmt(i, k)), j, k);
@@ -47,7 +60,7 @@ public class Spl {
                 if (a.getRow() <12 && a.getCol() <12) {
                     System.out.println("        |");
                     System.out.println("        |");
-                    System.out.printf("        |  R%d - %fR%d\n", j + 1, pengali, i + 1);
+                    System.out.printf("        |  R%d - %fR%d -> R%d\n", j + 1, pengali, i + 1, j+1);
                     System.out.println("        |");
                     System.out.println("        V");
                     a.printMatrix();
@@ -57,6 +70,12 @@ public class Spl {
         }
     }
 
+    /**
+     * function to eliminate matrix element above the leading one
+     *
+     * @param a : input matrix
+     * @param i : the row that contains the leading one
+     */
     public static void eliminateAbove(Matrix a, int i){
         for (int j = 0; j < i; j++){
             if (a.getRow() <12 && a.getCol() <12) {
@@ -74,11 +93,26 @@ public class Spl {
                 if (a.getRow() <12 && a.getCol() <12){
                     System.out.println("        |");
                     System.out.println("        |");
-                    System.out.printf("        |  R%d - %fR%d\n", j+1, pengali, i+1);
+                    System.out.printf("        |  R%d - %fR%d -> R%d\n", j+1, pengali, i+1, j+1);
                     System.out.println("        |");
                     System.out.println("        V");
                     a.printMatrix();
                     System.out.println();
+                }
+            }
+        }
+    }
+
+    public static void eliminateAboveNoPrint(Matrix a, int i){
+        for (int j = 0; j < i; j++){
+            // Pengali (Multiplier)
+            double pengali = a.getElmt(j, i);
+
+            // Cek dengan toleransi
+            if (Math.abs(pengali) > EPSILON) {
+                for (int k = 0; k < a.getCol(); k++) {
+                    // Rj = Rj - pengali * Ri
+                    a.setElmt(a.getElmt(j, k) - (pengali * a.getElmt(i, k)), j, k);
                 }
             }
         }
@@ -116,12 +150,28 @@ public class Spl {
             Util.normalisasiMatrix(A, i);
             eliminateBelow(A, i);
         }
+        printPersamaan(A);
+        if (!isTidakAdaSolusi(A)){
+            for (int i = A.getRow() - 1; i >= 0; i--) {
+                eliminateAboveNoPrint(A,i);
+            }
+            System.out.println(" ");
+            solveFromReduced(A);
+        }
+        else{
+            System.out.println("Tidak ada solusi");
+        }
     }
 
     public static void gaussJordan(Matrix A, Matrix B){
         gaussJordan(Util.augmented(A, B));
     }
 
+    /**
+     * function to solve linear equation with gauss-Jordan method
+     *
+     * @param A : linear equation in an augmented matrix
+     */
     public static void gaussJordan(Matrix A){
         for (int i = 0; i < A.getRow(); i++) {
             if (A.getElmt(i, i)==0) {
@@ -147,13 +197,18 @@ public class Spl {
 
     }
 
-    public static void cramer(Matrix a) {
+    /**
+     * function to solve linear equation with cramer method
+     *
+     * @param a : linear equation in an augmented n*(n+1) matrix
+     */
+    public static void cramer(Matrix a, String outputFile) {
         int n = a.getRow();
         int m = a.getCol();
 
         // Kasus matrix salah ukuran (tidak bisa dilanjut)
         if (m != n + 1) {
-            System.out.println("Tidak dapat menggunakan metode Cramer: Matrix harus berukuran n * (n+1)");
+            Util.printW(outputFile, "Tidak dapat menggunakan metode Cramer: Matrix harus berukuran n * (n+1)");
             return;
         }
 
@@ -171,7 +226,7 @@ public class Spl {
         // Kasus determinan A = 0 (tidak bisa dilanjut karena pembangian dengan 0)
         double detA = Util.determinan(A);
         if (detA == 0) {
-            System.out.println("Tidak dapat menggunakan metode Cramer: determinan = 0, tidak dapat melakukan pembagian");
+            Util.printW(outputFile, "Tidak dapat menggunakan metode Cramer: determinan = 0, tidak dapat melakukan pembagian");
             return;
         }
 
@@ -189,21 +244,26 @@ public class Spl {
                 Ax.setElmt(b.getElmt(i, 0), i, col);
             }
 
-            // pperhitungan determinan Ax [A1,A2,...] & solusi
+            // perhitungan determinan Ax [A1,A2,...] & solusi
             double detAx = Util.determinan(Ax);
             solusi[col] = detAx / detA;
         }
 
-            Util.printSolution(solusi);
+            Util.printSolution(solusi, outputFile);
     }
 
-        public static void matrixBalikan(Matrix a) {
+    /**
+     * function to solve linear equation with inverse method
+     *
+     * @param a : linear equation in an augmented n*(n+1) matrix
+     */
+    public static void matrixBalikan(Matrix a, String outputFile) {
         int n = a.getRow();
         int m = a.getCol();
 
         // Kasus matrix salah ukuran (tidak bisa dilanjut)
         if (m != n + 1) {
-            System.out.println("Tidak dapat menggunakan metode matriks balikan: Matrix harus berukuran n * (n+1)");
+            Util.printW(outputFile, "Tidak dapat menggunakan metode matriks balikan: Matrix harus berukuran n * (n+1)");
             return;
         }
 
@@ -212,35 +272,93 @@ public class Spl {
         Matrix b = new Matrix(n, 1);
 
         for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
+            for (int j = 0; j < m-1; j++) {
                 A.setElmt(a.getElmt(i, j), i, j);
             }
-            b.setElmt(a.getElmt(i, n), i, 0);
+            b.setElmt(a.getElmt(i, m-1), i, 0);
         }
 
         // Kasus determinan a = 0 (tidak bisa dilanjut karena pembangian dengan 0)
-        double det = Util.determinan(a);
+        double det = Util.determinan(A);
         if (det == 0) {
-            System.out.println("Tidak dapat menggunakan metode matriks balikan: determinan = 0, SPL tidak memiliki solusi unik");
+            Util.printW(outputFile, "Tidak dapat menggunakan metode matriks balikan: determinan = 0, SPL tidak memiliki solusi unik");
             return;
         }
 
         // Hitung A^-1
-        Matrix Ainv = Invers.augment(A);
-
+        Matrix Ainv = Invers.adjoin(A);
+        // Util.writeFileMatrix(outputFile, A, true);
+        // Util.writeFileMatrix(outputFile, Ainv, true);
+        // Util.writeFileMatrix(outputFile, b, true);
+        
         // Hitung X = A^-1 * B
-        Matrix x = A.multiplyMatrix(Ainv, b);
+        Matrix x = Matrix.multiplyMatrix(Ainv, b);
+        // Util.writeFileMatrix(outputFile, x, true);
 
         double[] solusi = new double[n];
         for (int i = 0; i < n; i++) {
             solusi[i] = x.getElmt(i, 0);
         }
 
-        Util.printSolution(solusi);
+        Util.printSolution(solusi, outputFile);
     }
 
-    // Mencetak hasil SPL dari matriks augmented yang sudah dalam bentuk eselon baris tereduksi (RREF)
-    public static void solveFromReduced(Matrix a) {
+    /**
+     * Menampilkan bentuk persamaan linear dari matriks augmented hasil Gauss
+     *
+     * @param a : matriks augmented setelah eliminasi Gauss
+     */
+    public static void printPersamaan(Matrix a) {
+        int n = a.getRow();
+        int m = a.getCol() - 1; // kolom terakhir = konstanta
+
+        System.out.println("Hasil eliminasi dalam bentuk persamaan linear:");
+        for (int i = 0; i < n; i++) {
+            StringBuilder persamaan = new StringBuilder();
+            boolean adaKoefisien = false;
+
+            for (int j = 0; j < m; j++) {
+                double coef = a.getElmt(i, j);
+
+                if (Math.abs(coef) > EPSILON) {
+                    adaKoefisien = true;
+
+                    // tanda + atau -
+                    if (persamaan.length() > 0) {
+                        if (coef >= 0) persamaan.append(" + ");
+                        else persamaan.append(" - ");
+                    } else if (coef < 0) {
+                        persamaan.append("-");
+                    }
+
+                    // nilai koefisien (tanpa 1)
+                    double absCoef = Math.abs(coef);
+                    if (Math.abs(absCoef - 1.0) > EPSILON)
+                        persamaan.append(String.format("%.4f", absCoef));
+
+                    // variabel xi
+                    persamaan.append("x").append(j + 1);
+                }
+            }
+
+            // konstanta di sisi kanan
+            double konst = a.getElmt(i, m);
+            if (adaKoefisien) {
+                persamaan.append(" = ").append(String.format("%.4f", konst));
+                System.out.println(persamaan);
+            } else if (Math.abs(konst) > EPSILON) {
+                // baris seperti [0 0 0 | c] (tidak konsisten)
+                System.out.printf("0 = %.4f (tidak konsisten)\n", konst);
+            }
+        }
+    }
+
+    /**
+     * function to show linear equation solution from the gauss-Jordan method
+     *
+     * @param a : reduced row echelon form matrix
+     */
+    public static void solveFromReduced(Matrix a, String outputFile) {
         int n = a.getRow();
         int m = a.getCol() - 1; // jumlah variabel = kolom - 1
 
@@ -269,7 +387,7 @@ public class Spl {
                 }
             }
             if (allZero && Math.abs(a.getElmt(i, m)) > 1e-9) {
-                System.out.println("Sistem tidak memiliki solusi.");
+                Util.printW(outputFile, "Sistem tidak memiliki solusi.\n");
                 return;
             }
         }
@@ -291,12 +409,12 @@ public class Spl {
                 if (pivotCol != -1)
                     sol[pivotCol] = a.getElmt(i, m);
             }
-            System.out.println("Sistem memiliki solusi unik:");
+            Util.printW(outputFile, "Sistem memiliki solusi unik:\n");
             for (int i = 0; i < m; i++) {
-                System.out.printf("x%d = %.6f\n", i + 1, sol[i]);
+                Util.printW(outputFile, String.format("x%d = %.3f\n", i + 1, sol[i]));
             }
         } else {
-            System.out.println("Sistem memiliki banyak solusi (parametrik):");
+            Util.printW(outputFile, "Sistem memiliki banyak solusi (parametrik):\n");
             // tampilkan solusi dalam bentuk parametrik
             for (int i = 0; i < m; i++) {
                 if (!isFreeVar[i]) {
@@ -315,22 +433,22 @@ public class Spl {
 
                     if (rowWithPivot != -1) {
                         konst = a.getElmt(rowWithPivot, m);
-                        expr.append(String.format("%.6f", konst));
+                        expr.append(String.format("%.3f", konst));
 
                         for (int j = 0; j < m; j++) {
                             if (isFreeVar[j] && Math.abs(a.getElmt(rowWithPivot, j)) > 1e-9) {
                                 double coef = -a.getElmt(rowWithPivot, j);
                                 if (coef >= 0) expr.append(" + ");
                                 else expr.append(" - ");
-                                expr.append(String.format("%.6f", Math.abs(coef)))
+                                expr.append(String.format("%.3f", Math.abs(coef)))
                                         .append("s").append(j + 1);
                             }
                         }
 
-                        System.out.println("x" + (i + 1) + " = " + expr);
+                        Util.printW(outputFile, String.format("x" + (i + 1) + " = " + expr));
                     }
                 } else {
-                    System.out.println("x" + (i + 1) + " = s" + (i + 1) + " (variabel bebas)");
+                    Util.printW(outputFile, String.format("x" + (i + 1) + " = s" + (i + 1) + " (variabel bebas)"));
                 }
             }
         }
