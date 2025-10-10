@@ -53,7 +53,7 @@ public class Regresi {
         return X;
     }
 
-    public static void Regression(int n, int k, Matrix A) {
+    public static void Regression(int n, int k, Matrix A, String outputFile) {
         Matrix a = new Matrix(n,k);
         Matrix b = new Matrix(n,1);
         for (int i=0; i<n;i++){
@@ -69,7 +69,7 @@ public class Regresi {
         List<int[]> exps = getExponentCombinations(k, m);
 
         Matrix X = normalEquation(buildDesignMatrix(a,m),b);
-        printPolynomialEquation(X, exps);
+        printPolynomialEquation(X, exps, outputFile);
 
         System.out.println("Apakah ingin mencoba input baru dari hasil regresi?");
         System.out.print("1. Ya\n");
@@ -86,8 +86,8 @@ public class Regresi {
         }
     }
 
-    private static void printPolynomialEquation(Matrix coeffs, List<int[]> exps) {
-        System.out.print("Persamaan regresi: y = ");
+    private static void printPolynomialEquation(Matrix coeffs, List<int[]> exps, String outputFile) {
+        Util.printW(outputFile, "Persamaan regresi: y = ");
         boolean first = true;
 
         for (int i = 0; i < coeffs.getRow(); i++) {
@@ -97,24 +97,24 @@ public class Regresi {
             if (Math.abs(c) < 1e-10) continue; // lewati koefisien nol
 
             if (!first) {
-                if (c >= 0) System.out.print(" + ");
-                else System.out.print(" - ");
+                if (c >= 0) Util.printW(outputFile, " + ");
+                else Util.printW(outputFile, " - ");
             } else {
-                if (c < 0) System.out.print("-");
+                if (c < 0) Util.printW(outputFile, "-");
                 first = false;
             }
 
-            System.out.printf("%.3f", Math.abs(c));
+            Util.printW(outputFile, String.format("%.3f", Math.abs(c)));
 
             // tampilkan variabel yang eksponennya > 0
             for (int j = 0; j < exp.length; j++) {
                 if (exp[j] > 0) {
-                    System.out.print("*x" + (j + 1));
-                    if (exp[j] > 1) System.out.print("^" + exp[j]);
+                    Util.printW(outputFile, "*x" + (j + 1));
+                    if (exp[j] > 1) Util.printW(outputFile, "^" + exp[j]);
                 }
             }
         }
-        System.out.println();
+        Util.printW(outputFile, "\n");
     }
 
     private static void printPolynomialEquationInput(Matrix coeffs, List<int[]> exps, double[] variabel) {
