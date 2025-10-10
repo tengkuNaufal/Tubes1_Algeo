@@ -99,6 +99,15 @@ public class MainMenuController {
         for (String method : methods) {
             Button btn = new Button(method);
             btn.getStyleClass().add("operation-btn");
+
+            // === Event handler untuk tombol tertentu ===
+            btn.setOnAction(e -> {
+                switch (method) {
+                    case "Eliminasi Gauss" -> openGaussSolutionPage();
+                    // nanti bisa tambahkan kasus lain (Gauss–Jordan, Cramer, dll)
+                }
+            });
+
             contentBox.getChildren().add(btn);
         }
 
@@ -300,5 +309,23 @@ private String getDisableReason(String section, String method, int rows, int col
             }
         }
     }
+
+    private void openGaussSolutionPage() {
+    try {
+        javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
+            getClass().getResource("/algeo/fxml/GaussSolution.fxml")
+        );
+        javafx.scene.Parent root = loader.load();
+
+        algeo.controllers.GaussSolutionController controller = loader.getController();
+        controller.setSolutionText("Hasil eliminasi Gauss akan muncul di sini setelah komputasi.");
+
+        javafx.stage.Stage stage = (javafx.stage.Stage) logoImage.getScene().getWindow();
+        stage.setScene(new javafx.scene.Scene(root));
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+}
+
 }
 
