@@ -94,8 +94,8 @@ public class App {
             int metode = sc.nextInt();
             if (metode == 1) {
                 if (isOutputFile){
-                outputFile = "test/java/output/spl_gauss.txt";
-                Util.writeFile(outputFile, "Metode:\nEliminasi Gauss\n\nInput:\n", true);
+                outputFile = "src/test/java/output/spl_gauss.txt";
+                Util.writeFile(outputFile, "Metode:\nEliminasi Gauss\n\nInput:\n", false);
                 Util.writeFileMatrix(outputFile, A1, true);
                 Util.writeFile(outputFile, "\nSolusi:\n", true);
                 break;
@@ -105,8 +105,8 @@ public class App {
                 solver.solveFromReduced(A1, outputFile);
             } else if (metode == 2){
                 if (isOutputFile){
-                outputFile = "test/java/output/spl_gauss-jordan.txt";
-                Util.writeFile(outputFile, "Metode:\nEliminasi Gauss-Jordan\n\nInput:\n", true);
+                outputFile = "src/test/java/output/spl_gauss-jordan.txt";
+                Util.writeFile(outputFile, "Metode:\nEliminasi Gauss-Jordan\n\nInput:\n", false);
                 Util.writeFileMatrix(outputFile, A1, true);
                 Util.writeFile(outputFile, "\nSolusi:\n", true);
                 break;
@@ -115,8 +115,8 @@ public class App {
                 solver.solveFromReduced(A1, outputFile);
             } else if (metode == 3){
                 if (isOutputFile){
-                outputFile = "test/java/output/spl_cramer.txt";
-                Util.writeFile(outputFile, "Metode:\nKaidah Cramer\n\nInput:\n", true);
+                outputFile = "src/test/java/output/spl_cramer.txt";
+                Util.writeFile(outputFile, "Metode:\nKaidah Cramer\n\nInput:\n", false);
                 Util.writeFileMatrix(outputFile, A1, true);
                 Util.writeFile(outputFile, "\nSolusi:\n", true);
                 break;
@@ -124,8 +124,8 @@ public class App {
                 solver.cramer(A1,outputFile);
             } else if (metode == 4){
                 if (isOutputFile){
-                outputFile = "test/java/output/spl_matriks-balikan.txt";
-                Util.writeFile(outputFile, "Metode:\nMetode Matriks Balikan\n\nInput:\n", true);
+                outputFile = "src/test/java/output/spl_matriks-balikan.txt";
+                Util.writeFile(outputFile, "Metode:\nMetode Matriks Balikan\n\nInput:\n", false);
                 Util.writeFileMatrix(outputFile, A1, true);
                 Util.writeFile(outputFile, "\nSolusi:\n", true);
                 break;
@@ -162,8 +162,8 @@ public class App {
             if (cara == 1){
                 hasilDet = Determinan.reduksi(A2);
                 if (isOutputFile){
-                outputFile = "test/java/output/determinan_reduksi.txt";
-                Util.writeFile(outputFile, "Metode:\nReduksi Baris (OBE)\n\nInput:\n", true);
+                outputFile = "src/test/java/output/determinan_reduksi.txt";
+                Util.writeFile(outputFile, "Metode:\nReduksi Baris (OBE)\n\nInput:\n", false);
                 Util.writeFileMatrix(outputFile, A2, true);
                 Util.writeFile(outputFile, "\nSolusi:\n", true);
                 }
@@ -173,8 +173,8 @@ public class App {
             else if (cara == 2){   
                 hasilDet = Determinan.ekspansi(A2);
                 if (isOutputFile){
-                outputFile = "test/java/output/determinan_ekspansi.txt";
-                Util.writeFile(outputFile, "Metode:\nEkspansi Kofaktor\n\nInput:\n", true);
+                outputFile = "src/test/java/output/determinan_ekspansi.txt";
+                Util.writeFile(outputFile, "Metode:\nEkspansi Kofaktor\n\nInput:\n", false);
                 Util.writeFileMatrix(outputFile, A2, true);                
                 Util.writeFile(outputFile, "\nSolusi:\n", true);
                 }
@@ -211,8 +211,8 @@ public class App {
             if (cara == 1){
                 hasilInvers = Invers.augment(A3);
                 if (isOutputFile){
-                outputFile = "test/java/output/inverse_augment.txt";
-                Util.writeFile(outputFile, "Metode:\nMetode Augment\n\nInput:\n", true);
+                outputFile = "src/test/java/output/inverse_augment.txt";
+                Util.writeFile(outputFile, "Metode:\nMetode Augment\n\nInput:\n", false);
                 Util.writeFileMatrix(outputFile, A3, true);
                 Util.writeFile(outputFile, "\nSolusi:\n", true);
                 Util.writeFileMatrix(outputFile, hasilInvers, true);
@@ -223,8 +223,8 @@ public class App {
             else if (cara == 1){
                 hasilInvers = Invers.augment(A3);
                 if (isOutputFile){
-                outputFile = "test/java/output/inverse_augment.txt";
-                Util.writeFile(outputFile, "Metode:\nMetode Augment\n\nInput:\n", true);
+                outputFile = "src/test/java/output/inverse_augment.txt";
+                Util.writeFile(outputFile, "Metode:\nMetode Augment\n\nInput:\n", false);
                 Util.writeFileMatrix(outputFile, A3, true);
                 Util.writeFile(outputFile, "\nSolusi:\n", true);
                 Util.writeFileMatrix(outputFile, hasilInvers, true);
@@ -251,11 +251,55 @@ public class App {
             }
             if (A4.getCol() != 2){
                 A4 = null;
-                System.out.println("Jumlah kolom ");
+                System.out.println("Matrix tidak valid.");
+                System.out.println("Jumlah kolom dari matrix harus berjumlah 2.");
             }
         }
-
-        Interpolasi.polinomial(A4);
+        System.out.println("Pilih metode:");
+        System.out.println("1. Interpolasi Polinomial");
+        System.out.println("2. Interpolasi splina Bezier Kubik");
+        String outputFile = null;
+        double[] hasil = null;
+        
+         while (true) {
+            int cara = sc.nextInt();
+            if (cara == 1){
+                if (isOutputFile){
+                outputFile = "src/test/java/output/interpolasi_polinomial.txt";
+                Util.writeFile(outputFile, "Metode:\nInterpolasi Polinomial\n\nInput:\n", false);
+                Util.writeFileMatrix(outputFile, A4, true);
+                }
+                Util.printW(outputFile, "\nDomain:\n");
+                Util.printW(outputFile, String.format("[%s, %s]\n", Util.formatADBK(Util.minDomainInterpolasi(A4)), Util.formatADBK(Util.maxDomainInterpolasi(A4))));
+                hasil = Interpolasi.polinomial(A4);
+                Util.printW(outputFile, "\nPersamaan:\n");
+                Util.printPersPolinom(hasil, outputFile);
+                System.out.println("Input x yang ingin diuji ke persamaan (input 'q' untuk keluar)");
+                Util.functionPers(hasil);
+                break;
+            }
+            else if (cara == 2){
+                // Validasi jumlah titik
+                if (A4.getRow() < 4) {
+                    System.out.println("Jumlah titik minimal 4 untuk spline Bezier kubik.");
+                    break;
+                }
+                if (isOutputFile){
+                outputFile = "src/test/java/output/interpolasi_splina-bezier.txt";
+                Util.writeFile(outputFile, "Metode:\nInterpolasi splina Bezier Kubik\n\nInput:\n", false);
+                Util.writeFileMatrix(outputFile, A4, true);
+                }
+                Util.printW(outputFile, "\nDomain:\n");
+                Util.printW(outputFile, String.format("[%s, %s]\n", Util.formatADBK(Util.minDomainInterpolasi(A4)), Util.formatADBK(Util.maxDomainInterpolasi(A4))));
+                hasil = Interpolasi.polinomial(A4);
+                Util.printW(outputFile, "\nPersamaan:\n");
+                Util.printPersPolinom(hasil, outputFile);
+                System.out.println("Input x yang ingin diuji ke persamaan (input 'q' untuk keluar)");
+                Util.functionPers(hasil);
+                break;
+            }
+            else System.out.println("Input tidak valid.");
+        }
     }
 
     public static void mainRunRegresi(Scanner sc, boolean isOutputFile) {

@@ -131,7 +131,7 @@ public class Util {
             target.close();
         }
         catch (IOException e){
-            System.out.printf("Terjadi error pada file\n", e.getMessage());
+            System.out.printf("Terjadi error pada file.\n", e.getMessage());
         }
     }
 
@@ -149,8 +149,7 @@ public class Util {
 
     public static void printW(String fileName, String msg){
         System.out.print(msg);
-        if (fileName == null) return;
-        writeFile(fileName, msg, true);
+        if (fileName != null) writeFile(fileName, msg, true);
     }
 
     public static void resetFile(String fileName){
@@ -314,5 +313,51 @@ public class Util {
         for (int i = 0; i < solusi.length; i++) {
             Util.printW(outputFile, "x" + (i+1) + " = " + solusi[i]);
         }
+    }
+
+    public static void printPersPolinom(double[] solusi, String outputFile){
+        boolean isFirst = true;
+        Util.printW(outputFile, "f(x) = ");
+        for (int i = solusi.length-1; i >= 0; i--) {
+            if (solusi[i] == 0) continue;
+            else{
+                if (isFirst) isFirst = false;
+                else Util.printW(outputFile, " + ");
+                if (i == 0) Util.printW(outputFile, String.format("%s", Util.formatADBK(solusi[i])));
+                else if (i == 1) Util.printW(outputFile, String.format("%sx", Util.formatADBK(solusi[i])));
+                else Util.printW(outputFile, String.format("%sx^%d", Util.formatADBK(solusi[i]), i));
+            }
+        }
+        Util.printW(outputFile, "\n");
+    }
+
+    public static void functionPers(double[] pers){
+        Scanner in = new Scanner(System.in);
+        String line = "";
+        while (!line.equalsIgnoreCase("q")){
+            double x = in.nextDouble();
+            double result = 0;
+            for (int i = 0; i < pers.length; i++){
+                result += pers[i]*(powdouble(x, i));
+            }
+            System.out.printf("f(%s) = %s\n", Util.formatADBK(x), Util.formatADBK(result));
+        }
+        
+    }
+
+    public static double maxDomainInterpolasi(Matrix m){
+        double max = m.getElmt(0, 0);
+        for (int i = 1; i < m.getRow(); i++){
+            if (m.getElmt(i, 0) > max) max = m.getElmt(i, 0);
+        }
+        return max;
+    }
+
+    public static double minDomainInterpolasi(Matrix m){
+        double min = m.getElmt(0, 0);
+        for (int i = 1; i < m.getRow(); i++){
+            if (m.getElmt(i, 0) < min) min = m.getElmt(i, 0);
+        }
+        return min;
     }
 }
