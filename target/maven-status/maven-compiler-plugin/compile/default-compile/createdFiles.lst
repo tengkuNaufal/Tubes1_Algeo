@@ -1,0 +1,13 @@
+algeo\modules\Interpolasi.class
+algeo\modules\Spl$GaussStep.class
+algeo\AppFX.class
+algeo\controllers\GaussSolutionController.class
+algeo\controllers\MainMenuController.class
+algeo\modules\Regresi.class
+algeo\controllers\WelcomeScreenController.class
+algeo\App.class
+algeo\modules\Util.class
+algeo\modules\Spl.class
+algeo\modules\Determinan.class
+algeo\modules\Matrix.class
+algeo\modules\Invers.class

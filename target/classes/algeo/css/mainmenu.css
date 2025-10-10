@@ -1,0 +1,161 @@
+/* Latar utama putih */
+.main-background {
+    -fx-background-color: #FFFFFF;
+}
+
+/* Kotak logo dengan gradasi biru */
+.logo-box {
+    -fx-background-radius: 20;
+    -fx-background-color: linear-gradient(to bottom right, #105386, #7FA4A4);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 6, 0, 0, 2);
+    -fx-alignment: center;
+}
+
+/* Header tetap transparan agar hanya logo yang berwarna */
+.header-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane {
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.card {
+    -fx-background-color: #F7F9FA;
+    -fx-background-radius: 15;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 6, 0, 0, 2);
+    -fx-max-width: 320;
+}
+
+.card-title {
+    -fx-text-fill: #022440;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.matrix-textarea {
+    -fx-font-family: "Consolas";
+    -fx-font-size: 14px;
+    -fx-background-radius: 8;
+}
+
+.primary-btn {
+    -fx-background-color: linear-gradient(to right, #105386, #7FA4A4);
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-padding: 5 10;
+}
+
+.secondary-btn {
+    -fx-background-color: #EAF2F8;
+    -fx-text-fill: #022440;
+    -fx-background-radius: 10;
+    -fx-padding: 5 10;
+}
+
+.alert-label {
+    -fx-text-fill: #B22222;
+    -fx-font-size: 12px;
+}
+
+.matrix-grid {
+    -fx-padding: 10;
+}
+
+.matrix-cell {
+    -fx-min-width: 40;
+    -fx-min-height: 40;
+    -fx-alignment: center;
+    -fx-font-family: "Consolas";
+    -fx-font-size: 14px;
+    -fx-background-color: #EAF2F8;
+    -fx-background-radius: 6;
+    -fx-border-color: #133C5F;
+    -fx-border-radius: 6;
+    -fx-text-fill: #022440; 
+}
+
+.matrix-cell-error {
+    -fx-background-color: #F9D6D5;
+    -fx-border-color: #B22222;
+    -fx-text-fill: #B22222;
+}
+
+.matrix-textarea {
+    -fx-font-family: "Consolas";
+    -fx-font-size: 14px;
+    -fx-background-radius: 8;
+    -fx-background-color: white;
+    -fx-control-inner-background: white;
+    -fx-prompt-text-fill: derive(#022440, 60%);
+    -fx-text-fill: #022440;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.card:focused,
+.scroll-pane:focused,
+.vbox:focused,
+.anchor-pane:focused {
+    -fx-background-color: #FFFFFF;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Accordion custom header */
+.custom-header {
+    -fx-background-color: white;
+    -fx-padding: 10 12;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-transition: all 0.3s ease;
+}
+
+.custom-header:hover {
+    -fx-background-color: linear-gradient(to right, #105386, #7FA4A4);
+    -fx-effect: dropshadow(gaussian, rgba(16,83,134,0.4), 8, 0, 0, 2);
+}
+
+.custom-header:hover .header-title,
+.custom-header:hover .header-desc {
+    -fx-text-fill: white;
+}
+
+.header-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #022440;
+    -fx-wrap-text: true;
+    -fx-max-width: 230px;
+}
+
+.header-desc {
+    -fx-font-size: 11px;
+    -fx-text-fill: #105386;
+    -fx-wrap-text: true;
+    -fx-max-width: 230px;
+}
+
+/* Buttons inside accordion content */
+.operation-btn {
+    -fx-background-color: linear-gradient(to bottom, #105386, #133C5F);
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-padding: 6 12;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 4, 0, 0, 1);
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+}
+
+.operation-btn:hover {
+    -fx-background-color: linear-gradient(to bottom, #1a6fb3, #18547f);
+    -fx-effect: dropshadow(gaussian, rgba(16,83,134,0.6), 10, 0, 0, 2);
+}

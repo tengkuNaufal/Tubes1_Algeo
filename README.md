@@ -1,94 +1,167 @@
+# 💡 Matrix Calculator — Aljabar Linier dan Geometri (Tubes 1)
+
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/M53Bs6Dv)
-# Aljabar Linier dan Geometri Tubes 1 Template
 
-## About this template
+## 🧩 Deskripsi
 
-This template is the starter file structure for Tubes 1 Algeo 2025/2026. This template is a Java project using Maven Build tool with JavaFX GUI already configured in pom.xml.
+Proyek ini merupakan **Tugas Besar 1** mata kuliah **IF2123 Aljabar Linier dan Geometri (2025/2026)**.  
+Program ini adalah **kalkulator matriks interaktif** berbasis **Java (CLI & GUI)** yang dapat menyelesaikan berbagai permasalahan Aljabar Linier seperti:
 
-In this project, you can choose if you want to develop to CLI or GUI app. The default is CLI, if you want GUI do uncomment the necessary part in App.java to run the template GUI test then run the commands below to run the app.
+- Sistem Persamaan Linier (SPL)
+  - Eliminasi Gauss  
+  - Eliminasi Gauss–Jordan  
+  - Kaidah Cramer  
+  - Metode Matriks Balikan  
+- Determinan (reduksi baris dan ekspansi kofaktor)  
+- Matriks Invers  
+- Interpolasi Polinom  
+- Regresi Linear Berganda  
 
-## Requirements
+---
 
-Before building and running the **Matrix Calculator**, make sure you have the following installed:
+## ⚙️ Persyaratan Sistem
 
-### Java
-- **Version:** 17 or higher
-- **Download links:**
-  - [Oracle JDK 17](https://www.oracle.com/java/technologies/downloads)
+Pastikan Anda sudah menginstal:
 
-### Maven
-- **Version:** 3.2.5 or higher (recommended 3.6.3+)
-- **Download links:**
-  - [Direct Apache Maven Official Downloads](https://dlcdn.apache.org/maven/maven-3/3.9.11/binaries/apache-maven-3.9.11-bin.zip)
+### ☕ **Java Development Kit (JDK)**
+- **Versi minimum:** 17  
+- **Download:** [Oracle JDK 17](https://www.oracle.com/java/technologies/downloads)
 
-### Additional installation info
+### 🧱 **Apache Maven**
+- **Versi minimum:** 3.6.3  
+- **Download:** [Maven Official Downloads](https://maven.apache.org/download.cgi)
 
-### Windows
-For maven installation, download the .zip and it should contain a directory with
-```
-apache-maven-<version>/
-├── bin/               <-- executable scripts (mvn, mvn.cmd)
-├── boot/         
-├── conf/          
-├── lib/          
-├── NOTICE
-├── LICENSE
-├── README.txt
-```
+---
 
-Put bin/ in environment PATH to use in terminal. [Add folder to PATH tutorial](https://www.youtube.com/watch?v=pGRw1bgb1gU)
-
-### Linux
+## 📂 Struktur Direktori
 ```bash
-sudo apt update
-sudo apt install openjdk-17-jdk -y
-sudo apt install maven -y
+algeo1-tiga-serangkai13/
+├── pom.xml
+├── README.md
+├── src/
+│   ├── main/
+│   │   ├── java/algeo/
+│   │   │   ├── App.java                ← Main program (CLI)
+│   │   │   ├── AppFX.java              ← Main program (GUI / JavaFX)
+│   │   │   ├── controllers/            ← Controller GUI
+│   │   │   │   ├── GaussSolutionController.java
+│   │   │   │   ├── MainMenuController.java
+│   │   │   │   └── WelcomeScreenController.java
+│   │   │   └── modules/                ← Modul logika utama
+│   │   │       ├── Matrix.java
+│   │   │       ├── Spl.java
+│   │   │       ├── Determinan.java
+│   │   │       ├── Invers.java
+│   │   │       ├── Interpolasi.java
+│   │   │       ├── Regresi.java
+│   │   │       └── Util.java
+│   │   └── resources/algeo/            ← Berkas sumber daya GUI
+│   │       ├── assets/                 ← Ikon, logo, media
+│   │       ├── css/                    ← File gaya tampilan
+│   │       └── fxml/                   ← Layout tampilan (FXML)
+│   └── test/                           ← Unit test (JUnit)
+├── docs/                               ← Dokumentasi & laporan
+└── bin/                                ← Output & file .jar
+
 ```
 
-### MacOS
-```bash
-brew install openjdk@17
-brew install maven
-```
+## 🛠️ Cara Menjalankan Program
 
-## How to develop
-
-Using maven, the root development directory is `src/main/java/algeo`
-There should not be any coding outside of that directory other than `test` using JUnit or other libraries.
-
-Inside `src/main/java/algeo`, develop modules that are modular to use in the main program (`App.java`)
-
-When running `mvn exec:java` later, `App.java` main program will be the one that is run.
-
-## How to run
-1. Compiling the program
-The following command will produce a `target` directory with `matrix-calculator-1.0-SNAPSHOT.jar` in it
+### 1️⃣ Kompilasi Program
+Jalankan perintah berikut di root proyek:
 ```bash
 mvn clean package
 ```
 
-alternatively, if you don't want to make a .jar file, you can use
+## Perintah di atas akan menghasilkan direktori target/ berisi:
+```bash
+matrix-calculator-1.0-SNAPSHOT.jar
+```
+
+## Jika hanya ingin melakukan kompilasi tanpa membuat file .jar, gunakan:
 ```bash
 mvn clean compile
 ```
-
-2. Running the program
-To run CLI, run:
+### 2️⃣ Menjalankan Program
+🔹 Mode CLI (Terminal)
 ```bash
 mvn exec:java
 ```
 
-To run GUI, be sure to uncomment the main GUI and run:
+🔹 Mode GUI (JavaFX)
+
+Pastikan bagian GUI di App.java tidak dikomentari (lihat juga AppFX.java).
+
+Jalankan:
 ```bash
 mvn clean javafx:run
 ```
 
-when the program is first run, it should print in terminal:
+Jika berhasil, program akan menampilkan layar pembuka (Welcome Screen) dengan tampilan GUI berbasis JavaFX.
+
+## 📦 Membuat File .jar untuk Distribusi
+
+Setelah menjalankan perintah:
 ```bash
-Hai 
-Halo Algeo!
+mvn clean package
 ```
 
-## Using the program as a library
+File .jar akan muncul di:
+```bash
+target/matrix-calculator-1.0-SNAPSHOT.jar
+```
 
-Copy the .jar file that is in the `target` file (from running `mvn clean compile`) to `bin` for submission, this .jar file can be used in other projects to import modules in this current project
+Salin ke folder bin/ untuk keperluan submission:
+```bash
+bin/matrix-calculator.jar
+```
+
+Untuk menjalankan file .jar secara langsung:
+```bash
+java -jar bin/matrix-calculator.jar
+```
+## 🧠 Catatan Pengembangan
+
+Semua kode utama berada di dalam folder:
+```bash
+src/main/java/algeo/
+```
+
+Modul-modul logika utama seperti SPL, Determinan, Invers, dll berada di dalam folder:
+```bash
+src/main/java/algeo/modules/
+```
+
+Semua file tampilan (FXML, CSS, ikon) untuk GUI berada di:
+```bash
+src/main/resources/algeo/
+```
+
+Unit test (JUnit) ditempatkan di:
+```bash
+src/test/
+```
+## 📘 Dokumentasi
+
+Seluruh laporan dan dokumentasi proyek (termasuk analisis algoritma dan hasil pengujian) tersedia di:
+```bash
+docs/
+```
+
+## 💻 Fitur Utama
+| Fitur                             | Deskripsi                                                              |
+| --------------------------------- | ---------------------------------------------------------------------- |
+| **Sistem Persamaan Linier (SPL)** | Penyelesaian SPL dengan metode Gauss, Gauss-Jordan, Cramer, dan Invers |
+| **Determinan Matriks**            | Menggunakan reduksi baris dan ekspansi kofaktor                        |
+| **Invers Matriks**                | Menggunakan metode eliminasi dan adjoint                               |
+| **Interpolasi Polinom**           | Menentukan polinom interpolasi dari titik-titik dan splina bezier                  |
+| **Regresi Linear Berganda**       | Menghitung model regresi untuk data multivariat                        |
+| **Antarmuka GUI**                 | Berbasis JavaFX dengan controller modular                              |
+| **Antarmuka CLI**                 | Tersedia untuk penggunaan terminal sederhana                           |
+
+## 🧑‍💻 Tim Pengembang
+| Nama     | NIM   |
+| -------- | ----- | 
+| Muhammad Ashkar | 13524007 | 
+| Tengku Naufal Saqib | 13524012 |
+| Rhenaldy Cahyadi Putra | 13524039 | 
