@@ -158,7 +158,7 @@ public class Spl {
                 eliminateAboveNoPrint(A,i);
             }
             System.out.println(" ");
-            solveFromReduced(A);
+            solveFromReduced(A, null);
         }
         else{
             System.out.println("Tidak ada solusi");
