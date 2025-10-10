@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="algeo.controllers.GaussSolutionController"
+            prefWidth="360" prefHeight="640"
+            stylesheets="@../css/mainmenu.css"
+            styleClass="main-background">
+
+    <!-- HEADER -->
+    <StackPane fx:id="headerContainer"
+               prefHeight="100"
+               AnchorPane.topAnchor="0"
+               AnchorPane.leftAnchor="0"
+               AnchorPane.rightAnchor="0"
+               alignment="CENTER">
+        <StackPane fx:id="logoBox"
+                   prefWidth="100" prefHeight="100"
+                   styleClass="logo-box">
+            <ImageView fx:id="logoImage"
+                       fitHeight="60" fitWidth="240"
+                       preserveRatio="true"
+                       pickOnBounds="true" />
+        </StackPane>
+    </StackPane>
+
+    <!-- BODY -->
+    <ScrollPane fx:id="scrollPane"
+                fitToWidth="true"
+                fitToHeight="true"
+                AnchorPane.topAnchor="100"
+                AnchorPane.leftAnchor="0"
+                AnchorPane.rightAnchor="0"
+                AnchorPane.bottomAnchor="0"
+                style="-fx-background-color: transparent;">
+        <VBox fx:id="contentBox"
+            spacing="16"
+            alignment="TOP_CENTER"
+            style="-fx-background-color: white;">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+        </VBox>
+    </ScrollPane>
+
+</AnchorPane>
