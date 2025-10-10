@@ -1,7 +1,11 @@
 package algeo;
 
+import java.io.IOException;
+
 import algeo.modules.*;
+
 import java.util.Scanner;
+import java.util.InputMismatchException;
 
 public class App {
 
@@ -47,19 +51,24 @@ public class App {
             System.out.println("5. Regresi Linear Berganda");
             System.out.println("6. Keluar");
             System.out.print("Pilih menu: ");
-            int pilih = sc.nextInt();
-            boolean isOutputFile = mainRunOutputFile(sc);
-            switch (pilih) {
-                case 1 -> mainRunSPL(sc, isOutputFile);
-                case 2 -> mainRunDeterminan(sc, isOutputFile);
-                case 3 -> mainRunInvers(sc, isOutputFile);
-                case 4 -> mainRunInterpolasi(sc, isOutputFile);
-                case 5 -> mainRunRegresi(sc, isOutputFile);
-                case 6 -> {
-                    running = false;
-                    System.out.println("Program selesai.");
+            try{
+                int pilih = sc.nextInt();
+                boolean isOutputFile = mainRunOutputFile(sc);
+                switch (pilih) {
+                    case 1 -> mainRunSPL(sc, isOutputFile);
+                    case 2 -> mainRunDeterminan(sc, isOutputFile);
+                    case 3 -> mainRunInvers(sc, isOutputFile);
+                    case 4 -> mainRunInterpolasi(sc, isOutputFile);
+                    case 5 -> mainRunRegresi(sc, isOutputFile);
+                    case 6 -> {
+                        running = false;
+                        System.out.println("Program selesai.");
+                    }
+                    default -> System.out.println("Pilihan tidak valid.");
                 }
-                default -> System.out.println("Pilihan tidak valid.");
+            } catch (InputMismatchException e) {
+                System.out.println("Input tidak sesuai.");
+                sc.nextLine();
             }
             System.out.println();
         }
@@ -74,11 +83,16 @@ public class App {
             System.out.println("Pilih Masukan: ");
             System.out.println("1. Input");
             System.out.println("2. Txt file");
-            int pilihMasukanSpl = sc.nextInt();
-            switch (pilihMasukanSpl) {
-                case 1 -> A1 = Matrix.readMatrix(sc);
-                case 2 -> A1 = Util.readFileM(sc.next());
-                default -> System.out.println("Pilihan tidak valid.");
+            try{
+                int pilihMasukanSpl = sc.nextInt();
+                switch (pilihMasukanSpl) {
+                    case 1 -> A1 = Matrix.readMatrix(sc);
+                    case 2 -> A1 = Util.readFileM(sc.next());
+                    default -> System.out.println("Pilihan tidak valid.");
+                }
+            } catch (InputMismatchException e){
+                System.out.println("Input tidak sesuai.");
+                sc.nextLine();
             }
         }
 
@@ -91,48 +105,53 @@ public class App {
         String outputFile = null;
         
         while (true){
-            int metode = sc.nextInt();
-            if (metode == 1) {
-                if (isOutputFile){
-                outputFile = "src/test/java/output/spl_gauss.txt";
-                Util.writeFile(outputFile, "Metode:\nEliminasi Gauss\n\nInput:\n", false);
-                Util.writeFileMatrix(outputFile, A1, true);
-                Util.writeFile(outputFile, "\nSolusi:\n", true);
+            try{
+                int metode = sc.nextInt();
+                if (metode == 1) {
+                    if (isOutputFile){
+                    outputFile = "src/test/java/output/spl_gauss.txt";
+                    Util.writeFile(outputFile, "Metode:\nEliminasi Gauss\n\nInput:\n", false);
+                    Util.writeFileMatrix(outputFile, A1, true);
+                    Util.writeFile(outputFile, "\nSolusi:\n", true);
+                }
+                    solver.gauss(A1);
+                    solver.gaussJordan(A1);
+                    solver.solveFromReduced(A1, outputFile);
+                    break;
+                } else if (metode == 2){
+                    if (isOutputFile){
+                    outputFile = "src/test/java/output/spl_gauss-jordan.txt";
+                    Util.writeFile(outputFile, "Metode:\nEliminasi Gauss-Jordan\n\nInput:\n", false);
+                    Util.writeFileMatrix(outputFile, A1, true);
+                    Util.writeFile(outputFile, "\nSolusi:\n", true);
+                    }
+                    solver.gaussJordan(A1);
+                    solver.solveFromReduced(A1, outputFile);
+                    break;
+                } else if (metode == 3){
+                    if (isOutputFile){
+                    outputFile = "src/test/java/output/spl_cramer.txt";
+                    Util.writeFile(outputFile, "Metode:\nKaidah Cramer\n\nInput:\n", false);
+                    Util.writeFileMatrix(outputFile, A1, true);
+                    Util.writeFile(outputFile, "\nSolusi:\n", true);
+                    }
+                    solver.cramer(A1,outputFile);
+                    break;
+                } else if (metode == 4){
+                    if (isOutputFile){
+                    outputFile = "src/test/java/output/spl_matriks-balikan.txt";
+                    Util.writeFile(outputFile, "Metode:\nMetode Matriks Balikan\n\nInput:\n", false);
+                    Util.writeFileMatrix(outputFile, A1, true);
+                    Util.writeFile(outputFile, "\nSolusi:\n", true);
+                    }
+                    solver.matrixBalikan(A1, outputFile);
+                    break;
+                }
+                else System.out.println("Input tidak valid.");
+            } catch (InputMismatchException e){
+                System.out.println("Input tidak sesuai.");
+                sc.nextLine();
             }
-                solver.gauss(A1);
-                solver.gaussJordan(A1);
-                solver.solveFromReduced(A1, outputFile);
-                break;
-            } else if (metode == 2){
-                if (isOutputFile){
-                outputFile = "src/test/java/output/spl_gauss-jordan.txt";
-                Util.writeFile(outputFile, "Metode:\nEliminasi Gauss-Jordan\n\nInput:\n", false);
-                Util.writeFileMatrix(outputFile, A1, true);
-                Util.writeFile(outputFile, "\nSolusi:\n", true);
-                }
-                solver.gaussJordan(A1);
-                solver.solveFromReduced(A1, outputFile);
-                break;
-            } else if (metode == 3){
-                if (isOutputFile){
-                outputFile = "src/test/java/output/spl_cramer.txt";
-                Util.writeFile(outputFile, "Metode:\nKaidah Cramer\n\nInput:\n", false);
-                Util.writeFileMatrix(outputFile, A1, true);
-                Util.writeFile(outputFile, "\nSolusi:\n", true);
-                }
-                solver.cramer(A1,outputFile);
-                break;
-            } else if (metode == 4){
-                if (isOutputFile){
-                outputFile = "src/test/java/output/spl_matriks-balikan.txt";
-                Util.writeFile(outputFile, "Metode:\nMetode Matriks Balikan\n\nInput:\n", false);
-                Util.writeFileMatrix(outputFile, A1, true);
-                Util.writeFile(outputFile, "\nSolusi:\n", true);
-                }
-                solver.matrixBalikan(A1, outputFile);
-                break;
-            }
-            else System.out.println("Input tidak valid.");
         }
     }
 
@@ -143,11 +162,16 @@ public class App {
             System.out.println("Pilih Masukan: ");
             System.out.println("1. Input");
             System.out.println("2. Txt file");
-            int pilihMasukan = sc.nextInt();
-            switch (pilihMasukan) {
-                case 1 -> A2 = Matrix.readMatrix(sc);
-                case 2 -> A2 = Util.readFileM(sc.next());
-                default -> System.out.println("Pilihan tidak valid.");
+            try{
+                int pilihMasukan = sc.nextInt();
+                switch (pilihMasukan) {
+                    case 1 -> A2 = Matrix.readMatrix(sc);
+                    case 2 -> A2 = Util.readFileM(sc.next());
+                    default -> System.out.println("Pilihan tidak valid.");
+                }
+            } catch (InputMismatchException e){
+                System.out.println("Input tidak sesuai.");
+                sc.nextLine();
             }
         }
 
@@ -158,30 +182,36 @@ public class App {
         Double hasilDet = null;
 
         while (true){
-            int cara = sc.nextInt();
-            if (cara == 1){
-                if (isOutputFile){
-                    outputFile = "src/test/java/output/determinan_reduksi.txt";
-                    Util.writeFile(outputFile, "Metode:\nReduksi Baris (OBE)\n\nInput:\n", false);
-                    Util.writeFileMatrix(outputFile, A2, true);
-                    Util.writeFile(outputFile, "\nSolusi:\n", true);
+            try{
+                int cara = sc.nextInt();
+                if (cara == 1){
+                    if (isOutputFile){
+                        outputFile = "src/test/java/output/determinan_reduksi.txt";
+                        Util.writeFile(outputFile, "Metode:\nReduksi Baris (OBE)\n\nInput:\n", false);
+                        Util.writeFileMatrix(outputFile, A2, true);
+                        Util.writeFile(outputFile, "\nSolusi:\n", true);
+                    }
+                    hasilDet = Determinan.reduksi(A2);
+                    Util.printW(outputFile, String.format("Determinan = %s\n", Util.formatADBK(hasilDet)));
+                    break;
                 }
-                hasilDet = Determinan.reduksi(A2);
-                Util.printW(outputFile, String.format("Determinan = %s\n", Util.formatADBK(hasilDet)));
-                break;
-            }
-            else if (cara == 2){   
-                if (isOutputFile){
-                    outputFile = "src/test/java/output/determinan_ekspansi.txt";
-                    Util.writeFile(outputFile, "Metode:\nEkspansi Kofaktor\n\nInput:\n", false);
-                    Util.writeFileMatrix(outputFile, A2, true);                
-                    Util.writeFile(outputFile, "\nSolusi:\n", true);
+
+                else if (cara == 2){   
+                    if (isOutputFile){
+                        outputFile = "src/test/java/output/determinan_ekspansi.txt";
+                        Util.writeFile(outputFile, "Metode:\nEkspansi Kofaktor\n\nInput:\n", false);
+                        Util.writeFileMatrix(outputFile, A2, true);                
+                        Util.writeFile(outputFile, "\nSolusi:\n", true);
+                    }
+                    hasilDet = Determinan.ekspansi(A2);
+                    Util.printW(outputFile, String.format("Determinan = %s\n", Util.formatADBK(hasilDet)));
+                    break;
                 }
-                hasilDet = Determinan.ekspansi(A2);
-                Util.printW(outputFile, String.format("Determinan = %s\n", Util.formatADBK(hasilDet)));
-                break;
+                else System.out.println("Input tidak valid.");
+            } catch (InputMismatchException e){
+                System.out.println("Input tidak sesuai.");
+                sc.nextLine();
             }
-            else System.out.println("Input tidak valid.");
         }
     }
 
@@ -192,11 +222,16 @@ public class App {
             System.out.println("Pilih Masukan: ");
             System.out.println("1. Input");
             System.out.println("2. Txt file");
-            int pilihMasukan = sc.nextInt();
-            switch (pilihMasukan) {
-                case 1 -> A3 = Matrix.readMatrix(sc);
-                case 2 -> A3 = Util.readFileM(sc.next());
-                default -> System.out.println("Pilihan tidak valid.");
+            try{
+                int pilihMasukan = sc.nextInt();
+                switch (pilihMasukan) {
+                    case 1 -> A3 = Matrix.readMatrix(sc);
+                    case 2 -> A3 = Util.readFileM(sc.next());
+                    default -> System.out.println("Pilihan tidak valid.");
+                }
+            } catch (InputMismatchException e){
+                System.out.println("Input tidak sesuai.");
+                sc.nextLine();
             }
         }
 
@@ -207,32 +242,37 @@ public class App {
         Matrix hasilInvers = null;
 
         while (true) {
-            int cara = sc.nextInt();
-            if (cara == 1){
-                if (isOutputFile){
-                outputFile = "src/test/java/output/inverse_augment.txt";
-                Util.writeFile(outputFile, "Metode:\nMetode Augment\n\nInput:\n", false);
-                Util.writeFileMatrix(outputFile, A3, true);
-                Util.writeFile(outputFile, "\nSolusi:\n", true);
+            try{
+                int cara = sc.nextInt();
+                if (cara == 1){
+                    if (isOutputFile){
+                    outputFile = "src/test/java/output/inverse_augment.txt";
+                    Util.writeFile(outputFile, "Metode:\nMetode Augment\n\nInput:\n", false);
+                    Util.writeFileMatrix(outputFile, A3, true);
+                    Util.writeFile(outputFile, "\nSolusi:\n", true);
+                    }
+                    hasilInvers = Invers.augment(A3);
+                    if (isOutputFile) Util.writeFileMatrix(outputFile, hasilInvers, true);
+                    hasilInvers.printMatrix();
+                    break;
                 }
-                hasilInvers = Invers.augment(A3);
-                if (isOutputFile) Util.writeFileMatrix(outputFile, hasilInvers, true);
-                hasilInvers.printMatrix();
-                break;
+                else if (cara == 2){
+                    if (isOutputFile){
+                    outputFile = "src/test/java/output/inverse_adjoin.txt";
+                    Util.writeFile(outputFile, "Metode:\nMetode Adjoin\n\nInput:\n", false);
+                    Util.writeFileMatrix(outputFile, A3, true);
+                    Util.writeFile(outputFile, "\nSolusi:\n", true);
+                }
+                    hasilInvers = Invers.adjoin(A3);
+                    if (isOutputFile) Util.writeFileMatrix(outputFile, hasilInvers, true);
+                    hasilInvers.printMatrix();
+                    break;
+                }
+                else System.out.println("Input tidak valid.");
+            } catch (InputMismatchException e){
+                System.out.println("Input tidak sesuai.");
+                sc.nextLine();
             }
-            else if (cara == 2){
-                if (isOutputFile){
-                outputFile = "src/test/java/output/inverse_adjoin.txt";
-                Util.writeFile(outputFile, "Metode:\nMetode Adjoin\n\nInput:\n", false);
-                Util.writeFileMatrix(outputFile, A3, true);
-                Util.writeFile(outputFile, "\nSolusi:\n", true);
-            }
-                hasilInvers = Invers.adjoin(A3);
-                if (isOutputFile) Util.writeFileMatrix(outputFile, hasilInvers, true);
-                hasilInvers.printMatrix();
-                break;
-            }
-            else System.out.println("Input tidak valid.");
         }
     }
 
@@ -243,11 +283,16 @@ public class App {
             System.out.println("Pilih Masukan: ");
             System.out.println("1. Input");
             System.out.println("2. Txt file");
-            int pilihMasukan = sc.nextInt();
-            switch (pilihMasukan) {
-                case 1 -> A4 = Matrix.readMatrix(sc);
-                case 2 -> A4 = Util.readFileM(sc.next());
-                default -> System.out.println("Pilihan tidak valid.");
+            try{
+                int pilihMasukan = sc.nextInt();
+                switch (pilihMasukan) {
+                    case 1 -> A4 = Matrix.readMatrix(sc);
+                    case 2 -> A4 = Util.readFileM(sc.next());
+                    default -> System.out.println("Pilihan tidak valid.");
+                }
+            } catch (InputMismatchException e){
+                System.out.println("Input tidak sesuai.");
+                sc.nextLine();
             }
             if (A4.getCol() != 2){
                 A4 = null;
@@ -262,56 +307,83 @@ public class App {
         double[] hasil = null;
         
         while (true) {
-            int cara = sc.nextInt();
-            if (cara == 1){
-                if (isOutputFile){
-                outputFile = "src/test/java/output/interpolasi_polinomial.txt";
-                Util.writeFile(outputFile, "Metode:\nInterpolasi Polinomial\n\nInput:\n", false);
-                Util.writeFileMatrix(outputFile, A4, true);
-                }
-                Util.printW(outputFile, "\nDomain:\n");
-                Util.printW(outputFile, String.format("[%s, %s]\n", Util.formatADBK(Util.minDomainInterpolasi(A4)), Util.formatADBK(Util.maxDomainInterpolasi(A4))));
-                hasil = Interpolasi.polinomial(A4);
-                Util.printW(outputFile, "\nPersamaan:\n");
-                Util.printPersPolinom(hasil, outputFile);
-                System.out.println("Input x yang ingin diuji ke persamaan (input 'q' untuk keluar)");
-                Util.functionPers(hasil);
-                break;
-            }
-            else if (cara == 2){
-                // Validasi jumlah titik
-                if (A4.getRow() < 4) {
-                    System.out.println("Jumlah titik minimal 4 untuk spline Bezier kubik.");
+            try{
+                int cara = sc.nextInt();
+                if (cara == 1){
+                    if (isOutputFile){
+                    outputFile = "src/test/java/output/interpolasi_polinomial.txt";
+                    Util.writeFile(outputFile, "Metode:\nInterpolasi Polinomial\n\nInput:\n", false);
+                    Util.writeFileMatrix(outputFile, A4, true);
+                    }
+                    Util.printW(outputFile, "\nDomain:\n");
+                    Util.printW(outputFile, String.format("[%s, %s]\n", Util.formatADBK(Util.minDomainInterpolasi(A4)), Util.formatADBK(Util.maxDomainInterpolasi(A4))));
+                    hasil = Interpolasi.polinomial(A4);
+                    Util.printW(outputFile, "\nPersamaan:\n");
+                    Util.printPersPolinom(hasil, outputFile);
+                    System.out.println("Input x yang ingin diuji ke persamaan (input 'q' untuk keluar)");
+                    Util.functionPers(hasil);
                     break;
                 }
-                if (isOutputFile){
-                outputFile = "src/test/java/output/interpolasi_splina-bezier.txt";
-                Util.writeFile(outputFile, "Metode:\nInterpolasi splina Bezier Kubik\n\nInput:\n", false);
-                Util.writeFileMatrix(outputFile, A4, true);
+                else if (cara == 2){
+                    // Validasi jumlah titik
+                    if (A4.getRow() < 4) {
+                        System.out.println("Jumlah titik minimal 4 untuk spline Bezier kubik.");
+                        break;
+                    }
+                    if (isOutputFile){
+                    outputFile = "src/test/java/output/interpolasi_splina-bezier.txt";
+                    Util.writeFile(outputFile, "Metode:\nInterpolasi splina Bezier Kubik\n\nInput:\n", false);
+                    Util.writeFileMatrix(outputFile, A4, true);
+                    }
+                    Interpolasi.bezierSpline(A4, outputFile);
+                    break;
                 }
-                Interpolasi.bezierSpline(A4, outputFile);
-                break;
+                else System.out.println("Input tidak valid.");
+            } catch (InputMismatchException e){
+                System.out.println("Input tidak sesuai.");
+                sc.nextLine();
             }
-            else System.out.println("Input tidak valid.");
         }
     }
 
     public static void mainRunRegresi(Scanner sc, boolean isOutputFile) {
         System.out.println("=== Regresi Linear Berganda ===");
-        System.out.println("Masukkan jumlah titik sampel: ");
-        int n = sc.nextInt();
-        System.out.println("Masukkan jumlah peubah: ");
-        int k = sc.nextInt();
+        int n, k;
+        while (true){
+            try{
+                System.out.println("Masukkan jumlah titik sampel: ");
+                n = sc.nextInt();
+                break;
+            } catch (InputMismatchException e){
+                System.out.println("Input tidak sesuai.");
+                sc.nextLine();
+            }
+        }
+        while (true){
+            try{
+                System.out.println("Masukkan jumlah peubah: ");
+                k = sc.nextInt();
+                break;
+            } catch (InputMismatchException e){
+                System.out.println("Input tidak sesuai.");
+                sc.nextLine();
+            }
+        }
         Matrix A5 = null;
         while (A5 == null) {
             System.out.println("Pilih Masukan: ");
             System.out.println("1. Input");
             System.out.println("2. Txt file");
-            int pilihMasukan = sc.nextInt();
-            switch (pilihMasukan) {
-                case 1 -> A5 = Matrix.readMatrixRegresi(sc, n, k);
-                case 2 -> A5 = Util.readFileMRegression(sc.next());
-                default -> System.out.println("Pilihan tidak valid.");
+            try{
+                int pilihMasukan = sc.nextInt();
+                switch (pilihMasukan) {
+                    case 1 -> A5 = Matrix.readMatrixRegresi(sc, n, k);
+                    case 2 -> A5 = Util.readFileMRegression(sc.next());
+                    default -> System.out.println("Pilihan tidak valid.");
+                }
+            } catch (InputMismatchException e){
+                System.out.println("Input tidak sesuai.");
+                sc.nextLine();
             }
         }
 

@@ -279,6 +279,7 @@ public class Spl {
             }
             b.setElmt(a.getElmt(i, m-1), i, 0);
         }
+        // Util.writeFileMatrix(outputFile, A, true);
 
         // Kasus determinan a = 0 (tidak bisa dilanjut karena pembangian dengan 0)
         double det = Util.determinan(A);
@@ -286,6 +287,7 @@ public class Spl {
             Util.printW(outputFile, "Tidak dapat menggunakan metode matriks balikan: determinan = 0, SPL tidak memiliki solusi unik");
             return;
         }
+        // Util.writeFileMatrix(outputFile, A, true);
 
         // Hitung A^-1
         Matrix Ainv = Invers.adjoin(A);
