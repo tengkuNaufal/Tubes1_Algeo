@@ -23,28 +23,31 @@
                    prefWidth="100" prefHeight="100"
                    styleClass="logo-box">
             <ImageView fx:id="logoImage"
-                       fitHeight="60" fitWidth="60"
+                       fitHeight="60" fitWidth="240"
                        preserveRatio="true"
                        pickOnBounds="true" />
         </StackPane>
     </StackPane>
 
     <!-- BODY -->
-    <VBox fx:id="contentBox"
-          spacing="20"
-          alignment="TOP_CENTER"
-          AnchorPane.topAnchor="100"
-          AnchorPane.leftAnchor="0"
-          AnchorPane.rightAnchor="0"
-          AnchorPane.bottomAnchor="0"
-          style="-fx-background-color: white;">
-        <padding>
-            <Insets top="20" right="20" bottom="20" left="20"/>
-        </padding>
+    <ScrollPane fx:id="scrollPane"
+                fitToWidth="true"
+                fitToHeight="true"
+                AnchorPane.topAnchor="100"
+                AnchorPane.leftAnchor="0"
+                AnchorPane.rightAnchor="0"
+                AnchorPane.bottomAnchor="0"
+                style="-fx-background-color: transparent;">
+        <VBox fx:id="contentBox"
+            spacing="16"
+            alignment="TOP_CENTER"
+            style="-fx-background-color: white;">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+        </VBox>
+    </ScrollPane>
 
-        <!-- Placeholder for future solution output -->
-        <Label text="Hasil Eliminasi Gauss akan ditampilkan di sini."
-               style="-fx-font-size: 14px; -fx-text-fill: #333;" />
-    </VBox>
+
 
 </AnchorPane>

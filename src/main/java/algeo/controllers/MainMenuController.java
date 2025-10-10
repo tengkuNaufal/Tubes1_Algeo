@@ -5,8 +5,11 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Accordion;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -18,6 +21,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 public class MainMenuController {
 
@@ -310,22 +314,32 @@ private String getDisableReason(String section, String method, int rows, int col
         }
     }
 
+
     private void openGaussSolutionPage() {
-    try {
-        javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
-            getClass().getResource("/algeo/fxml/GaussSolution.fxml")
-        );
-        javafx.scene.Parent root = loader.load();
+        try {
+            if (currentMatrix == null) {
+                System.err.println("Matrix belum diinisialisasi sebelum membuka halaman GaussSolution.");
+                return;
+            }
 
-        algeo.controllers.GaussSolutionController controller = loader.getController();
-        controller.setSolutionText("Hasil eliminasi Gauss akan muncul di sini setelah komputasi.");
+            FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/algeo/fxml/GaussSolution.fxml")
+            );
+            Parent root = loader.load();
 
-        javafx.stage.Stage stage = (javafx.stage.Stage) logoImage.getScene().getWindow();
-        stage.setScene(new javafx.scene.Scene(root));
-    } catch (Exception e) {
-        e.printStackTrace();
+            GaussSolutionController controller = loader.getController();
+
+            controller.showGaussSteps(currentMatrix);
+
+            Stage stage = (Stage) logoImage.getScene().getWindow();
+
+            stage.setScene(new Scene(root));
+            stage.show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
-}
 
 }
 
