@@ -1,0 +1,1461 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{indentfirst}
+\usepackage[export]{adjustbox}
+\usepackage[indonesian]{babel}
+\usepackage{setspace}
+\usepackage[a4paper, margin = 2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage{float}
+
+\begin{document}
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    
+    {\LARGE \textbf{Laporan Tugas Besar 1}}\\[0.25cm]
+    {\LARGE IF2123 ALJABAR LINIER DAN GEOMETRI}\\[1cm]
+    
+    {\Large \textbf{“Penyelesaian Sistem Persamaan Linear dengan Metode Gauss-Jordan”}}\\[2cm]
+
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{TigaSerangkai.jpg}
+    \end{figure}
+
+    
+    Disusun oleh:\\[0.3cm]
+    {\large \textbf{Muhammad Ashkar}}\\
+    {\large NIM 13524007}\\[0.5cm]
+    {\large \textbf{Tengku Naufal Saqib}}\\
+    {\large NIM 13523012}\\[0.5cm]
+    {\large \textbf{Rhenaldy Cahyadi Putra}}\\
+    {\large NIM 13523039}\\[0.5cm]
+    
+    {\large Program Studi Teknik Informatika}\\
+    {\large Institut Teknologi Bandung}\\
+    
+    {\large Oktober 2025}
+\end{titlepage}
+
+\newpage
+\tableofcontents
+\newpage
+\listoffigures
+
+\newpage
+\section{Pendahuluan}
+\noindent Aplikasi seperti Photomath telah menjadi solusi populer dalam membantu menyelesaikan berbagai permasalahan matematika, termasuk soal matriks dan sistem persamaan linier yang kompleks. Kemampuan aplikasi tersebut dalam memberikan langkah-langkah penyelesaian secara otomatis tidak terlepas dari penerapan algoritma dan konsep matematika yang kuat, khususnya aljabar linier.\par
+Aljabar linier merupakan salah satu cabang matematika yang sangat penting dalam pengembangan ilmu komputer, teknik, fisika, ekonomi, dan berbagai bidang lainnya. Dalam kehidupan sehari-hari, konsep matriks, dan sistem persamaan linier sering kali diaplikasikan untuk menyelesaikan berbagai persoalan nyata, mulai dari pemodelan data, analisis statistik, hingga simulasi sistem dinamis. \par
+Pada tugas besar ini, Anda akan mengimplementasikan berbagai metode penyelesaian sistem persamaan linier, perhitungan determinan, pencarian invers matriks, interpolasi polinomial, interpolasi kurva B\'ezier kubik, dan regresi polinomial menggunakan bahasa pemrograman Java dalam bentuk pustaka (\textit{library}) yang dapat digunakan secara modular dan terdokumentasi dengan baik.
+
+\begin{figure}[h]
+    \includegraphics[width=0.5\textwidth]{gambar_photomath.jpg}
+    \includegraphics[height = 4 cm]{image.png}
+\caption{Aplikasi Photomath (kiri) dan diagram rangkaian listrik (kanan) . (sumber 1 2)}
+\label{fig:photomath}
+\end{figure}
+
+Penyelesaian sistem persamaan linier, misalnya, sangat krusial dalam pemodelan sirkuit listrik, analisis struktur bangunan, hingga pemrosesan citra digital. Sementara itu, interpolasi dan regresi polinomial
+digunakan untuk memperkirakan nilai di antara data yang tersedia atau memprediksi tren data di masa
+depan. \par
+Melalui tugas besar ini, diharapkan Anda tidak hanya memahami teori di balik metode-metode tersebut, tetapi juga mampu mengimplementasikannya secara nyata yang dapat digunakan untuk menyelesaikan berbagai kasus uji (\textit{test cases}) yang telah disediakan. \par
+\singlespacing
+Secara formal, tujuan dari tugas besar ini adalah:
+\begin{itemize}
+    \item Mengimplementasikan berbagai metode penyelesaian sistem persamaan linier, perhitungan determinan, invers matriks, interpolasi, dan regresi polinomial secara mandiri dalam bahasa Java.
+    \item Membuat pustaka (library) yang dapat digunakan secara modular dan terdokumentasi dengan baik.
+    \item Mengintegrasikan pustaka yang dibuat ke dalam sebuah program yang dapat menerima masukan dari pengguna dan menampilkan hasilnya dengan format yang jelas.
+    \item Menguji pustaka yang dibuat pada berbagai kasus uji dan menganalisis hasilnya.
+\end{itemize}
+\onehalfspacing
+Dengan demikian, tugas besar ini diharapkan dapat menjadi sarana pembelajaran yang efektif dalam
+memahami dan mengaplikasikan konsep-konsep aljabar linier secara komputasional, serta membekali
+Anda dengan keterampilan praktis yang sangat dibutuhkan di dunia profesional.
+
+\section{Dasar Teori}
+\subsection{Sistem Persamaan Linear}
+\noindent Sistem Persamaan Linear (SPL) adalah himpunan berhingga dari persamaan-persamaan linear dengan variabel-variabel yang sama. Bentuk umum dari SPL dengan m persamaan dan n variabel adalah
+
+\[
+\begin{cases}
+a_{11}x_1 + a_{12}x_2 + a_{13}x_3 + \dots + a_{1n}x_n  = b_1 \\
+a_{21}x_1 + a_{22}x_2 + a_{23}x_3 + \dots + a_{2n}x_n  = b_2 \\
+\dots \\
+a_{n1}x_1 + a_{n2}x_2 + a_{n3}x_3 + \dots + a_{nn}x_n  = b_n
+\end{cases}
+\] \par
+atau, dalam bentuk perkalian matriks (kiri) dan matriks \textit{augmented} (kanan),
+
+\[
+\underbrace{
+\begin{bmatrix}
+    a_{11} & a_{12} & \dots & a_{1n} \\
+    a_{21} & a_{22} & \dots & a_{2n} \\
+    \vdots & \vdots & \ddots & \vdots \\
+    a_{n1} & a_{n2} & \dots & a_{nn} 
+\end{bmatrix}
+}_{A} . 
+\underbrace{
+\begin{bmatrix}
+    x_1 \\
+    x_2 \\
+    \vdots \\
+    x_n
+\end{bmatrix}
+}_{x} = 
+\underbrace{
+\begin{bmatrix}
+    b_1 \\
+    b_2 \\
+    \vdots \\
+    b_n
+\end{bmatrix}
+}_{b} \longrightarrow
+\left[\begin{array}{cccc|c}
+    a_{11} & a_{12} & \dots & a_{1n} & b_1 \\
+    a_{21} & a_{22} & \dots & a_{2n} & b_2 \\
+    \vdots & \vdots & \ddots & \vdots & \vdots\\
+    a_{n1} & a_{n2} & \dots & a_{nn} & b_n
+\end{array}\right]
+.
+\]
+
+Solusi dari SPL dapat berupa solusi tunggal, banyak solusi, atau tidak ada solusi. Metode penyelesaian yang umum digunakan antara lain eliminasi Gauss, eliminasi Gauss-Jordan, kaidah Cramer, dan
+metode matriks balikan.
+
+\subsubsection{Eliminasi Gauss}
+\noindent Metode eliminasi Gauss merupakan sebuah algoritma untuk menyelesaikan sistem persamaan linear. Proses ini melibatkan serangkaian operasi baris elementer pada matriks koefisien dari sistem tersebut.\par
+
+Terdapat tiga operasi yang termasuk ke dalam operasi baris elementer (OBE), yaitu:
+\begin{enumerate}
+    \item Pertukaran dua baris ($R_i \leftrightarrow R_j$)
+    \item Perkalian satu baris dengan konstanta tidak nol ($kR_i$)
+    \item Penjumlahan suatu baris dengan kelipatan baris lain ($R_i + kR_j \rightarrow R_i$)
+\end{enumerate}
+
+Meskipun bentuk matriks mengalami perubahan selama proses, nilai solusi dari sistem persamaan tetap sama. Dengan cara ini, matriks dapat diubah menjadi bentuk matrix eselon baris, yang memiliki sifat-sifat sebagai berikut:
+\begin{enumerate}
+    \item Jika sebuah baris tidak terdiri dari selurunya nol, maka bilangan tidak nol pertama di dalam baris tersebut adalah 1 (disebut \textbf{1 utama})
+    \item Jika ada baris yang seluruhnya nol, maka semua baris itu dikumpulkan pada bagian bawah matriks.
+    \item Di dalam dua baris berturutan yang tidak seluruhnya nol, maka 1 utama pada baris yang lebih rendah terdapat lebih jauh ke kanan daripada 1 utama pada baris yang lebih tinggi.
+\end{enumerate}
+\[
+\begin{bmatrix}
+    1 & * & * & *\\
+    0 & 1 & * & *\\
+    0 & 0 & 1 & *\\
+    0 & 0 & 0 & 1
+\end{bmatrix},
+\begin{bmatrix}
+    1 & * & * & *\\
+    0 & 1 & * & *\\
+    0 & 0 & 1 & *\\
+    0 & 0 & 0 & 0
+\end{bmatrix},
+\begin{bmatrix}
+    1 & * & * & *\\
+    0 & 1 & * & *\\
+    0 & 0 & 0 & 0\\
+    0 & 0 & 0 & 0
+\end{bmatrix},
+\begin{bmatrix}
+    0 & 1 & * & * & * & * & * & * & * & *\\
+    0 & 0 & 0 & 1 & * & * & * & * & * & *\\
+    0 & 0 & 0 & 0 & 1 & * & * & * & * & *\\
+    0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & *
+\end{bmatrix}
+\]
+
+Algoritma penyelesaian sistem persamaan linear menggunakan metode gauss, yaitu:
+\begin{enumerate}
+    \item Nyatakan SPL dalam bentuk matriks augmented
+    \item Terapkan OBE pada matriks augmented sampai terbentuk matriks eselon baris
+    \[
+    \begin{bmatrix}
+        a_{11} & a_{12} & \dots & a_{1n} & b_1\\
+        a_{21} & a_{22} & \dots & a_{2n} & b_2\\
+        \vdots & \vdots & \vdots & \vdots & \vdots\\
+        a_{m1} & a_{m2} & \dots & a_{mn} & b_m\\
+    \end{bmatrix}  \xrightarrow{OBE} 
+    \begin{bmatrix}
+        1 & * & * & \dots & * & *\\
+        0 & 1 & * & \dots & * & *\\
+        \vdots & \vdots & \vdots & \vdots & \vdots & \vdots\\
+        0 & 0 & 0 & \vdots & 1 & *\\
+    \end{bmatrix}
+    \] 
+    \item Selesaikan persamaan yang berkoresponden pada matriks eselon baris dengan teknik penyulihan mundur (backward substitution)
+\end{enumerate}
+
+\subsubsection{Eliminasi Gauss-Jordan}
+\noindent Metode eliminasi Gauss–Jordan merupakan metode penyelesaian sistem persamaan linear yang memperluas konsep eliminasi Gauss dengan melakukan proses eliminasi maju dan mundur hingga matriks koefisien berubah menjadi bentuk eselon baris tereduksi, yang memiliki ciri sama dengan matriks eselon baris dengan tambahan setiap kolom yang memiliki 1 utama memiliki nol di tempat lain.
+
+\[
+\begin{bmatrix}
+    1 & 0 & 0 & 0\\
+    0 & 1 & 0 & 0\\
+    0 & 0 & 1 & 0\\
+    0 & 0 & 0 & 1
+\end{bmatrix},
+\begin{bmatrix}
+    1 & 0 & 0 & 0\\
+    0 & 1 & 0 & 0\\
+    0 & 0 & 1 & 0\\
+    0 & 0 & 0 & 0
+\end{bmatrix},
+\begin{bmatrix}
+    1 & 0 & * & *\\
+    0 & 1 & * & *\\
+    0 & 0 & 0 & 0\\
+    0 & 0 & 0 & 0
+\end{bmatrix},
+\begin{bmatrix}
+    0 & 1 & * & 0 & 0 & * & * & * & 0 & *\\
+    0 & 0 & 0 & 1 & 0 & * & * & * & 0 & *\\
+    0 & 0 & 0 & 0 & 1 & * & * & * & 0 & *\\
+    0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & *
+\end{bmatrix}
+\]
+Metode eliminasi Gauss-Jordan terdiri dari dua fase:
+\begin{enumerate}
+    \item Fase maju (forward phase) atau fase eliminasi Gauss
+    - Menghasilkan nilai-nilai 0 di bawah 1 utama
+    \[
+    \begin{bmatrix}
+        a_{11} & a_{12} & \dots & a_{1n} & b_1\\
+        a_{21} & a_{22} & \dots & a_{2n} & b_2\\
+        \vdots & \vdots & \vdots & \vdots & \vdots\\
+        a_{m1} & a_{m2} & \dots & a_{mn} & b_m\\
+    \end{bmatrix}  \xrightarrow{OBE} 
+    \begin{bmatrix}
+        1 & * & * & \dots & * & *\\
+        0 & 1 & * & \dots & * & *\\
+        \vdots & \vdots & \vdots & \vdots & \vdots & \vdots\\
+        0 & 0 & 0 & \vdots & 1 & *\\
+    \end{bmatrix}
+    \] 
+    \item Fase mundur (backward phase) - Menghasilkan nilai-nilai 0 di atas satu utama 
+    \[
+    \begin{bmatrix}
+        a_{11} & a_{12} & \dots & a_{1n} & b_1\\
+        a_{21} & a_{22} & \dots & a_{2n} & b_2\\
+        \vdots & \vdots & \vdots & \vdots & \vdots\\
+        a_{m1} & a_{m2} & \dots & a_{mn} & b_m\\
+    \end{bmatrix}  \xrightarrow{OBE} 
+    \begin{bmatrix}
+        1 & 0 & 0 & \dots & 0 & *\\
+        0 & 1 & 0 & \dots & 0 & *\\
+        \vdots & \vdots & \vdots & \vdots & \vdots & \vdots\\
+        0 & 0 & 0 & \vdots & 1 & *\\
+    \end{bmatrix}
+    \] 
+\end{enumerate}
+Tidak diperlukan lagi substitusi secara mundur untuk memperoleh nilainilai variabel. Nilai variabel langsung diperoleh dari matriks augmented akhir (jika solusinya unik).
+
+\subsubsection{Kaidah Cramer}
+\noindent Kaidah Cramer merupakan suatu metode analitik untuk menentukan solusi dari sistem persamaan linear dengan memanfaatkan nilai determinan dari matriks koefisien. Metode ini hanya dapat digunakan apabila determinan matriks koefisien tidak sama dengan nol. \par
+
+Jika $Ax = b$ adalah SPL yang terdiri dari $n$ persamaan linier dengan $n$ peubah (variable) sedemikian sehingga $det(A) \not= 0$, maka SPL tersebut  memiliki solusi yang unik yaitu
+
+\[x_1=\frac{det(A_1)}{det(A)}, x_2=\frac{det(A_2)}{det(A)}, \dots, x_n=\frac{det(A_n)}{det(A)}\]
+
+yang dalam hal ini, $A_j$ adalah matriks yang diperoleh dengan mengganti entri pada kolom ke-$j$ dari $A$ dengan entri dari matriks
+\[ b= \begin{bmatrix}
+    b_1\\b_2\\\vdots\\b_n
+\end{bmatrix}\]
+
+\subsubsection{Metode Matrix Balikan}
+\noindent Metode matriks balikan merupakan salah satu metode untuk menyelesaikan sistem persamaan linear dengan menggunakan invers dari matriks koefisien.\par
+
+Metode ini digunakan pada sistem linear berbentuk:
+\[Ax=B\]
+Jika matriks $A$ memiliki invers yaitu $A^{-1}$, maka sistem tersebut dapat diselesaikan dengan mengali kedua ruas dengan $A^{-1}$
+\[(A^{-1})Ax=(A^{-1})b\]
+\[Ix=A^{-1}b\]
+\[x=A^{-1}b\]
+Jadi, solusi sistem linear dapat diperoleh dengan cara mengalikan invers matriks koefisien dengan vektor konstanta. Metode ini hanya berlaku jika matriks $A$ memiliki ukuran $n\times n$ serta dapat dibalik (\textit{invertible}) yang artinya $det(A)\not= 0$.
+
+
+
+\subsection{Determinan Matrix}
+\noindent Determinan adalah sebuah nilai skalar khusus yang dapat dihitung dari elemen-elemen sebuah matriks
+persegi. Determinan dari matriks $A$ dinotasikan sebagai det($A$) atau $|A|$. Nilai determinan sangat
+krusial karena dapat mengindikasikan apakah matriks tersebut memiliki invers. Beberapa metode untuk
+menghitung determinan matriks mencakup metode ekspansi kofaktor dan metode reduksi baris.\par
+
+\subsubsection{Metode Ekspansi Kofaktor}
+\noindent Misalkan A adalah matrix berukuran $n\times n$
+\[A= 
+\begin{bmatrix}
+    a_{11} & a_{12} & \dots & a_{1n} \\
+    a_{21} & a_{22} & \dots & a_{2n} \\
+    \vdots & \vdots & \ddots & \vdots \\
+    a_{n1} & a_{n2} & \dots & a_{nn} 
+\end{bmatrix}
+\]
+dapat didefinisikan:
+\begin{itemize}
+    \item $M_{ij}$= minor entri $a_{ij}$, yaitu determinan upa-matriks (submatrix) yang elemen-elemennya tidak berada pada baris $i$ dan kolom $j$ 
+    \item $C_{ij}$ = $(-1)^{i+j} \cdot M_{ij}$ = kofaktor entri $a_{ij}$
+\end{itemize}
+
+Determinan suatu matriks dapat dihitung dengan menjumlahkan hasil kali antara elemen-elemen pada suatu baris (atau kolom) dengan kofaktornya.
+
+\[det(A) = \sum_{j=1}^{n} a_{ij}C_{ij} \quad, \text{secara baris}\]
+
+atau
+
+\[det(A) = \sum_{i=1}^{n} a_{ij}C_{ij} \quad, \text{secara kolom}\]
+
+\subsubsection{Metode Reduksi Baris}
+\noindent Terdapat aturan determinan yang menjelaskan sifat-sifat dasar yang berlaku pada nilai determinan suatu matriks persegi. Aturan-aturan ini digunakan untuk mempermudah proses perhitungan dan analisis terhadap matriks. Beberapa aturan penting yang perlu diperhatikan antara lain:\par
+\begin{enumerate}
+    \item Jika salah satu baris atau kolom matriks dikalikan dengan suatu konstanta $k$, maka determinannya juga akan dikalikan dengan $k$.
+    \[\underbrace{
+    \begin{vmatrix}
+        ka_{11} & ka_{12} & ka_{13}\\
+        a_{21} & a_{22} & a_{23}\\
+        a_{31} & a_{32} & a_{33}\\
+    \end{vmatrix}}_{det(B)} = k
+    \underbrace{\begin{vmatrix}
+        a_{11} & a_{12} & a_{13}\\
+        a_{21} & a_{22} & a_{23}\\
+        a_{31} & a_{32} & a_{33}\\
+    \end{vmatrix}
+    }_{det(A)}
+    \]
+    \[det(B) = k\cdot det(A)\]
+    \item Jika dua baris atau dua kolom dari suatu matriks ditukar, maka tanda determinannya akan berubah (dikali -1).
+    \[\underbrace{
+    \begin{vmatrix}
+        a_{21} & a_{22} & a_{23}\\
+        a_{11} & a_{12} & a_{13}\\
+        a_{31} & a_{32} & a_{33}\\
+    \end{vmatrix}}_{det(B)} = -
+    \underbrace{\begin{vmatrix}
+        a_{11} & a_{12} & a_{13}\\
+        a_{21} & a_{22} & a_{23}\\
+        a_{31} & a_{32} & a_{33}\\
+    \end{vmatrix}
+    }_{det(A)}
+    \] \[det(B) = -det(A)\]
+    \item Penjumlahan kelipatan suatu baris terhadap baris lain tidak mengubah nilai determinan.
+    \[\underbrace{
+    \begin{vmatrix}
+        a_{11}+ ka_{21} & a_{12} + ka_{22} & a_{13} + ka_{23}\\
+        a_{21} & a_{22} & a_{23}\\
+        a_{31} & a_{32} & a_{33}\\
+    \end{vmatrix}}_{det(B)} =
+    \underbrace{\begin{vmatrix}
+        a_{11} & a_{12} & a_{13}\\
+        a_{21} & a_{22} & a_{23}\\
+        a_{31} & a_{32} & a_{33}\\
+    \end{vmatrix}
+    }_{det(A)}
+    \] \[det(B) = det(A)\]
+    
+\end{enumerate}
+
+Nilai determinan $A$ dapat diperoleh dengan melakukan operasi baris elementer (OBE) pada matriks $A$ sampai diperoleh matriks segitiga (segitiga atas atau bawah).
+
+\[A= 
+\begin{bmatrix}
+    a_{11} & a_{12} & \dots & a_{1n} \\
+    a_{21} & a_{22} & \dots & a_{2n} \\
+    \vdots & \vdots & \ddots & \vdots \\
+    a_{n1} & a_{n2} & \dots & a_{nn} 
+\end{bmatrix} \xrightarrow{OBE}
+\begin{bmatrix}
+    a'_{11} & a'_{12} & \dots & a'_{1n} \\
+    0 & a'_{22} & \dots & a'_{2n} \\
+    \vdots & \vdots & \ddots & \vdots \\
+    0 & 0 & \dots & a'_{nn} 
+\end{bmatrix}
+\]
+
+maka
+\[ det(A) = (-1)^pa'_{11}a'_{22}\dots a'_{nn}\]
+Jika selama reduksi baris ada OBE berupa perkalian baris-baris matriks  dengan $k_1, k_2,\dots, k_m$, maka
+\[ det(A) = \frac{(-1)^pa'_{11}a'_{22}\dots a'_{nn}}{k_1, k_2,\dots, k_m}\]
+
+\subsection{Invers Matrix}
+\noindent Invers dari sebuah matriks persegi $A$ adalah matriks $A^{-1}$ yang memenuhi properti $AA^{-1} = A^{-1}A = I$, di mana $I$ adalah matriks identitas. Sebuah matriks hanya memiliki invers jika dan hanya jika determinannya tidak nol (det($A$) $\not=$ 0). Matriks yang memiliki invers disebut matriks \textit{invertible} atau non-singular. Perhitungan invers dari suatu matriks dapat dilakukan dengan metode matriks adjoin maupun metode augment.
+
+\subsubsection{Metode Adjoin}
+\noindent Adjoin atau adjugate dari sebuah matriks adalah matriks yang diperoleh dengan mentranspos matriks kofaktor dari matriks tersebut.
+Jika $A$ adalah matriks berordo $n \times n$, maka adjoin dari $A$, yang ditulis sebagai $adj$($A$), didefinisikan sebagai:
+\[adj(A) = [C_{ij}]^T\]
+
+dengan $C_{ij}$ adalah kofaktor dari elemen $a_{ij}$.\par
+\noindent Artinya, langkah pembentukannya: 
+\begin{enumerate}
+    \item Hitung minor untuk setiap elemen matriks.
+    \item Tentukan kofaktor menggunakan rumus:
+    \[C_{ij}= (-1)^{i+j}M_{ij}\]
+    di mana $M_{ij}$ adalah minor dari elemen $a_{ij}$.
+    \item Susun semua kofaktor menjadi matriks kofaktor.
+    \item Lakukan transpose terhadap matriks kofaktor tersebut maka hasilnya adalah adjoin matriks $A$.
+\end{enumerate}
+
+Jika determinan matriks $A$ tidak nol, maka inversnya dapat dihitung dengan rumus:
+\[A^{-1}= \frac{1}{det(A)}\cdot adj(A)\]
+
+
+
+
+
+\subsubsection{Metode Augment}
+Metode augment adalah cara mencari invers matriks dengan menggabungkan matriks 
+$A$ dengan $I$ yang dalam hal ini $I$ adalah matriks identitas berukuran $n \times n$, menjadi satu matriks baru yang disebut matriks augment, yaitu:
+\[[A|I]\]
+Kemudian dilakukan operasi baris elementer hingga bagian kiri matriks menjadi identitas, sehingga bagian kanan otomatis menjadi invers dari $A$.
+\[
+[A|I]\xrightarrow[Gauss-Jordan]{}[I^{-1}|A]
+\]
+
+\subsection{Interpolasi Polinomial}
+\noindent Interpolasi polinomial adalah metode untuk menentukan suatu polinomial  $P_n(x)$ berderajat $n$ yang melalui $n + 1$ titik data $(x_0, y_0), (x_1, y_1), \dots , (x_n, y_n), x_i$ diurutkan dengan $x_0$ terkecil dan $x_n$ terbesar. Secara umum, polinomial tersebut dapat dituliskan sebagai: 
+
+\[P_n(X) = a_0 + a_1x + a_2x^{2} + \dots + a_nx^{n}\]
+
+dengan koefisien $a_0, a_1, \dots, a_n$ yang ditentukan sedemikian rupa sehingga $P_n(x_{perkiraan}) = y_{perkiraan}$ untuk semua nilai $x_0<x_{perkiraan}<x_n$. Derajat persamaan polinom ditentukan oleh jumlah titik data yang diberikan dikurangi satu.\par
+Koefisien polinomial dapat dicari dengan menyulihkan titik-titik data ke dalam persamaan polinomial dan menyelesaikan sistem persamaan linear yang dihasilkan dengan metode eliminasi Gauss yang dijelaskan sebelumnya. Kita dapat menyusun sistem persamaan linear sebagai berikut.
+\[
+\begin{cases}
+a_0 + a_1x_0 + a_2x^{2}_0 + \dots + a_nx^{n}_0 = y_0 \\
+a_0 + a_1x_1 + a_2x^{2}_1 + \dots + a_nx^{n}_1 = y_1 \\
+\vdots \\
+a_0 + a_1x_n + a_2x^{2}_n + \dots + a_nx^{n}_n  = y_n
+\end{cases}
+\] \par
+
+Persamaan-persamaan di atas dapat dipetakan menjadi sebuah permasalahan sistem persamaan linear, sehingga dapat diselesaikan dengan menggunakan metode eliminasi Gauss untuk menyelesaikan sistem tersebut dan menemukan koefisien polinomial $a_0, a_1, \dots, a_n$. Dari polinom $P_n(x)$ yang dibentuk dengan koefisien tersebut, kita dapat memperkirakan nilai $y$ untuk nilai $x$ yang berada di antara
+titik-titik data yang diberikan (interpolasi) maupun di luar titik-titik data tersebut (ekstrapolasi).
+
+\begin{figure}[h]
+    \includegraphics[width=0.5\textwidth, center]{interpolasiPolinom.png}
+\caption{Contoh interpolasi polinomial melalui empat titik data.}
+\label{fig:interpolasi}
+\end{figure}
+
+\subsection{Interpolasi Splina B\'ezier Kubik}
+\noindent Ketika menggunakan \textit{pen tool} di Adobe Photoshop/Illustrator, kita akan berhadapan dengan kurva B\'ezier, atau lebih spesifiknya kurva B\'ezier kubik. Kurva ini sangat berguna untuk menggambar bentuk-bentuk halus dan kompleks dengan kontrol yang presisi. \par
+
+Kurva B\'ezier kubik adalah kurva parametrik yang didefinisikan oleh empat titik kontrol yang mempengaruhi bentuk kurva tersebut. Titik kontrol pertama ($P_0$) dan terakhir ($P_3$) adalah titik awal dan
+akhir kurva, sedangkan titik-titik kontrol lainnya ($P_1$ dan $P_2$) menentukan arah dan kelengkungan kurva.
+Secara matematis, kurva B\'ezier kubik dapat ditulis sebagai persamaan parametrik \par 
+
+\[
+B(t) = (1-t)^3 P_0 + 3t(1-t)^2P_1 + 3t^2(1-t)P_2 + t^3P_3, \quad 0 \le t \le 1.
+\]
+
+\begin{figure}[h]
+    \includegraphics[width=0.35\textwidth]{bezier1.png}
+    \includegraphics[width=0.5\textwidth]{bezier2.png}
+\caption{Kurva B\'ezier kubik dengan empat titik kontrol (kiri) dan kurva komposit yang tersusun atas banyak splina B\'ezier kubik (kanan, sumber).}
+\label{fig:bezier}
+\end{figure}
+\singlespacing
+Misalkan kita diberikan titik-titik interpolasi $S_0, S_1, \dots, S_n$ dan kita perlu menemukan titik-titik kontrol $B_0, B_1, \dots, B_n$  yang esuai untuk  membangun kurva halus yang melewati semua titik $S_i$. Kita dapat membangun kurvanya dari \textbf{splina B\'ezier kubik}, yakni himpunan kurva B´ezier kubik. \par
+
+ Masalah ini dapat direduksi menjadi penyelesaian sistem persamaan linear yang didapatkan dari
+ hubungan antara titik-titik $S_i$ dan titik-titik kontrol $B_i$ (silakan baca referensi). Sistem persamaan tersebut adalah
+
+ \[
+ \begin{cases}
+     4b_1+b_2 \qquad \ \ \; \; \; = 6s_1-s_0\\
+     b_1+4b_2+b_3 \quad \: \,= 6s_2 \\
+     b_2+4b_3+b_4 \quad \: \,= 6s_3 \\
+     \dots \\
+     b_{n-2}+4b_{n-1} \quad \: = 6s_{n-1}-s_n
+ \end{cases}
+\]
+ dengan \textbf{$b_k$} dan \textbf{$s_k$} adalah vektor posisi dari titik-titik kontrol $B_k$ dan titik-titik interpolasi $S_k$, atau dapat
+ dinyatakan dalam bentuk perkalian matriks,
+
+ \[
+\begin{bmatrix}
+4 & 1 & \empty & \empty & \empty\\
+1 & 4 & 1 & \empty & \empty \\
+\empty & 1 & 4 & \ddots & \empty \\
+\empty & \empty & \ddots & \ddots & 1 \\
+\empty & \empty &\empty & 1 & 4 \\
+\end{bmatrix}
+\begin{bmatrix}
+    b_1\\
+    b_2\\
+    b_3\\
+    \vdots\\
+    b_{n-1}
+\end{bmatrix}
+=
+\begin{bmatrix}
+    6s_1-s_0\\
+    6s_2\\
+    6s_3\\
+    \vdots\\
+    6s_{n-1}-s_n
+\end{bmatrix}.
+\]
+
+ Karena vektor posisi  $b_k$ dan $s_k$ memiliki dua komponen (koordinat $x$ dan $y$), kita dapat memisahkan
+ sistem persamaan di atas menjadi dua sistem persamaan linear yang terpisah, satu untuk komponen
+$x$ dan satu untuk komponen $y$. Dengan menyelesaikan kedua sistem persamaan tersebut, kita dapat
+ menentukan posisi titik-titik kontrol $B_k$ yang diperlukan untuk membentuk kurva B\'ezier kubik yang
+ halus dan sesuai dengan titik-titik interpolasi yang diberikan.
+
+\subsection{Regresi Polinomial Berganda (\textit{Multivariate Polynomial Regression})}
+
+\noindent Diberikan n titik data $(x_1,y_1), (x_2,y_2), \dots, (x_n, y_n)$ dengan $x_i$ adalah variabel dan $y_i$ adalah hasil pengukuran ke-$i (1 \le i \le n)$, regresi linear sederhan bertujuan untuk menemukan garis lurus
+
+\[y = \beta_0 + \beta_1x + \epsilon\]
+
+\noindent yang paling sesuai dengan data tersebut dengan $\epsilon$ adalah galatnya. Namun, dalam banyak kasus, besaran yang kita amati bisa dipengaruhi oleh lebih dari satu variabel. Untuk mengatasi hal ini, kita dapat menggunakan \textbf{regresi linier berganda} (\textit{multivariate linear regression})\par
+
+Misalnya, jika $y$ dipengaruhi oleh tiga variabel independen5 $x_1$, $x_2$, dan $x_3$, kita dapat memodelkan hubungan tersebut dengan persamaan linier berganda
+
+\[y = \beta_0 + \beta_1x_1 + \beta_2x_2 + \beta_3x_3 + \epsilon\]
+
+dengan $\epsilon$ adalah galat (error) yang mengikuti distribusi normal dengan rata-rata nol dan varians konstan. Tugas kita adalah mengestimasi nilai koefisien $\beta_0$, $\beta_1$, $\beta_2$, dan $\beta_3$ berdasarkan data yang diberikan. Secara umum, andaikata ada $n$ variabel independen $x_1, _x2, \dots , x_n$, maka persamaan regresi linier berganda dapat
+dituliskan sebagai
+
+\[y = \beta_0 + \beta_1x_1 + \beta_2x_2 + \dots + \beta_nx_n + \epsilon\]
+
+sehingga jika kita memiliki $m$ titik data dan $x_{ij}$ adalah nilai dari variabel $x_j$ pada titik data ke-$i$
+serta $y_i$ dan $\epsilon_i$ adalah nilai hasil pengukuran dan galatnya pada titik data ke-$i$, kita dapat menuliskan
+sistem persamaan linear berikut untuk $m$ titik data,
+
+\[
+\begin{bmatrix}
+    y_1 \\
+    y_2 \\
+    \vdots \\
+    y_m
+\end{bmatrix}_{m \times 1}
+=
+\begin{bmatrix}
+    1 & x_{11} & x_{12} & \dots & x_{1n} \\
+    1 & x_{21} & x_{22} & \dots & x_{2n} \\
+    \vdots & \vdots & \ddots & \vdots \\
+    1 & x_{m1} & x_{m2} & \dots & x_{mn} \\
+\end{bmatrix}_{m\times(n+1)}
+\begin{bmatrix}
+    \beta_0 \\
+    \beta_1 \\
+    \vdots \\
+    \beta_n
+\end{bmatrix}_{(n+1)\times1}
++ 
+\begin{bmatrix}
+    \epsilon_1 \\
+    \epsilon_2 \\
+    \vdots \\
+    \epsilon_n
+\end{bmatrix}_m\times1
+\]
+
+atau 
+\[ Y = X\beta+\epsilon\]
+dengan matriks $Y$ adalah vektor hasil pengukuran, $X$ adalah matriks desain, $\beta$ adalah vektor koefisien,
+dan $\epsilon$ adalah vektor galat.\par
+
+Tugas kita pada dasarnya adalah mengestimasi nilai vektor koefisien $\hat\beta$ seakurat mungkin, atau dengan kata lain, dengan galat sekecil mungkin. Metode umum yang digunakan adalah metode kuadrat terkecil (\textit{least squares}) yang meminimalkan jumlah kuadrat galat, yaitu ${||\epsilon||}^2 = {|| y - X\beta||}^2$. Dengan metode ini, kita dapat menemukan solusi untuk $\hat\beta$ dengan menyelesaikan persamaan normal berikut:\par
+
+\[
+X^TX\hat\beta = X^Ty,
+\]
+\noindent atau\par
+
+\begin{equation}
+    \hat\beta = (X^TX)^{-1}X^Ty.
+\end{equation}
+
+Sekarang, bagaimana jika hubungan antara $y$ dan variabel-variabel independennya tidak linier? Salah
+satu pendekatan yang dapat kita gunakan adalah regresi polinomial berganda (\textit{multivariate polynomial regression}). Idenya masih mirip: mencari fungsi polinomial yang kurvanya paling sesuai dengan
+data yang diberikan. Namun, kali ini akan terdapat variabel interaksi, yakni variabel yang merupakan
+hasil kali dari beberapa variabel independen. Misalnya, untuk tiga variabel independen $x1$, $x2$, dan $x3$
+dan derajat 3, fungsi polinomial yang kita hasilkan bisa saja berbentuk 
+\[y=\beta_0+\beta_1x_1+\beta_2x_2+\beta_3x_3+\beta_4x_1^2+\beta_5x_1x_2+\beta_6x_1x_3+\beta_7x_2^2+\beta_8x_2x_3+\beta_9x_3^2+\beta_{10}x_1^3 +
+\]
+\[
+\beta_{11}x_1^2x_2+\beta_{12}x_1^2x_3+\beta_{13}x_1x_2^2+\beta_{14}x_1x_2x_3+\beta_{15}x_1x_3^2+\beta_{16}x_2^3+\beta_{17}x_2^2x_3+\beta_{18}x_2x_3^2+\beta_{19}x_3^3+\epsilon
+\]
+
+Secara umum, jika kita memiliki k variabel independen dan ingin membuat polinomial dengan derajat $d$, jumlah total suku dalam polinomial tersebut adalah $p=\binom{d+k}{k}$. Lantas, bagaimana cara kita menemukan seluruh koefisien $\beta_0, \beta_1,\dots, \beta_p$?\par
+
+Kita bisa mengadopsi pendekatan serupa dengan yang kita gunakan pada regresi linier berganda. Kali ini, variabel-variabel seperti $x_1^2, x_1x_2, x_1^2$, dan sebagainya akan dianggap sebagai variabel independen
+yang berbeda. Dengan demikian, kita dapat menyusun sistem persamaan linear yang mirip dengan yang sebelumnya, tetapi dengan lebih banyak kolom pada matriks desain $X$ untuk mengakomodasi semua suku dalam polinomial. Setelah itu, kita dapat menggunakan metode kuadrat terkecil untuk menemukan estimasi koefisien $\hat\beta$ (persamaannya sama persis seperti pada regresi linier berganda). \par
+
+Misalnya, jika kita memiliki lima sampel data dan tiga variabel independen ($k = 3$) dan ingin membuat polinomial dengan derajat dua ($d = 2$), maka jumlah total suku dalam polinomial tersebut adalah
+$\binom{2+3}{2}=10$ dan matriks desain $X$ akan berbentuk seperti ini:\par
+
+\[
+X=
+\begin{bmatrix}
+    1 & x_{11} & x_{12} & x_{13} & x_{11}^2 & x_{11}x_{12} & x_{11}x_{13} & x_{12}^2 & x_{12}x_{13} & x_{13}^2 \\
+    1 & x_{21} & x_{22} & x_{23} & x_{21}^2 & x_{21}x_{22} & x_{21}x_{23} & x_{22}^2 & x_{22}x_{23} & x_{13}^2 \\
+    1 & x_{31} & x_{32} & x_{33} & x_{31}^2 & x_{31}x_{32} & x_{31}x_{33} & x_{32}^2 & x_{32}x_{33} & x_{13}^2 \\
+    1 & x_{41} & x_{42} & x_{43} & x_{41}^2 & x_{41}x_{42} & x_{41}x_{43} & x_{42}^2 & x_{42}x_{43} & x_{13}^2 \\
+    1 & x_{51} & x_{52} & x_{53} & x_{51}^2 & x_{51}x_{52} & x_{51}x_{53} & x_{52}^2 & x_{52}x_{53} & x_{13}^2 
+\end{bmatrix}
+\]
+
+yang sebenarnya analog dengan matriks desain untuk regresi linier berganda
+
+\[
+X=
+\begin{bmatrix}
+    1 & x_{11} & x_{12} & x_{13} & x_{14} & x_{15} & x_{16} & x_{17} & x_{18} & x_{19}\\
+    1 & x_{21} & x_{22} & x_{23} & x_{24} & x_{25} & x_{26} & x_{27} & x_{28} & x_{29}\\
+    1 & x_{31} & x_{32} & x_{33} & x_{34} & x_{35} & x_{36} & x_{37} & x_{38} & x_{39}\\ 
+    1 & x_{41} & x_{42} & x_{43} & x_{44} & x_{45} & x_{46} & x_{47} & x_{48} & x_{49}\\
+    1 & x_{51} & x_{52} & x_{53} & x_{54} & x_{55} & x_{56} & x_{57} & x_{58} & x_{59}\\
+\end{bmatrix}
+\]
+
+\noindent dengan $x_{ij}$ adalah nilai dari suku ke-$j$ pada titik data ke-$i$. Pada intinya, cukup gunakan persamaan (1)
+untuk menemukan estimasi koefisien $\hat\beta$.
+
+\section{Implementasi}
+\subsection{Struktur Program}
+
+Program yang dikembangkan dalam tugas besar ini ditulis menggunakan bahasa pemrograman \textbf{Java} dengan bantuan \textit{build tool} \textbf{Maven} untuk pengelolaan dependensi dan proses kompilasi. Struktur proyek disusun secara modular agar pustaka (\textit{library}) yang berisi seluruh fungsi matematis dapat digunakan kembali oleh program antarmuka berbasis \textit{Command Line Interface (CLI)} maupun \textit{Graphical User Interface (GUI)}.
+
+Secara umum, struktur direktori program adalah sebagai berikut:
+
+\begin{verbatim}
+├── pom.xml
+├── README.md
+├── src
+│   ├── main
+│   │   ├── java
+│   │   │   └── algeo
+│   │   │       ├── App.java
+│   │   │       ├── AppFX.java
+│   │   │       ├── controllers/
+│   │   │       │   ├── GaussSolutionController.java
+│   │   │       │   ├── MainMenuController.java
+│   │   │       │   └── WelcomeScreenController.java
+│   │   │       └── modules/
+│   │   │           ├── Matrix.java
+│   │   │           ├── Spl.java
+│   │   │           ├── Determinan.java
+│   │   │           ├── Invers.java
+│   │   │           ├── Interpolasi.java
+│   │   │           ├── Regresi.java
+│   │   │           └── Util.java
+│   │   └── resources/algeo/
+│   │       ├── assets/ (ikon dan media)
+│   │       ├── css/ (berkas gaya antarmuka)
+│   │       └── fxml/ (tata letak tampilan GUI)
+│   └── test/ (kasus uji)
+├── docs/ (laporan dan dokumentasi)
+└── bin/ 
+\end{verbatim}
+
+Struktur proyek ini terbagi menjadi dua bagian utama:
+
+\begin{enumerate}
+    \item \textbf{Pustaka (Library)}, berada pada paket \texttt{algeo.modules}, berfungsi sebagai inti logika perhitungan dan implementasi seluruh operasi matriks sesuai dengan spesifikasi tugas besar. Modul ini mencakup berbagai metode penyelesaian persoalan aljabar linier, meliputi:
+
+    \begin{enumerate}
+        \item \textbf{Penyelesaian Sistem Persamaan Linier}, menggunakan empat metode:
+        \begin{enumerate}
+            \item Eliminasi Gauss
+            \item Eliminasi Gauss--Jordan
+            \item Kaidah Cramer
+            \item Metode Matriks Balikan
+        \end{enumerate}
+
+        \item \textbf{Perhitungan Determinan Matriks}, menggunakan dua metode:
+        \begin{enumerate}
+            \item Ekspansi Kofaktor
+            \item Reduksi Baris (OBE)
+        \end{enumerate}
+
+        \item \textbf{Pencarian Matriks Invers}, menggunakan dua metode:
+        \begin{enumerate}
+            \item Metode Augmentasi
+            \item Metode Adjoin
+        \end{enumerate}
+
+        \item \textbf{Interpolasi}, terdiri atas dua jenis:
+        \begin{enumerate}
+            \item Interpolasi Polinomial
+            \item Interpolasi Splina Bézier Kubik
+        \end{enumerate}
+
+        \item \textbf{Regresi Polinomial Berganda}, untuk membangun model polinomial multivariat berdasarkan data masukan.
+    \end{enumerate}
+
+    \item \textbf{Program Antarmuka Pengguna}, terdiri atas dua bentuk:
+    \begin{itemize}
+        \item \textbf{CLI}, dijalankan melalui \texttt{App.java}, menampilkan menu berbasis teks di terminal.
+        \item \textbf{GUI}, dijalankan melalui \texttt{AppFX.java} dengan pustaka \textbf{JavaFX}. Struktur antarmukanya diatur melalui berkas \texttt{.fxml} di dalam folder \texttt{resources/algeo/fxml}, dengan pengendali logika masing-masing di paket \texttt{algeo.controllers}.
+    \end{itemize}
+\end{enumerate}
+
+Selain itu, terdapat folder \texttt{resources/algeo/assets} yang menyimpan gambar, logo, dan media tambahan, serta folder \texttt{resources/algeo/css} yang berisi berkas \textit{stylesheet} \texttt{mainmenu.css} untuk mengatur tema visual antarmuka. Adapun folder \texttt{test} digunakan untuk menyimpan \textit{input file} uji coba (format \texttt{.txt}) sesuai dengan format yang ditentukan dalam spesifikasi tugas besar.  
+
+\subsection{Implementasi Kelas dan Modul}
+
+Bagian ini menjelaskan implementasi kelas-kelas dan modul utama yang menyusun pustaka dan program aplikasi.  
+Seluruh fungsi utama perhitungan matematis ditempatkan dalam paket \texttt{algeo.modules}, sedangkan pengendali tampilan antarmuka pengguna berada dalam paket \texttt{algeo.controllers}.  
+Kelas utama \texttt{App.java} dan \texttt{AppFX.java} berfungsi sebagai titik awal eksekusi untuk mode CLI dan GUI secara berturut-turut.
+
+\subsubsection{Modul Matematis (\texttt{algeo.modules})}
+
+\begin{itemize}
+  \item \textbf{Matrix.java}  
+  Kelas ini merupakan representasi dasar dari struktur matriks yang digunakan di seluruh modul.  
+  Atribut utama berupa array dua dimensi bertipe \texttt{double} untuk menyimpan elemen-elemen matriks.  
+  Fungsinya meliputi pembentukan matriks dari input, operasi dasar (penjumlahan, perkalian, transpose), serta utilitas validasi ukuran.  
+
+  \item \textbf{Spl.java}  
+  Berisi implementasi penyelesaian \textit{Sistem Persamaan Linier (SPL)} dengan berbagai metode, yaitu:
+  \begin{enumerate}
+    \item Eliminasi Gauss  
+    \item Eliminasi Gauss-Jordan  
+    \item Kaidah Cramer  
+    \item Metode Matriks Balikan
+  \end{enumerate}
+  Setiap metode memanfaatkan objek \texttt{Matrix} untuk melakukan operasi baris elementer.  
+  Kelas ini juga menampilkan hasil solusi dalam bentuk parametrik apabila sistem memiliki banyak solusi.
+
+  \item \textbf{Determinan.java}  
+  Mengimplementasikan dua metode untuk menghitung determinan matriks:
+  \begin{enumerate}
+    \item \textit{Ekspansi Kofaktor} 
+    \item \textit{Reduksi Baris (OBE)}
+  \end{enumerate}
+  Hasil determinan digunakan oleh modul lain seperti \texttt{Invers.java} dan \texttt{Spl.java}.
+
+  \item \textbf{Invers.java}  
+  Modul ini menyediakan dua metode pencarian matriks balikan:
+  \begin{enumerate}
+    \item \textit{Metode Augment}, menggabungkan matriks dengan identitas dan melakukan eliminasi Gauss-Jordan hingga terbentuk bentuk \textit{Reduced Row Echelon Form.}
+    \item \textit{Metode Adjoin} , menghitung kofaktor dan transposenya untuk memperoleh invers.
+  \end{enumerate}
+
+  \item \textbf{Interpolasi.java}  
+  Mengimplementasikan algoritma \textit{Interpolasi Polinomial} dan \textit{Splina Bézier Kubik}.  
+  Untuk interpolasi polinomial, kelas ini membentuk sistem persamaan dari titik-titik data dan menyelesaikannya menggunakan metode eliminasi Gauss dari kelas \texttt{Spl}.  
+  Pada interpolasi Bézier kubik, kelas ini menghitung titik kontrol (\texttt{control points}) dengan memecahkan SPL tridiagonal yang dihasilkan dari hubungan antar titik interpolasi.
+
+  \item \textbf{Regresi.java}  
+  Modul ini merealisasikan algoritma \textit{Regresi Polinomial Berganda} menggunakan metode \textit{Normal Equation}.  
+  Kelas ini membangun matriks desain $X$, vektor hasil $y$, dan menghitung koefisien $\hat{\beta}$ dengan formula:
+  \[
+    \hat{\beta} = (X^T X)^{-1} X^T y
+  \]
+  Persamaan regresi yang dihasilkan dapat digunakan untuk memprediksi nilai $y$ pada kombinasi variabel bebas tertentu.
+
+  \item \textbf{Util.java}  
+  Berisi fungsi-fungsi pembantu umum seperti format pembulatan angka, konversi pecahan ke desimal, validasi input, dan utilitas tampilan matriks agar seragam di CLI maupun GUI.
+\end{itemize}
+
+\subsubsection{Antarmuka Pengguna (\texttt{algeo.controllers})}
+
+Paket ini berisi kelas pengendali (\textit{controller}) untuk komponen GUI berbasis \textbf{JavaFX}.  
+Setiap \texttt{.fxml} file yang terdapat pada folder \texttt{resources/algeo/fxml} memiliki controller yang mengatur logika interaksi pengguna.
+
+\begin{itemize}
+  \item \textbf{MainMenuController.java}  
+  Mengatur tampilan menu utama aplikasi.  
+  Controller ini memuat tombol navigasi untuk menuju ke setiap fitur utama seperti SPL, Determinan, Invers, Interpolasi, dan Regresi.  
+  Berkas ini terhubung dengan \texttt{MainMenu.fxml} dan berinteraksi dengan file gaya \texttt{mainmenu.css}.
+
+  \item \textbf{GaussSolutionController.java}  
+  Mengatur tampilan dan logika penyelesaian SPL dengan metode eliminasi Gauss dan Gauss-Jordan.  
+  Controller ini menangani input matriks dari pengguna, menampilkan langkah-langkah penyelesaian, serta menampilkan hasil akhir solusi.
+
+  \item \textbf{WelcomeScreenController.java}  
+  Bertanggung jawab terhadap tampilan awal aplikasi GUI.  
+  Kelas ini menampilkan animasi pembuka dan mengalihkan kontrol ke \texttt{MainMenuController} setelah pengguna menekan tombol lanjut.
+\end{itemize}
+
+\subsubsection{Kelas Utama}
+
+\begin{itemize}
+  \item \textbf{App.java}  
+  Merupakan kelas utama untuk mode \textit{Command Line Interface (CLI)}.  
+  Kelas ini menampilkan menu berbasis teks, membaca input pengguna (baik manual maupun dari file), kemudian memanggil modul perhitungan yang sesuai.  
+  Mode ini dirancang agar tetap berfungsi tanpa dependensi GUI.
+
+  \item \textbf{AppFX.java}  
+  Merupakan kelas utama untuk mode \textit{Graphical User Interface (GUI)} berbasis \textbf{JavaFX}.  
+  Kelas ini memuat \texttt{MainMenu.fxml} sebagai jendela utama aplikasi dan mengatur pemuatan sumber daya seperti ikon, video pembuka, dan gaya visual.
+\end{itemize}
+
+\subsection{Alur Program}
+
+Alur kerja program mencakup dua mode utama, yaitu \textit{Command Line Interface (CLI)} dan \textit{Graphical User Interface (GUI)}.  
+Keduanya memanfaatkan pustaka yang sama, yaitu modul-modul di dalam paket \texttt{algeo.modules}.  
+Perbedaan utama terletak pada cara pengguna memberikan input dan menerima hasil keluaran.
+
+\subsubsection{Alur Umum Program}
+
+\begin{figure}[h]
+    \includegraphics[width=1\textwidth, center]{Prosess.drawio.png}
+\caption{Flowchat Diagram Program Kalkulator Matrix}
+\label{fig:flowchart}
+\end{figure}
+
+Secara umum, program berjalan melalui tahapan berikut:
+
+\begin{enumerate}
+  \item Program dijalankan melalui kelas \texttt{App.java} (CLI).
+  \item Sistem menampilkan opsi untuk melanjutkan dengan tampilan CLI atau GUI.
+  \item Sistem menampilkan \textit{main menu} yang berisi daftar fitur utama:
+  \begin{enumerate}
+    \item Penyelesaian Sistem Persamaan Linier (SPL)
+    \item Perhitungan Determinan Matriks
+    \item Perhitungan Matriks Balikan (Invers)
+    \item Interpolasi Polinomial dan Bézier
+    \item Regresi Polinomial Berganda
+  \end{enumerate}
+  \item Pengguna memilih fitur yang diinginkan.
+  \item Program meminta input data, baik secara manual melalui terminal / antarmuka teks, maupun melalui pemuatan berkas \texttt{.txt}.
+  \item Data yang diterima dikonversi menjadi objek \texttt{Matrix} atau struktur lain sesuai kebutuhan modul.
+  \item Program menjalankan fungsi komputasi dari modul terkait (misalnya \texttt{Spl.gauss()}.
+  \item Hasil perhitungan ditampilkan ke pengguna dalam bentuk teks.
+  \item Pengguna dapat menyimpan hasil ke berkas output (opsional).
+\end{enumerate}
+
+\subsubsection{Alur Mode CLI}
+
+Pada mode \textit{Command Line Interface}, alur eksekusi program bersifat sekuensial dan berbasis teks.  
+Kelas \texttt{App.java} menampilkan menu utama menggunakan perintah \texttt{System.out.println()} dan membaca pilihan pengguna dengan \texttt{Scanner}.  
+Setelah pilihan diterima, program memanggil metode dari modul yang sesuai.
+
+Sebagai contoh:
+\begin{enumerate}
+  \item Pengguna memilih opsi ``Sistem Persamaan Linier''.
+  \item Program menanyakan metode penyelesaian yang diinginkan (Gauss, Gauss-Jordan, Cramer, atau Invers).
+  \item Setelah menerima input matriks, program membuat objek \texttt{Matrix} dan memanggil metode \texttt{Spl.gauss(matrix)}, yang di dalamnya melakukan prosedur eliminasi baris dengan memanggil metode bantu dari kelas \texttt{Util}, seperti \texttt{swapRows()} untuk menukar baris matriks dan \texttt{normalizeRow()} untuk menormalkan baris pivot.
+  \item Hasil solusi ditampilkan ke terminal.
+\end{enumerate}
+
+Mode ini dirancang untuk mempermudah pengujian dan memastikan fungsionalitas pustaka dapat dijalankan tanpa dependensi GUI.
+
+\subsubsection{Alur Mode GUI}
+
+Pada mode \textit{Graphical User Interface}, kelas \texttt{AppFX.java} memuat berkas \texttt{MainMenu.fxml} dan menjalankan antarmuka berbasis \textbf{JavaFX}.  
+Interaksi pengguna diatur melalui kelas \texttt{controller} yang sesuai dengan setiap tampilan.
+
+Secara garis besar, alur GUI adalah sebagai berikut:
+
+\begin{enumerate}
+  \item Pengguna membuka aplikasi dan melihat \textit{Welcome Screen} (\texttt{WelcomeScreen.fxml}), yang dikelola oleh \texttt{WelcomeScreenController}.
+  \item Setelah menekan tombol lanjut, aplikasi memuat \texttt{MainMenu.fxml} melalui \texttt{MainMenuController}.
+  \item Pengguna memilih salah satu fitur, misalnya SPL atau Determinan.
+  \item Controller yang sesuai (misalnya \texttt{GaussSolutionController}) memanggil metode dari pustaka \texttt{algeo.modules}.
+  \item Hasil perhitungan kemudian ditampilkan di area hasil dalam antarmuka, lengkap dengan format matriks dan solusi numerik.
+\end{enumerate}
+
+Pengaturan gaya visual (warna, ukuran font, dan tata letak komponen) diatur melalui berkas \texttt{mainmenu.css}, sedangkan interaksi antar elemen didefinisikan dalam file \texttt{.fxml}.  
+Dengan demikian, pemisahan antara logika (controller) dan tampilan (view) tetap terjaga sesuai pola \textbf{Model–View–Controller (MVC)}.
+
+\section{Eksperimen}
+\subsection{Kasus Uji}
+ 
+Seluruh kasus uji yang digunakan mengacu pada \textbf{Bab 5 (Studi dan Kasus Uji)} pada Spesifikasi Tugas Besar, yang telah mencakup seluruh materi utama dari tugas besar ini, yaitu: determinan matriks, matriks balikan, sistem persamaan linier (SPL), interpolasi polinomial, interpolasi splina Bézier kubik, dan regresi polinomial berganda.
+
+Tujuan utama dari pengujian ini adalah untuk:
+Memastikan setiap modul pada pustaka \texttt{algeo.modules} menghasilkan keluaran yang benar sesuai dengan teori aljabar linier.
+
+\subsubsection{Metode Pengujian}
+
+Setiap kasus diuji dengan prosedur yang seragam sebagai berikut:
+\begin{enumerate}
+  \item Menjalankan program dalam mode CLI menggunakan data uji yang sama.
+  \item Memasukkan data secara manual sesuai format spesifikasi.
+  \item Mencatat hasil keluaran numerik dari kedua mode.
+  \item Menilai kesesuaian hasil dengan kriteria keberhasilan pengujian.
+\end{enumerate}
+
+\subsection{Hasil Eksekusi Program & Analisisnya}
+
+Bagian ini menampilkan hasil eksekusi program terhadap seluruh kasus uji yang telah dijelaskan pada Bab 5.  
+Hasil diperoleh dari mode \textit{Command Line Interface (CLI)}.
+
+\subsubsection{Determinan Matriks (Kasus 5.1)}
+
+Kasus 5.1 menguji ketepatan program dalam menghitung determinan menggunakan dua metode, yaitu \textit{Ekspansi Kofaktor} dan \textit{Reduksi Baris (OBE)}.  
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.25\textwidth]{5.1.1.1.jpg}
+    \caption{Kasus Uji 5.1.1 – Metode Ekspansi Kofaktor}
+    \label{fig:5111}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.25\textwidth]{5.1.1.2.jpg}
+    \caption{Kasus Uji 5.1.1 – Metode Reduksi Baris (OBE)}
+    \label{fig:5112}
+\end{figure}
+
+Kedua metode memberikan hasil determinan yang identik, yaitu $0$.  Dengan demikian, fungsi perhitungan determinan melalui kedua pendekatan telah terbukti menghasilkan nilai yang konsisten.
+
+Hasil pengujian pada Kasus 5.1.2 juga dilakukan dengan dua metode yang sama dan ditunjukkan pada Gambar~\ref{fig:5121} dan Gambar~\ref{fig:5122}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\textwidth]{5.1.2.1.jpg}
+    \caption{Kasus Uji 5.1.2 – Metode Ekspansi Kofaktor}
+    \label{fig:5121}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.25\textwidth]{5.1.2.2.jpg}
+    \caption{Kasus Uji 5.1.2 – Metode Reduksi Baris (OBE)}
+    \label{fig:5122}
+\end{figure}
+
+Nilai determinan yang diperoleh untuk kedua metode pada Kasus 5.1.2 juga identik, yaitu nol.  
+Hasil ini menunjukkan bahwa program mampu mempertahankan kestabilan numerik pada perhitungan determinan matriks dan menunjukkan kemampuan program menerima input pecahan.
+
+\subsubsection{Matriks Balikan (Kasus 5.2)}
+
+Kasus 5.2 menguji kemampuan program dalam membentuk matriks balikan (\textit{inverse matrix}) menggunakan dua metode berbeda, yaitu \textit{Metode Augment} dan \textit{Metode Adjoin}.  
+Setiap metode dieksekusi pada dua matriks uji (Kasus 5.2.1 dan 5.2.2), dan hasilnya dibandingkan untuk memverifikasi kesesuaian nilai.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\textwidth]{5.2.1.1.jpg}
+    \caption{Kasus Uji 5.2.1 – Metode Augmentasi}
+    \label{fig:5211}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\textwidth]{5.2.1.2.jpg}
+    \caption{Kasus Uji 5.2.1 – Metode Adjoin}
+    \label{fig:5212}
+\end{figure}
+
+Untuk Kasus 5.2.1, kedua metode menghasilkan matriks balikan yang identik hingga tiga angka desimal.  
+Hal ini menunjukkan bahwa prosedur eliminasi baris dan metode adjoin yang diimplementasikan pada kelas \texttt{Invers} memberikan hasil yang konsisten.  
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.25\textwidth]{5.2.2.1.jpg}
+    \caption{Kasus Uji 5.2.2 – Metode Augmentasi}
+    \label{fig:5221}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.25\textwidth]{5.2.2.2.jpg}
+    \caption{Kasus Uji 5.2.2 – Metode Adjoin}
+    \label{fig:5222}
+\end{figure}
+
+Pada Kasus 5.2.2, program menampilkan pesan kesalahan karena matriks berdeterminan nol sehingga tidak memiliki invers.  
+Kedua metode sama-sama mendeteksi kondisi ini, yang membuktikan bahwa mekanisme \textit{error handling} telah bekerja dengan baik.  
+
+Secara keseluruhan, hasil pengujian pada kedua kasus ini menunjukkan bahwa implementasi modul \textit{Invers} mampu menangani \textit{test case} dengan benar serta memberikan hasil yang akurat untuk setiap metode yang diujikan.
+
+\subsubsection{Sistem Persamaan Linear (Kasus 5.3)}
+
+Kasus 5.3 menguji kemampuan program dalam menyelesaikan sistem persamaan linear $Ax = b$ menggunakan empat metode, yaitu:
+\begin{enumerate}
+    \item Eliminasi Gauss
+    \item Eliminasi Gauss–Jordan
+    \item Kaidah Cramer
+    \item Matriks Balikan
+\end{enumerate}
+Setiap metode diuji pada empat sistem persamaan berbeda (Kasus 5.3.1 hingga 5.3.4), untuk membandingkan konsistensi hasil dan stabilitas numeriknya.
+
+\doublespacing
+\noindent \textbf{Kasus Uji 5.3.1}\par
+Hasil eksekusi program untuk masing-masing metode ditunjukkan pada Gambar~\ref{fig:5311} hingga Gambar~\ref{fig:5314}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\textwidth]{5.3.1.1.jpg}
+    \caption{Kasus 5.3.1 – Metode Eliminasi Gauss}
+    \label{fig:5311}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\textwidth]{5.3.1.2.jpg}
+    \caption{Kasus 5.3.1 – Metode Gauss–Jordan}
+    \label{fig:5312}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{5.3.1.3.jpg}
+    \caption{Kasus 5.3.1 – Metode Kaidah Cramer}
+    \label{fig:5313}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{5.3.1.4.jpg}
+    \caption{Kasus 5.3.1 – Metode Matriks Balikan}
+    \label{fig:5314}
+\end{figure}
+
+
+Pada output metode \textit{Eliminasi Gauss} dan \textit{Gauss–Jordan}, terlihat adanya baris yang menunjukkan kontradiksi, sehingga program dengan benar menyimpulkan bahwa SPL tidak memiliki solusi.  
+Metode \textit{Kaidah Cramer} dan \textit{Matriks Balikan} tidak dapat digunakan untuk kasus ini: Cramer mensyaratkan matriks koefisien yang dapat diinversi (determinannya tidak nol), dan pada kasus ini kondisi tersebut tidak terpenuhi, sehingga program menampilkan pemberitahuan yang sesuai dan menghentikan prosedur perhitungan untuk metode tersebut.
+
+\doublespacing
+\noindent \textbf{Kasus Uji 5.3.2}\par
+
+Hasil pengujian ditunjukkan pada Gambar~\ref{fig:5321} hingga Gambar~\ref{fig:5324}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.3.2.1.jpg}
+    \caption{Kasus 5.3.2 – Metode Eliminasi Gauss}
+    \label{fig:5321}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.3.2.2.jpg}
+    \caption{Kasus 5.3.2 – Metode Gauss–Jordan}
+    \label{fig:5322}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.3.2.3.jpg}
+    \caption{Kasus 5.3.2 – Metode Kaidah Cramer}
+    \label{fig:5323}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.3.2.4.jpg}
+    \caption{Kasus 5.3.2 – Metode Matriks Balikan}
+    \label{fig:5324}
+\end{figure}
+
+Metode Gauss dan Gauss–Jordan berhasil menampilkan solusi parametrik, sedangkan metode Cramer dan Invers tidak dapat digunakan karena matriks bersifat singular dan ukuran inputnya tidak sesuai.  
+Program menampilkan pesan bahwa solusi tidak dapat dihitung dengan metode tersebut, sesuai dengan teori.
+
+\doublespacing
+\noindent \textbf{Kasus Uji 5.3.3} \par
+
+Hasil eksekusi ditunjukkan pada Gambar~\ref{fig:5331} hingga Gambar~\ref{fig:5334}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.3.3.1.jpg}
+    \caption{Kasus 5.3.3 – Metode Eliminasi Gauss}
+    \label{fig:5331}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.3.3.2.jpg}
+    \caption{Kasus 5.3.3 – Metode Gauss–Jordan}
+    \label{fig:5332}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.3.3.3.jpg}
+    \caption{Kasus 5.3.3 – Metode Kaidah Cramer}
+    \label{fig:5333}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.3.3.4.jpg}
+    \caption{Kasus 5.3.3 – Metode Matriks Balikan}
+    \label{fig:5334}
+\end{figure}
+
+Metode \textit{Eliminasi Gauss} dan \textit{Gauss–Jordan} berhasil menampilkan solusi dalam bentuk parametrik, dengan satu atau lebih variabel bebas yang dapat diberi nilai sembarang.  
+Sebaliknya, metode \textit{Kaidah Cramer} dan \textit{Matriks Balikan} tidak dapat diterapkan karena kedua metode tersebut mensyaratkan matriks berukuran n * (n+1).
+Program secara tepat menampilkan pesan peringatan dan tidak melakukan perhitungan lanjutan pada kedua metode tersebut.
+
+\doublespacing
+
+\noindent \textbf{Kasus Uji 5.3.4} \par
+Hasil eksekusi untuk keempat metode ditunjukkan pada Gambar~\ref{fig:5341} hingga Gambar~\ref{fig:5344}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.3.4.1.jpg}
+    \caption{Kasus 5.3.4 – Metode Eliminasi Gauss}
+    \label{fig:5341}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.3.4.2.jpg}
+    \caption{Kasus 5.3.4 – Metode Gauss–Jordan}
+    \label{fig:5342}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.3.4.3.jpg}
+    \caption{Kasus 5.3.4 – Metode Kaidah Cramer}
+    \label{fig:5343}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.3.4.4.jpg}
+    \caption{Kasus 5.3.4 – Metode Matriks Balikan}
+    \label{fig:5344}
+\end{figure}
+
+Pada Matriks Hilbert, nilai determinan menjadi sangat kecil sehingga perhitungan menggunakan Kaidah Cramer dan Matriks Balikan cenderung tidak stabil secara numerik, namun hasilnya tetap mendekati.  Sebaliknya, metode Gauss dan Gauss–Jordan tetap memberikan hasil yang mendekati benar dengan kesalahan pembulatan yang kecil.  Hasil ini sesuai dengan karakteristik teoritis Matriks Hilbert yang dikenal \textit{ill-conditioned}.
+
+\subsubsection{Sistem Persamaan Linear Berbentuk Matriks Augmented (Kasus 5.4)}
+
+Kasus 5.4 menguji kemampuan program dalam menyelesaikan sistem persamaan linear yang diberikan langsung dalam bentuk \textit{matriks augmented}. Setiap kasus diuji dengan empat metode penyelesaian, yaitu \textit{Eliminasi Gauss}, \textit{Eliminasi Gauss–Jordan}, \textit{Kaidah Cramer}, dan \textit{Matriks Balikan}.
+
+\doublespacing
+\noindent \textbf{Kasus Uji 5.4.1} \par
+
+Hasil eksekusi program untuk masing-masing metode ditunjukkan pada Gambar~\ref{fig:5411} hingga Gambar~\ref{fig:5414}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.4.1.1.jpg}
+    \caption{Kasus 5.4.1 – Metode Eliminasi Gauss (menampilkan variabel bebas)}
+    \label{fig:5411}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.4.1.2.jpg}
+    \caption{Kasus 5.4.1 – Metode Gauss–Jordan (solusi parametrik)}
+    \label{fig:5412}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.4.1.3.jpg}
+    \caption{Kasus 5.4.1 – Metode Kaidah Cramer (tidak dapat diterapkan karena determinan = 0)}
+    \label{fig:5413}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.4.1.4.jpg}
+    \caption{Kasus 5.4.1 – Metode Matriks Balikan (tidak dapat digunakan karena matriks singular)}
+    \label{fig:5414}
+\end{figure}
+
+Metode \textit{Eliminasi Gauss} dan \textit{Gauss–Jordan} menunjukkan bahwa sistem memiliki variabel bebas dan menampilkan solusi dalam bentuk parametrik.  
+Sebaliknya, metode \textit{Kaidah Cramer} dan \textit{Matriks Balikan} tidak dapat dijalankan karena determinan matriks koefisien bernilai nol. Program menampilkan pesan peringatan yang sesuai, menandakan bahwa fungsi validasi telah bekerja dengan benar.
+
+\doublespacing
+\noindent \textbf{Kasus Uji 5.4.2} \par
+Hasil eksekusi untuk setiap metode ditunjukkan pada Gambar~\ref{fig:5421} hingga Gambar~\ref{fig:5424}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.4.2.1.jpg}
+    \caption{Kasus 5.4.2 – Metode Eliminasi Gauss}
+    \label{fig:5421}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.4.2.2.jpg}
+    \caption{Kasus 5.4.2 – Metode Gauss–Jordan}
+    \label{fig:5422}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.4.2.3.jpg}
+    \caption{Kasus 5.4.2 – Metode Kaidah Cramer}
+    \label{fig:5423}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.4.2.4.jpg}
+    \caption{Kasus 5.4.2 – Metode Matriks Balikan}
+    \label{fig:5424}
+\end{figure}
+
+Metode \textit{Eliminasi Gauss} dan \textit{Gauss–Jordan} menunjukkan adanya baris nol dengan konstanta non-nol, yang menandakan sistem tidak konsisten dan tidak memiliki solusi.  
+Program secara otomatis menampilkan pesan bahwa SPL tidak dapat diselesaikan dengan metode tersebut.  
+Metode \textit{Kaidah Cramer} dan \textit{Matriks Balikan} juga gagal dijalankan karena matriks tidak berbentuk persegi, dan program menampilkan peringatan sesuai prosedur validasi input.  
+Hal ini menunjukkan bahwa fungsi penanganan kasus tidak valid (error handling) telah berjalan sebagaimana mestinya.
+
+\subsubsection{Sistem Persamaan Linear Berbentuk Umum (Kasus 5.5)}
+
+Kasus 5.5 menguji kemampuan program dalam memproses sistem persamaan linear yang diberikan dalam bentuk umum.
+Program harus mampu membaca koefisien dari setiap persamaan, membentuk matriks koefisien $A$ dan vektor konstanta $b$, kemudian menyelesaikannya menggunakan empat metode yang telah diimplementasikan.
+
+\doublespacing
+\noindent \textbf{Kasus Uji 5.5.1} \par
+
+Kasus ini terdiri atas empat persamaan dengan empat variabel, sehingga sistem bersifat persegi dan dapat diselesaikan menggunakan semua metode.  
+Hasil eksekusi program untuk masing-masing metode ditunjukkan pada Gambar~\ref{fig:5511} hingga Gambar~\ref{fig:5514}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.5.1.1.jpg}
+    \caption{Kasus 5.5.1 – Metode Eliminasi Gauss}
+    \label{fig:5511}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.5.1.2.jpg}
+    \caption{Kasus 5.5.1 – Metode Gauss–Jordan}
+    \label{fig:5512}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.5.1.3.jpg}
+    \caption{Kasus 5.5.1 – Metode Kaidah Cramer}
+    \label{fig:5513}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.5.1.4.jpg}
+    \caption{Kasus 5.5.1 – Metode Matriks Balikan}
+    \label{fig:5514}
+\end{figure}
+
+Keempat metode memberikan hasil solusi yang identik untuk setiap variabel, dengan perbedaan yang sangat kecil pada digit desimal akibat pembulatan.  Hal ini membuktikan bahwa seluruh implementasi metode penyelesaian telah berjalan dengan benar dan konsisten.  Selain itu, metode \textit{Gauss} dan \textit{Gauss–Jordan} cenderung memiliki waktu eksekusi lebih cepat dibandingkan dengan metode \textit{Cramer} dan \textit{Balikan} karena kompleksitas komputasi yang lebih rendah.
+
+\doublespacing
+\noindent \textbf{Kasus Uji 5.5.2} \par
+
+Hasil eksekusi program untuk setiap metode ditunjukkan pada Gambar~\ref{fig:5521} hingga Gambar~\ref{fig:5524}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{5.5.2.1.jpg}
+    \caption{Kasus 5.5.2 – Metode Eliminasi Gauss}
+    \label{fig:5521}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{5.5.2.2.jpg}
+    \caption{Kasus 5.5.2 – Metode Gauss–Jordan}
+    \label{fig:5522}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.5.2.3.jpg}
+    \caption{Kasus 5.5.2 – Metode Kaidah Cramer}
+    \label{fig:5523}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.5.2.4.jpg}
+    \caption{Kasus 5.5.2 – Metode Matriks Balikan}
+    \label{fig:5524}
+\end{figure}
+
+Metode \textit{Eliminasi Gauss} dan \textit{Gauss–Jordan} mampu mengidentifikasi bahwa sistem tidak memiliki solusi.  
+Program menampilkan keterangan bahwa baris menunjukkan ketidakkonsistenan.  Adapun metode \textit{Kaidah Cramer} dan \textit{Matriks Balikan} tidak dapat digunakan karena sistem tidak berbentuk persegi, dan program memberikan pesan bahwa input tidak valid untuk kedua metode tersebut. Hasil ini menunjukkan bahwa validasi bentuk sistem dan penanganan kesalahan telah diimplementasikan dengan baik dalam program.
+
+\subsubsection{Aplikasi Sistem Persamaan Linear (Kasus 5.6)}
+
+Kasus 5.6 merupakan studi aplikasi dari sistem persamaan linear pada model rangkaian reaktor kimia.  
+Model ini mempresentasikan keseimbangan massa antar tiga inti reaktor (A, B, dan C) berdasarkan laju aliran volumetrik (\(Q\)) dan masukan massa (\(m_{in}\)).  
+Persamaan yang digunakan menghasilkan tiga variabel utama, yaitu \(x_A\), \(x_B\), dan \(x_C\), yang menyatakan konsentrasi zat pada masing-masing reaktor.
+
+Dalam pengujian ini, penyelesaian dilakukan menggunakan \textit{Metode Eliminasi Gauss–Jordan}, karena metode ini memberikan hasil langsung dalam bentuk eselon tereduksi yang mudah dibaca dan diverifikasi.  
+Hasil eksekusi program ditunjukkan pada Gambar~\ref{fig:561}.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\textwidth]{5.6.1.jpg}
+    \caption{Kasus 5.6 – Penyelesaian Model Reaktor dengan Metode Gauss–Jordan}
+    \label{fig:561}
+\end{figure}
+
+Program berhasil menghitung nilai konsentrasi pada masing-masing inti reaktor sebagai berikut:
+\[
+x_1 = \text{14,444}, \quad
+x_2 = \text{7,222}, \quad
+x_3 = \text{10,000}
+\]
+
+Hasil perhitungan menunjukkan bahwa metode \textit{Gauss–Jordan} mampu menyelesaikan sistem. Artinya, implementasi metode eliminasi baris pada pustaka \texttt{Spl.java} dapat dinyatakan berjalan dengan benar.  
+
+\subsubsection{Interpolasi Polinomial (Kasus 5.7)}
+\doublespacing
+\noindent \textbf{Studi Kasus 1} \par
+Kasus 5.7 menguji kemampuan program dalam melakukan interpolasi polinomial berdasarkan sekumpulan titik data yang diberikan.  
+Tujuan utama pengujian ini adalah untuk memverifikasi kebenaran implementasi algoritma interpolasi yang menggunakan eliminasi Gauss untuk menyelesaikan sistem linear yang terbentuk dari koefisien polinomial.
+
+Program menerima masukan berupa pasangan titik \((x_i, f(x_i))\) dan menghasilkan polinom interpolasi yang melewati seluruh titik tersebut.  
+Selain itu, program juga mampu menghitung nilai fungsi \(f(x)\) pada titik tertentu yang dimasukkan pengguna.  
+Hasil eksekusi program ditunjukkan pada Gambar~\ref{fig:571}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.7.1.jpg}
+    \caption{Kasus 5.7 – Hasil Interpolasi Polinomial dan Evaluasi Nilai \(f(x)\)}
+    \label{fig:571}
+\end{figure}
+
+Dari hasil yang ditunjukkan pada Gambar~\ref{fig:571}, program berhasil menghasilkan polinom interpolasi. Hal ini menunjukkan bahwa penyelesaian sistem koefisien melalui metode \textit{Eliminasi Gauss} pada pustaka \texttt{Interpolasi.java} telah diimplementasikan dengan benar.
+
+Selain menghasilkan koefisien polinom, program juga menampilkan bentuk eksplisit persamaan polinomial hasil interpolasi dalam format:
+\[
+f(x) = a_0 + a_1x + a_2x^2 + \dots + a_nx^n
+\]
+yang dapat digunakan kembali untuk prediksi nilai fungsi di luar rentang data awal.
+
+\doublespacing
+\noindent \textbf{Studi Kasus 2} \par
+
+Kasus ini merupakan penerapan metode interpolasi polinomial pada data nyata, yaitu jumlah kasus positif harian Covid-19 di Indonesia selama periode Juni–Agustus 2022.  Hasil eksekusi program ditunjukkan pada Gambar~\ref{fig:572}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{5.7.2.jpg}
+    \caption{Kasus 5.7.2 – Prediksi Kasus Baru Covid-19 Menggunakan Interpolasi Polinomial}
+    \label{fig:572}
+\end{figure}
+
+Program berhasil menghasilkan polinom interpolasi yang merepresentasikan tren perubahan jumlah kasus harian.  
+Implementasi ini menunjukkan bahwa algoritma interpolasi yang diimplementasikan pada pustaka \texttt{Interpolasi.java} dapat diaplikasikan pada permasalahan dunia nyata.
+
+\subsubsection{Interpolasi Splina Bézier Kubik (Kasus 5.8)}
+
+Kasus 5.8 menguji kemampuan program dalam membentuk kurva interpolasi menggunakan \textit{Splina Bézier Kubik}.  
+Berbeda dengan interpolasi polinomial yang menghasilkan satu polinom global untuk seluruh titik, metode ini membentuk kurva potongan (\textit{piecewise cubic}) yang halus dan kontinu antar segmen.  
+Setiap segmen dihasilkan dari empat titik kontrol yang ditentukan berdasarkan data masukan dan syarat kontinuitas turunan pertama dan kedua.
+
+Hasil eksekusi program ditunjukkan pada Gambar~\ref{fig:581}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{5.8.1.jpg}
+    \caption{Kasus 5.8 – Pembentukan Kurva Splina Bézier Kubik dari Sekumpulan Titik Data}
+    \label{fig:581}
+\end{figure}
+
+Program berhasil menghitung titik kontrol setiap segmen dengan menggunakan sistem persamaan linear tridiagonal. Hasil ini membuktikan bahwa implementasi algoritma splina pada pustaka \texttt{Interpolasi.java} berfungsi dengan baik.
+
+\subsection{Regresi Polinomial Berganda (Kasus 5.9)}
+
+Kasus 5.9 menguji implementasi metode \textit{Regresi Polinomial Berganda} menggunakan data empiris hasil pengamatan pertumbuhan alga terhadap tiga variabel independen, yaitu intensitas cahaya, suhu, dan pH. Dataset diolah dalam bentuk berkas teks berformat matriks, di mana setiap baris berisi nilai ketiga variabel independen dan nilai hasil pengamatan.  
+Hasil eksekusi program ditunjukkan pada Gambar~\ref{fig:591}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.00\textwidth]{5.9.jpg}
+    \caption{Kasus 5.9 – Hasil Regresi Polinomial Berganda pada Data Pertumbuhan Alga}
+    \label{fig:591}
+\end{figure}
+
+Secara keseluruhan, pengujian ini membuktikan bahwa algoritma regresi pada pustaka \texttt{Regresi.java} berfungsi dengan baik dan dapat digunakan untuk melakukan prediksi berbasis data eksperimen nyata.
+
+
+\newpage
+\section{Penutup}
+\subsection{Kesimpulan}
+\noindent Berdasarkan hasil pengerjaan tugas besar ini, dapat disimpulkan bahwa program yang telah dibuat mampu mengimplementasikan berbagai metode penyelesaian masalah aljabar linear secara komputasional menggunakan bahasa pemrograman Java.
+Pustaka yang dikembangkan mencakup beberapa modul utama, yaitu:
+
+\begin{enumerate}
+    \item Penyelesaian Sistem Persamaan Linear (SPL) menggunakan empat metode berbeda, yaitu Eliminasi Gauss, Eliminasi Gauss-Jordan, Kaidah Cramer, dan Metode Matriks Balikan. Masing-masing metode berhasil diimplementasikan dan memberikan hasil yang konsisten sesuai teori.
+    \item Perhitungan Determinan Matriks dengan dua pendekatan, yaitu Metode Ekspansi Kofaktor dan Metode Reduksi Baris (OBE). Implementasi ini mempermudah perhitungan determinan untuk berbagai ukuran matriks dengan hasil yang akurat.
+    \item Pencarian Invers Matriks, baik melalui Metode Augment maupun Metode Adjoin. Kedua metode terbukti memberikan hasil yang benar untuk matriks yang dapat dibalik.
+    \item Interpolasi, yang terdiri atas Interpolasi Polinomial dan Interpolasi Splina Bézier Kubik, berhasil digunakan untuk memodelkan fungsi berdasarkan data titik tertentu.
+    \item Regresi Polinomial Berganda, yang memungkinkan pencarian model terbaik untuk hubungan antara variabel-variabel dalam dataset melalui pendekatan statistik.
+\end{enumerate}
+Secara keseluruhan, pustaka ini telah berhasil menggabungkan konsep teori matriks dan aljabar linear ke dalam bentuk implementasi program yang modular, mudah digunakan, serta dapat diperluas untuk keperluan komputasi matematis lainnya.
+
+\subsection{Saran}
+\noindent Kami ingin menyampaikan beberapa saran kepada asisten, yaitu:
+\begin{enumerate}
+    \item Sebaiknya diberikan pedoman format laporan yang lebih rinci agar setiap kelompok memiliki arah penulisan yang seragam.
+    \item Sebaiknya diberikan panduan program yang dibuat seperti ketentuan input-output yang diberikan.
+    \item Sebaiknya memberi revisi spesifikasi tugas dimulai dari jauh hari.
+\end{enumerate}
+
+\subsection{Komentar Penulis}
+\begin{enumerate}
+    \item Muhammad Ashkar: testcasenya BANYAKK bet :((
+    \item Tengku Naufal Saqib: Semoga dipermudah tubes berikutnya
+    \item Rhenaldy Cahyadi Putra: alhamdulillah malam minggu gak kesepian berkat tubes tercinta ini
+\end{enumerate}
+
+\newpage
+\begin{thebibliography}{9}
+
+\bibitem{Pijls2024}
+H.~Pijls and L.~P.~Quan, ``Cubic Bézier-Spline Curves: Interpolation and Maximum Curvature,'' 
+\textit{arXiv preprint arXiv:2412.07227}, Dec. 2024. [Online]. Available: \url{https://arxiv.org/abs/2412.07227}
+
+\bibitem{Suh2019}
+H.~Suh, J.~Kwak, and Y.~Kim, ``Modeling Nonlinear Dynamics with Cubic Bézier Curves,'' 
+\textit{Nonlinear Dynamics}, vol.~98, no.~4, pp.~2639--2653, 2019. [Online]. Available: \url{https://doi.org/10.1007/s40065-019-0241-0}
+
+\bibitem{Anton2014}
+H.~Anton and C.~Rorres, \textit{Elementary Linear Algebra}, 11th~ed. Hoboken, NJ, USA: Wiley, 2014.
+
+\bibitem{Lay2016}
+D.~C.~Lay, S.~R.~Lay, and J.~J.~McDonald, \textit{Linear Algebra and Its Applications}, 5th~ed. Boston, MA, USA: Pearson, 2016.
+
+\bibitem{RinaldiSPL1}
+R.~Munir, ``Sistem persamaan linier (SPL) – Bagian 1 (Update 2025),’’ 
+[Online]. Available: \url{https://informatika.stei.itb.ac.id/~rinaldi.munir/AljabarGeometri/2025-2026/algeo25-26.htm}. [Accessed: Oct. 2025].
+
+\bibitem{RinaldiSPLSolusi}
+R.~Munir, ``Tiga kemungkinan solusi SPL (Update 2025),’’ 
+[Online]. Available: \url{https://informatika.stei.itb.ac.id/~rinaldi.munir/AljabarGeometri/2025-2026/algeo25-26.htm}. [Accessed: Oct. 2025].
+
+\bibitem{RinaldiSPL2}
+R.~Munir, ``Sistem persamaan linier (SPL) – Bagian 2 (Update 2025),’’ 
+[Online]. Available: \url{https://informatika.stei.itb.ac.id/~rinaldi.munir/AljabarGeometri/2025-2026/algeo25-26.htm}. [Accessed: Oct. 2025].
+
+\bibitem{RinaldiModeling}
+R.~Munir, ``Contoh-contoh pemodelan sistem persamaan linier dalam dunia nyata dan sains (Update 2025),’’ 
+[Online]. Available: \url{https://informatika.stei.itb.ac.id/~rinaldi.munir/AljabarGeometri/2025-2026/algeo25-26.htm}. [Accessed: Oct. 2025].
+
+\bibitem{RinaldiGauss}
+R.~Munir, ``Contoh aplikasi eliminasi Gauss di dalam metode numerik (Update 2025),’’ 
+[Online]. Available: \url{https://informatika.stei.itb.ac.id/~rinaldi.munir/AljabarGeometri/2025-2026/algeo25-26.htm}. [Accessed: Oct. 2025].
+
+\bibitem{RinaldiDet1}
+R.~Munir, ``Determinan (Bagian 1: Menghitung determinan dengan reduksi baris) (Update 2025),’’ 
+[Online]. Available: \url{https://informatika.stei.itb.ac.id/~rinaldi.munir/AljabarGeometri/2025-2026/algeo25-26.htm}. [Accessed: Oct. 2025].
+
+\bibitem{RinaldiDet2}
+R.~Munir, ``Determinan (Bagian 2: Menghitung determinan dengan ekspansi kofaktor) (Update 2025),’’ 
+[Online]. Available: \url{https://informatika.stei.itb.ac.id/~rinaldi.munir/AljabarGeometri/2025-2026/algeo25-26.htm}. [Accessed: Oct. 2025].
+
+
+\end{thebibliography}
+
+\appendix
+\section*{Lampiran \\ Repositori Program}
+
+Seluruh kode sumber, berkas pendukung, dan dokumentasi proyek dapat diakses secara publik melalui repositori GitHub berikut:
+
+\begin{center}
+    \vspace{0.5em}
+    \textbf{Repositori GitHub Tugas Besar IF2123 – Aljabar Linear dan Geometri}\\[4pt]
+    \url{https://github.com/IRK-23/algeo1-tiga-serangkai}
+    \vspace{0.5em}
+\end{center}
+
+\end{document}
