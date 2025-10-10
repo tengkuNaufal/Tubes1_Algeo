@@ -261,6 +261,16 @@ public class Util {
         return augmented;
     }
 
+    public static Matrix copyMatrix(Matrix m){
+        Matrix n = new Matrix(m.getRow(), m.getCol());
+        for (int i = 0; i < m.getRow(); i++){
+            for (int j = 0; j < m.getCol(); j++){
+                n.setElmt(m.getElmt(i, j), i, j);
+            }
+        }
+        return n;
+    }
+
     public static double determinan(Matrix m){ //fungsi agar determinan menggunakan lebih sedikit waktu
         if (m.getRow() <= 3) return Determinan.ekspansi(m);
         else return Determinan.reduksi(m);

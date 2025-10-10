@@ -2,18 +2,21 @@ package algeo.modules;
 
 public class Invers {
     public static Matrix augment(Matrix a){
+        Matrix a_ = Util.copyMatrix(a);
         if (!a.isSquare()){
             System.out.println("Matrix harus persegi!");
             return null;
-        } else if (Determinan.reduksi(a)==0){
+        } else if (Determinan.reduksi(a_)==0){
             System.out.println("Matrix tidak memiliki Invers!");
             return null;
         }
-
+        
         Matrix inverse = new Matrix(a.getRow(), a.getCol());
         Matrix I = Util.identity(a.getRow());
         Matrix aug = Util.augmented(a,I);
         Spl.gaussJordan(aug);
+
+        // Util.writeFileMatrix("src/test/java/output/inverse_augment.txt", aug, true);
 
         for (int i = 0; i < a.getRow(); i++){
             for (int j = 0 ; j< a.getCol(); j++){
@@ -24,10 +27,11 @@ public class Invers {
     }
 
     public static Matrix adjoin(Matrix m){
+        Matrix m_ = Util.copyMatrix(m);
         if (!m.isSquare()){
             System.out.println("Matrix harus persegi!");
             return null;
-        } else if (Determinan.reduksi(m)==0){
+        } else if (Determinan.reduksi(m_)==0){
             System.out.println("Matrix tidak memiliki Invers!");
             return null;
         }
