@@ -48,13 +48,13 @@ public class App {
             System.out.println("6. Keluar");
             System.out.print("Pilih menu: ");
             int pilih = sc.nextInt();
-
+            boolean isOutputFile = mainRunOutputFile(sc);
             switch (pilih) {
-                case 1 -> mainRunSPL(sc);
-                case 2 -> mainRunDeterminan(sc);
-                case 3 -> mainRunInvers(sc);
-                case 4 -> mainRunInterpolasi(sc);
-                case 5 -> mainRunRegresi(sc);
+                case 1 -> mainRunSPL(sc, isOutputFile);
+                case 2 -> mainRunDeterminan(sc, isOutputFile);
+                case 3 -> mainRunInvers(sc, isOutputFile);
+                case 4 -> mainRunInterpolasi(sc, isOutputFile);
+                case 5 -> mainRunRegresi(sc, isOutputFile);
                 case 6 -> {
                     running = false;
                     System.out.println("Program selesai.");
@@ -67,7 +67,7 @@ public class App {
 
     // ==================== METHOD STATIC UNTUK GUI ====================
 
-    public static void mainRunSPL(Scanner sc) {
+    public static void mainRunSPL(Scanner sc, boolean isOutputFile) {
         System.out.println("=== SPL ===");
         Matrix A1 = null;
         while (A1 == null) {
@@ -88,23 +88,55 @@ public class App {
         System.out.println("2. Eliminasi Gauss-Jordan");
         System.out.println("3. Kaidah Cramer");
         System.out.println("4. Metode Invers");
-        int metode = sc.nextInt();
-
-        if (metode == 1) {
-            solver.gauss(A1);
-            solver.gaussJordan(A1);
-            solver.solveFromReduced(A1);
-        } else if (metode == 2){
-            solver.gaussJordan(A1);
-            solver.solveFromReduced(A1);
-        } else if (metode == 3){
-            solver.cramer(A1);
-        } else if (metode == 4){
-            solver.matrixBalikan(A1);
+        String outputFile = null;
+        
+        while (true){
+            int metode = sc.nextInt();
+            if (metode == 1) {
+                if (isOutputFile){
+                outputFile = "test/java/output/spl_gauss.txt";
+                Util.writeFile(outputFile, "Metode:\nEliminasi Gauss\n\nInput:\n", true);
+                Util.writeFileMatrix(outputFile, A1, true);
+                Util.writeFile(outputFile, "\nSolusi:\n", true);
+                break;
+                }
+                solver.gauss(A1);
+                solver.gaussJordan(A1);
+                solver.solveFromReduced(A1, outputFile);
+            } else if (metode == 2){
+                if (isOutputFile){
+                outputFile = "test/java/output/spl_gauss-jordan.txt";
+                Util.writeFile(outputFile, "Metode:\nEliminasi Gauss-Jordan\n\nInput:\n", true);
+                Util.writeFileMatrix(outputFile, A1, true);
+                Util.writeFile(outputFile, "\nSolusi:\n", true);
+                break;
+                }
+                solver.gaussJordan(A1);
+                solver.solveFromReduced(A1, outputFile);
+            } else if (metode == 3){
+                if (isOutputFile){
+                outputFile = "test/java/output/spl_cramer.txt";
+                Util.writeFile(outputFile, "Metode:\nKaidah Cramer\n\nInput:\n", true);
+                Util.writeFileMatrix(outputFile, A1, true);
+                Util.writeFile(outputFile, "\nSolusi:\n", true);
+                break;
+                }
+                solver.cramer(A1,outputFile);
+            } else if (metode == 4){
+                if (isOutputFile){
+                outputFile = "test/java/output/spl_matriks-balikan.txt";
+                Util.writeFile(outputFile, "Metode:\nMetode Matriks Balikan\n\nInput:\n", true);
+                Util.writeFileMatrix(outputFile, A1, true);
+                Util.writeFile(outputFile, "\nSolusi:\n", true);
+                break;
+                }
+                solver.matrixBalikan(A1, outputFile);
+            }
+            else System.out.println("Input tidak valid.");
         }
     }
 
-    public static void mainRunDeterminan(Scanner sc) {
+    public static void mainRunDeterminan(Scanner sc, boolean isOutputFile) {
         System.out.println("=== Determinan ===");
         Matrix A2 = null;
         while (A2 == null) {
@@ -119,16 +151,41 @@ public class App {
             }
         }
 
-        Determinan det = new Determinan();
         System.out.println("Pilih metode:");
         System.out.println("1. Reduksi Baris");
         System.out.println("2. Ekspansi Kofaktor");
-        int cara = sc.nextInt();
-        double hasilDet = (cara == 1) ? det.reduksi(A2) : det.ekspansi(A2);
-        System.out.println("Determinannya = " + hasilDet);
+        String outputFile = null;
+        Double hasilDet = null;
+
+        while (true){
+            int cara = sc.nextInt();
+            if (cara == 1){
+                hasilDet = Determinan.reduksi(A2);
+                if (isOutputFile){
+                outputFile = "test/java/output/determinan_reduksi.txt";
+                Util.writeFile(outputFile, "Metode:\nReduksi Baris (OBE)\n\nInput:\n", true);
+                Util.writeFileMatrix(outputFile, A2, true);
+                Util.writeFile(outputFile, "\nSolusi:\n", true);
+                }
+                Util.printW(outputFile, String.format("Determinan = %s\n", Util.formatADBK(hasilDet)));
+                break;
+            }
+            else if (cara == 2){   
+                hasilDet = Determinan.ekspansi(A2);
+                if (isOutputFile){
+                outputFile = "test/java/output/determinan_ekspansi.txt";
+                Util.writeFile(outputFile, "Metode:\nEkspansi Kofaktor\n\nInput:\n", true);
+                Util.writeFileMatrix(outputFile, A2, true);                
+                Util.writeFile(outputFile, "\nSolusi:\n", true);
+                }
+                Util.printW(outputFile, String.format("Determinan = %s\n", Util.formatADBK(hasilDet)));
+                break;
+            }
+            else System.out.println("Input tidak valid.");
+        }
     }
 
-    public static void mainRunInvers(Scanner sc) {
+    public static void mainRunInvers(Scanner sc, boolean isOutputFile) {
         System.out.println("=== Invers Matriks ===");
         Matrix A3 = null;
         while (A3 == null) {
@@ -143,13 +200,43 @@ public class App {
             }
         }
 
-        Invers inv = new Invers();
-        Matrix hasilInv = inv.augment(A3);
-        System.out.println("Matriks Invers:");
-        hasilInv.printMatrix();
+        System.out.println("Pilih metode:");
+        System.out.println("1. Metode Augment");
+        System.out.println("2. Metode Adjoin");
+        String outputFile = null;
+        Matrix hasilInvers = null;
+
+        while (true) {
+            int cara = sc.nextInt();
+            if (cara == 1){
+                hasilInvers = Invers.augment(A3);
+                if (isOutputFile){
+                outputFile = "test/java/output/inverse_augment.txt";
+                Util.writeFile(outputFile, "Metode:\nMetode Augment\n\nInput:\n", true);
+                Util.writeFileMatrix(outputFile, A3, true);
+                Util.writeFile(outputFile, "\nSolusi:\n", true);
+                Util.writeFileMatrix(outputFile, hasilInvers, true);
+                }
+                hasilInvers.printMatrix();
+                break;
+            }
+            else if (cara == 1){
+                hasilInvers = Invers.augment(A3);
+                if (isOutputFile){
+                outputFile = "test/java/output/inverse_augment.txt";
+                Util.writeFile(outputFile, "Metode:\nMetode Augment\n\nInput:\n", true);
+                Util.writeFileMatrix(outputFile, A3, true);
+                Util.writeFile(outputFile, "\nSolusi:\n", true);
+                Util.writeFileMatrix(outputFile, hasilInvers, true);
+                }
+                hasilInvers.printMatrix();
+                break;
+            }
+            else System.out.println("Input tidak valid.");
+        }
     }
 
-    public static void mainRunInterpolasi(Scanner sc) {
+    public static void mainRunInterpolasi(Scanner sc, boolean isOutputFile) {
         System.out.println("=== Interpolasi Polinomial ===");
         Matrix A4 = null;
         while (A4 == null) {
@@ -162,13 +249,16 @@ public class App {
                 case 2 -> A4 = Util.readFileM(sc.next());
                 default -> System.out.println("Pilihan tidak valid.");
             }
+            if (A4.getCol() != 2){
+                A4 = null;
+                System.out.println("Jumlah kolom ");
+            }
         }
 
-        Interpolasi interp = new Interpolasi();
-        interp.polinomial(A4);
+        Interpolasi.polinomial(A4);
     }
 
-    public static void mainRunRegresi(Scanner sc) {
+    public static void mainRunRegresi(Scanner sc, boolean isOutputFile) {
         System.out.println("=== Regresi Linear Berganda ===");
         int n = sc.nextInt();
         int k = sc.nextInt();
@@ -187,6 +277,21 @@ public class App {
 
         Regresi regresi = new Regresi();
         regresi.Regression(n, k, A5);
+    }
+
+    public static boolean mainRunOutputFile(Scanner sc){
+        sc.nextLine();
+        System.out.println("Apakah output ingin disimpan dalam bentuk file? (Y/N)");
+        while (true){
+            String answer = sc.nextLine();
+            if (answer.equalsIgnoreCase("y")){
+                return true;
+            } 
+            else if (answer.equalsIgnoreCase("n")){
+                return false;
+            }
+            else System.out.println("Input tidak valid.");
+        }
     }
 }
 
